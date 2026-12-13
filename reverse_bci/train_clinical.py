@@ -497,7 +497,7 @@ def main():
     print_confusion_matrix(test_metrics["confusion"], ["Up", "Down", "Right", "Left"])
 
     # Statistical significance: binomial test against chance
-    n_correct = int(test_metrics["accuracy"] / 100 * len(test_metrics["labels"]))
+    n_correct = int(round(test_metrics["accuracy"] / 100 * len(test_metrics["labels"])))
     n_total = len(test_metrics["labels"])
     chance = 1.0 / n_classes
 
