@@ -61,6 +61,30 @@ This isn't a demo. These are real results on real human EEG data from the OpenNe
 
 > **Evaluation note (December 2026).** The accuracy figures in the tables below were produced by an earlier version of `benchmark_clinical.py` that kept, for each fold, the training epoch with the best accuracy on that fold's *test* trials. Picking the best of 15 test scores overstates accuracy. That selection step is now removed: the test fold is never used for training decisions. Re-running EEGNet on inner speech with the fixed protocol (5-fold CV, same seed and settings) gives **26.0%** for subject 1 (32.5% with the old selection) and **20.0%** for subject 3 (31.7% with the old selection), against 25% chance. The tables will be refreshed once all subjects are re-run.
 
+### Benchmark protocol and current results (all 10 subjects)
+
+`reverse_bci/benchmark_clinical.py` now evaluates each subject separately and reports, for every model, accuracy, balanced accuracy, Cohen's kappa, a binomial p-value and (with `--permutations`) a label-shuffled permutation p-value. Across subjects it gives a bootstrap 95% CI and a one-sided Wilcoxon test against chance. `--cv session` trains on two recording sessions and tests on the third, which is how a real user would meet the decoder.
+
+```bash
+python -m reverse_bci.benchmark_clinical --data /path/to/ds003626 \
+    --subjects 1 2 3 4 5 6 7 8 9 10 --cv session --permutations 100 --no-neural
+```
+
+Inner speech, 4 classes, chance 25%, 2,236 trials from 10 subjects (each trial tested exactly once per scheme), 100 permutations per subject and model:
+
+| Model | 5-fold shuffled CV | Leave-one-session-out | Subjects above chance (session) | Wilcoxon p (session) |
+|:--|--:|--:|--:|--:|
+| LDA (bandpower) | 25.0% | 25.3% | 3/10 | 0.62 |
+| LDA (combined) | 24.8% | 26.5% | 7/10 | 0.14 |
+| SVM-RBF (combined) | 23.5% | 25.1% | 4/10 | 0.63 |
+| Riemannian TS+LR | 21.3% | **27.3%** (95% CI 25.5–29.1) | 7/10 | 0.031 |
+
+What this shows:
+- No classical model decodes inner speech reliably. The best result, the Riemannian tangent-space model under session-held-out testing, has a nominal p = 0.031, which does not survive a correction for the 8 group tests in this table.
+- Shuffled k-fold is the wrong protocol for this data. The Riemannian model scores *below* chance with it (21.3%, 0 of 10 subjects above 25%) and above chance when whole sessions are held out.
+- 25% is not always the right yardstick. With shuffled k-fold, the SVM's shuffled-label accuracy averages 21.9%, so the permutation p-value is the one to trust.
+- Positive control: the same pipeline on **pronounced** speech (session-held-out) reaches 35.2–38.9% across models with 10/10 or 8/10 subjects above chance (Wilcoxon p ≤ 0.005), so the benchmark does find signal when it is there.
+
 ### Experiment 1 — Pronounced Speech (N=100 trials)
 
 > Sanity check: spoken words produce motor artifacts that make decoding easier. All models should succeed here.
