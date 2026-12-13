@@ -127,19 +127,19 @@ Each step removes an "easy" signal source — first motor artifacts, then subjec
 
 ---
 
-### LLM Error Correction
+### Repetition Voting
 
-Raw neural decoder output is noisy. We apply temporal aggregation and language-model-guided correction to boost accuracy:
+Raw neural decoder output is noisy. If the user thinks the same word several times, the predictions for those attempts can be combined:
 
-| Method | Accuracy | Improvement |
-|:-------|:---------|:------------|
-| Raw neural output | 26.0% | — |
-| Majority vote (3-window) | 28.1% | +2.1 pp |
-| Probability averaging (5-window) | 30.0% | +4.0 pp |
-| **Majority vote (7-window)** | **35.7%** | **+9.7 pp (+37%)** |
-| **Probability averaging (7-window)** | **35.7%** | **+9.7 pp (+37%)** |
+| Method | Accuracy | Decisions | Improvement |
+|:-------|:---------|:----------|:------------|
+| Raw single trial | 26.0% | 200 | — |
+| Majority vote over 3 attempts | 28.1% | 64 | +2.1 pp |
+| Probability averaging over 5 attempts | 30.0% | 40 | +4.0 pp |
+| Majority vote over 7 attempts | 35.7% | 28 | +9.7 pp |
+| Probability averaging over 7 attempts | 35.7% | 28 | +9.7 pp |
 
-The 7-trial sliding window with majority vote or probability averaging achieves a **37% relative improvement** over raw single-trial decoding.
+How this was measured (`experiment_lm_correction` in `reverse_bci/experiments/run_all.py`): out-of-fold predictions are grouped by their **true** word and voted in blocks of N. That models a user who repeats one intended word N times and a system that knows those N attempts belong together. No language model is involved in these numbers. With 28 decisions, 35.7% (10 correct) is not significantly above chance (one-sided binomial p = 0.14).
 
 ---
 
@@ -269,7 +269,7 @@ uvicorn start:app --host 0.0.0.0 --port $PORT
 | 3 | Inner Speech (single-subject) | 200 | EEGNet 35.5% — exceeds published SOTA | p = 0.0006 |
 | 4 | Inner Speech (cross-subject) | 440 | ShallowConvNet 30.9% generalizes across brains | p = 0.003 |
 | 5 | Few-Shot Calibration | — | 10 trials (~20s) sufficient for new users | — |
-| 6 | LLM Error Correction | 200 | +37% relative accuracy boost (26% → 35.7%) | — |
+| 6 | Repetition voting | 200 | 7 repeated attempts: 26% → 35.7% (28 decisions) | p = 0.14 |
 
 ---
 
@@ -312,8 +312,8 @@ On inner speech, LDA and SVM are at chance while EEGNet (35.5%) and ShallowConvN
 </td>
 <td width="50%">
 
-**LLM correction is a force multiplier.**  
-Temporal aggregation with majority vote boosts raw 26% accuracy to 35.7% — a 37% relative improvement with zero additional neural data required.
+**Repeating a word helps.**  
+Voting over 7 repeated attempts of the same word lifts 26% single-trial accuracy to 35.7%, on 28 decisions (not yet significant, p = 0.14).
 
 </td>
 </tr>
