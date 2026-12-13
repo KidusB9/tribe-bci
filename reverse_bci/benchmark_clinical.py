@@ -1,24 +1,31 @@
 #!/usr/bin/env python3
 """
-Rigorous benchmark of Reverse BCI on real clinical EEG data.
+Benchmark of Reverse BCI decoders on clinical EEG (OpenNeuro ds003626).
 
-Uses stratified 5-fold cross-validation (the standard in BCI research)
-so every trial is in the test set exactly once. Reports mean +/- std
-accuracy with proper statistical testing.
+Models: LDA and SVM on hand-made features, a Riemannian tangent-space
+classifier, EEGNet and ShallowConvNet.
 
-Tests:
-1. LDA baseline (band powers)         — classical BCI, simple but effective
-2. CompactEEGNet (8K params)           — small deep learning
-3. BCI Encoder+Adapter (full pipeline) — our full architecture
+Evaluation:
+* ``--cv kfold``   shuffled stratified k-fold (default)
+* ``--cv session`` leave one recording session out: train on the other
+  sessions, test on an unseen one, as a real user would
+* ``--cv subject`` leave one subject out (with ``--pooled``)
+* every model gets accuracy, balanced accuracy, Cohen's kappa and a
+  binomial p-value on its pooled out-of-fold predictions
+* ``--permutations N`` re-runs the whole cross-validation N times with
+  shuffled labels for a permutation p-value that holds even when CV is
+  biased below chance
+* several subjects are evaluated one by one and summarised with a bootstrap
+  95% CI and a Wilcoxon signed-rank test against chance
 
-All on the Inner Speech Dataset (OpenNeuro ds003626).
+The test fold is never used for any training decision.
 """
 
 import argparse
+import json
 import logging
 import time
 from pathlib import Path
-from collections import defaultdict
 
 import numpy as np
 import torch
@@ -31,7 +38,16 @@ from sklearn.discriminant_analysis import LinearDiscriminantAnalysis
 from sklearn.svm import SVC
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
-from sklearn.model_selection import StratifiedKFold
+
+from reverse_bci.evaluation import (
+    chance_threshold,
+    cross_val_predict,
+    group_statistics,
+    make_splits,
+    permutation_test,
+    score_predictions,
+)
+from reverse_bci.riemannian import TangentSpaceClassifier
 
 logging.basicConfig(
     level=logging.INFO,
@@ -235,13 +251,114 @@ def binomial_pvalue(n_correct: int, n_total: int, n_classes: int) -> float:
 # Main benchmark
 # =====================================================================
 
+def build_models(n_channels, n_samples, n_classes, neural=True):
+    """name -> (kind, feature set, factory). Factories return a fresh model."""
+    models = {
+        "LDA (bandpower)": ("classical", "bandpower",
+            lambda: Pipeline([("scaler", StandardScaler()), ("lda", LinearDiscriminantAnalysis())])),
+        "LDA (combined)": ("classical", "combined",
+            lambda: Pipeline([("scaler", StandardScaler()), ("lda", LinearDiscriminantAnalysis())])),
+        "SVM-RBF (combined)": ("classical", "combined",
+            lambda: Pipeline([("scaler", StandardScaler()), ("svm", SVC(kernel="rbf", C=1.0))])),
+        "Riemannian TS+LR": ("classical", "raw", lambda: TangentSpaceClassifier()),
+    }
+    if neural:
+        models["EEGNet"] = ("neural", "raw",
+                            lambda: CompactEEGNet(n_channels, n_samples, n_classes))
+        models["ShallowConvNet"] = ("neural", "raw",
+                                    lambda: ShallowConvNet(n_channels, n_samples, n_classes))
+    return models
+
+
+def make_fit_predict(kind, factory, device, n_epochs, val_fraction, seed):
+    """Wrap a model factory as fit_predict(X_train, y_train, X_test) -> preds."""
+    if kind == "classical":
+        def fit_predict(X_tr, y_tr, X_te):
+            return factory().fit(X_tr, y_tr).predict(X_te)
+    else:
+        counter = {"fold": 0}
+
+        def fit_predict(X_tr, y_tr, X_te):
+            torch.manual_seed(seed + counter["fold"])
+            counter["fold"] += 1
+            return train_neural_fold(factory(), X_tr, y_tr, X_te, device,
+                                     n_epochs=n_epochs, batch_size=16,
+                                     val_fraction=val_fraction, seed=seed)
+    return fit_predict
+
+
+def evaluate_dataset(X, y, groups, sfreq, args, device, label=""):
+    """Run every model on one dataset and return per-model results."""
+    n_channels, n_samples = X.shape[1], X.shape[2]
+    n_classes = len(np.unique(y))
+    feature_sets = {"raw": X}
+    feature_sets["bandpower"] = extract_bandpower_features(X, sfreq=sfreq)
+    feature_sets["combined"] = np.hstack([feature_sets["bandpower"], extract_temporal_features(X)])
+
+    splits = make_splits(y, scheme=args.cv, groups=groups,
+                         n_folds=args.n_folds, seed=args.seed)
+    smallest_test = min(len(te) for _, te in splits)
+    out = {}
+    models = build_models(n_channels, n_samples, n_classes, neural=not args.no_neural)
+    for name, (kind, feat_key, factory) in models.items():
+        t0 = time.time()
+        Xf = feature_sets[feat_key]
+        fit_predict = make_fit_predict(kind, factory, device, args.epochs,
+                                       args.val_fraction, args.seed)
+        preds = cross_val_predict(fit_predict, Xf, y, splits)
+        res = score_predictions(y, preds)
+        res["fold_accuracy"] = [float((preds[te] == y[te]).mean()) for _, te in splits]
+        res["binomial_p"] = float(binomial_pvalue(res["n_correct"], len(y), n_classes))
+        if args.permutations > 0 and (kind == "classical" or args.permute_neural):
+            perm = permutation_test(fit_predict, Xf, y, splits,
+                                    n_permutations=args.permutations,
+                                    groups=groups if args.cv != "kfold" else None,
+                                    seed=args.seed, observed_preds=preds)
+            res["permutation_p"] = perm.p_value
+            res["permutation_p_below"] = perm.p_below
+            res["null_mean"] = perm.null_mean
+            res["null_95th"] = perm.null_95th
+        if res.get("permutation_p_below", 1.0) < 0.05:
+            logger.warning("  %s%s is below its shuffled-label null (p = %.3f): check for "
+                           "drift or ordering effects that the splits break.",
+                           label, name, res["permutation_p_below"])
+        res["seconds"] = round(time.time() - t0, 1)
+        out[name] = res
+        logger.info("  %s%-22s acc %5.1f%%  bal %5.1f%%  kappa %+.3f  binom p %.3f%s",
+                    label, name, 100 * res["accuracy"], 100 * res["balanced_accuracy"],
+                    res["kappa"], res["binomial_p"],
+                    f"  perm p {res['permutation_p']:.3f} (null mean {100 * res['null_mean']:.1f}%)"
+                    if "permutation_p" in res else "")
+    return out, {"n_trials": int(len(y)), "n_folds": len(splits),
+                 "smallest_test_fold": int(smallest_test),
+                 "fold_chance_threshold": chance_threshold(smallest_test, n_classes)}
+
+
 def main():
     parser = argparse.ArgumentParser(description="Benchmark BCI on clinical EEG")
     parser.add_argument("--data", required=True)
     parser.add_argument("--subjects", type=int, nargs="+", default=[1])
     parser.add_argument("--condition", default="inner_speech",
                         choices=["inner_speech", "pronounced", "visualized", "all"])
+    parser.add_argument("--cv", default="kfold", choices=["kfold", "session", "subject"],
+                        help="kfold: shuffled stratified k-fold. session: leave one "
+                             "recording session out (train on the others). subject: "
+                             "leave one subject out (needs --pooled and 2+ subjects).")
     parser.add_argument("--n-folds", type=int, default=5)
+    parser.add_argument("--per-subject", action="store_true",
+                        help="Evaluate each subject separately and report group "
+                             "statistics across subjects (default when several "
+                             "subjects are given without --pooled).")
+    parser.add_argument("--pooled", action="store_true",
+                        help="Pool all subjects' trials into one dataset (the "
+                             "earlier behaviour).")
+    parser.add_argument("--permutations", type=int, default=0,
+                        help="Label-shuffled reruns of the whole CV per model, for "
+                             "a permutation p-value. Classical models only unless "
+                             "--permute-neural is set.")
+    parser.add_argument("--permute-neural", action="store_true")
+    parser.add_argument("--no-neural", action="store_true",
+                        help="Skip EEGNet and ShallowConvNet (fast run).")
     parser.add_argument("--epochs", type=int, default=150)
     parser.add_argument("--device", default="auto")
     parser.add_argument("--seed", type=int, default=42)
@@ -249,170 +366,68 @@ def main():
                         help="Hold out this share of each training fold to pick the "
                              "best epoch (0 = use the final epoch). The test fold is "
                              "never used for selection.")
+    parser.add_argument("--out", default="checkpoints/benchmark/results.json")
     args = parser.parse_args()
 
     torch.manual_seed(args.seed)
     np.random.seed(args.seed)
-
     device = torch.device("cuda" if args.device == "auto" and torch.cuda.is_available() else "cpu")
 
-    # Load data
     from reverse_bci.training.inner_speech_dataset import InnerSpeechDataset
-    dataset = InnerSpeechDataset(
-        data_dir=args.data,
-        subjects=args.subjects,
-        condition=args.condition,
-        t_start=0.5,
-        t_end=3.5,
-        normalize=True,
-    )
 
-    X = dataset.eeg_data   # (N, C, T)
-    y = dataset.labels      # (N,)
-    n_channels, n_samples = X.shape[1], X.shape[2]
-    n_classes = len(np.unique(y))
-    N = len(y)
+    def load(subjects):
+        ds = InnerSpeechDataset(data_dir=args.data, subjects=subjects,
+                                condition=args.condition, t_start=0.5, t_end=3.5,
+                                normalize=True)
+        return ds.eeg_data, ds.labels, ds.subject_ids, ds.session_ids, ds.sfreq
+
+    per_subject = not args.pooled and (args.per_subject or len(args.subjects) > 1)
+    if args.cv == "subject" and per_subject:
+        parser.error("--cv subject needs --pooled")
 
     logger.info("=" * 70)
-    logger.info("CLINICAL EEG BENCHMARK")
+    logger.info("CLINICAL EEG BENCHMARK | condition=%s | cv=%s | subjects=%s | %s",
+                args.condition, args.cv, args.subjects,
+                "per-subject" if per_subject else "pooled")
     logger.info("=" * 70)
-    logger.info("Dataset: Inner Speech (OpenNeuro ds003626)")
-    logger.info("Subjects: %s", args.subjects)
-    logger.info("Condition: %s", args.condition)
-    logger.info("Trials: %d | Channels: %d | Samples: %d | Classes: %d",
-                N, n_channels, n_samples, n_classes)
-    logger.info("Chance level: %.1f%%", 100 / n_classes)
-    logger.info("Cross-validation: %d-fold stratified", args.n_folds)
-    logger.info("")
 
-    # Extract features for classical methods
-    logger.info("Extracting features for classical baselines...")
-    X_band = extract_bandpower_features(X, sfreq=dataset.sfreq)
-    X_temp = extract_temporal_features(X)
-    X_combined = np.hstack([X_band, X_temp])
-    logger.info("Feature dims: bandpower=%d, temporal=%d, combined=%d",
-                X_band.shape[1], X_temp.shape[1], X_combined.shape[1])
+    report = {"condition": args.condition, "cv": args.cv, "subjects": args.subjects,
+              "mode": "per-subject" if per_subject else "pooled",
+              "permutations": args.permutations, "seed": args.seed, "results": {}}
+    n_classes = 4
+    if per_subject:
+        for sub in args.subjects:
+            X, y, _, ses, sfreq = load([sub])
+            n_classes = len(np.unique(y))
+            logger.info("Subject %d: %d trials", sub, len(y))
+            res, info = evaluate_dataset(X, y, ses, sfreq, args, device, label=f"sub-{sub:02d} ")
+            report["results"][f"sub-{sub:02d}"] = {"info": info, "models": res}
+        chance = 1.0 / n_classes
+        report["group"] = {}
+        logger.info("")
+        logger.info("GROUP RESULTS across %d subjects (chance %.1f%%)", len(args.subjects), 100 * chance)
+        logger.info("%-22s %7s  %-15s %6s  %10s", "Model", "Mean", "95% CI", "> chance", "Wilcoxon p")
+        model_names = next(iter(report["results"].values()))["models"].keys()
+        for name in model_names:
+            accs = [r["models"][name]["accuracy"] for r in report["results"].values()]
+            g = group_statistics(accs, chance)
+            report["group"][name] = g
+            logger.info("%-22s %6.1f%%  [%4.1f, %4.1f]%%  %3d/%-3d  %10.4f", name, 100 * g["mean"],
+                        100 * g["ci95"][0], 100 * g["ci95"][1], g["n_above_chance"],
+                        g["n_subjects"], g["wilcoxon_p"])
+    else:
+        X, y, subs, ses, sfreq = load(args.subjects)
+        groups = subs if args.cv == "subject" else subs * 100 + ses
+        res, info = evaluate_dataset(X, y, groups, sfreq, args, device)
+        report["results"]["pooled"] = {"info": info, "models": res}
+        logger.info("A single test fold of %d trials needs %.1f%% to beat chance (p<0.05).",
+                    info["smallest_test_fold"], 100 * info["fold_chance_threshold"])
 
-    # Models to benchmark
-    models = {
-        "LDA (bandpower)": ("classical", "bandpower",
-            Pipeline([("scaler", StandardScaler()), ("lda", LinearDiscriminantAnalysis())])),
-        "LDA (combined)": ("classical", "combined",
-            Pipeline([("scaler", StandardScaler()), ("lda", LinearDiscriminantAnalysis())])),
-        "SVM-RBF (combined)": ("classical", "combined",
-            Pipeline([("scaler", StandardScaler()), ("svm", SVC(kernel="rbf", C=1.0))])),
-        "EEGNet": ("neural", "raw", lambda: CompactEEGNet(n_channels, n_samples, n_classes)),
-        "ShallowConvNet": ("neural", "raw", lambda: ShallowConvNet(n_channels, n_samples, n_classes)),
-    }
-
-    feature_sets = {
-        "bandpower": X_band,
-        "combined": X_combined,
-        "raw": X,
-    }
-
-    # K-fold cross-validation
-    skf = StratifiedKFold(n_splits=args.n_folds, shuffle=True, random_state=args.seed)
-    results = defaultdict(list)
-    n_correct_total = defaultdict(int)
-
-    for fold_idx, (train_idx, test_idx) in enumerate(skf.split(X, y)):
-        logger.info("-" * 50)
-        logger.info("Fold %d/%d (train=%d, test=%d)",
-                     fold_idx + 1, args.n_folds, len(train_idx), len(test_idx))
-
-        for model_name, (model_type, feat_key, model_factory) in models.items():
-            X_feat = feature_sets[feat_key]
-
-            if model_type == "classical":
-                clf = model_factory  # sklearn pipeline
-                # Need to clone for each fold
-                from sklearn.base import clone
-                clf = clone(clf)
-                clf.fit(X_feat[train_idx], y[train_idx])
-                preds = clf.predict(X_feat[test_idx])
-            else:
-                model = model_factory()
-                preds = train_neural_fold(
-                    model,
-                    X_feat[train_idx], y[train_idx],
-                    X_feat[test_idx],
-                    device,
-                    n_epochs=args.epochs,
-                    batch_size=16,
-                    val_fraction=args.val_fraction,
-                    seed=args.seed + fold_idx,
-                )
-
-            acc = (preds == y[test_idx]).mean() * 100
-            results[model_name].append(acc)
-            n_correct_total[model_name] += int((preds == y[test_idx]).sum())
-            logger.info("  %-25s  Acc: %.1f%%", model_name, acc)
-
-    # ================================================================
-    # Summary
-    # ================================================================
-    logger.info("")
-    logger.info("=" * 70)
-    logger.info("RESULTS: %d-fold CV on %s (N=%d, chance=%.1f%%)",
-                args.n_folds, args.condition, N, 100 / n_classes)
-    logger.info("=" * 70)
-    logger.info("")
-    logger.info("%-25s  %7s  %7s  %7s  %8s  %s",
-                "Model", "Mean", "Std", "Best", "p-value", "")
-
-    logger.info("-" * 80)
-
-    for model_name in models:
-        accs = results[model_name]
-        mean_acc = np.mean(accs)
-        std_acc = np.std(accs)
-        best_acc = np.max(accs)
-
-        # Binomial test on the pooled out-of-fold predictions
-        p_val = binomial_pvalue(n_correct_total[model_name], N, n_classes)
-        sig = "***" if p_val < 0.01 else "**" if p_val < 0.05 else "*" if p_val < 0.1 else ""
-
-        logger.info("%-25s  %6.1f%%  %6.1f%%  %6.1f%%  %8.4f  %s",
-                     model_name, mean_acc, std_acc, best_acc, p_val, sig)
-
-    logger.info("")
-    logger.info("Statistical significance: *** p<0.01, ** p<0.05, * p<0.1")
-    logger.info("")
-
-    # Per-class breakdown for the best model
-    best_model_name = max(results, key=lambda k: np.mean(results[k]))
-    logger.info("Best model: %s (%.1f%% +/- %.1f%%)",
-                best_model_name, np.mean(results[best_model_name]), np.std(results[best_model_name]))
-
-    # Context: what does the literature report?
-    logger.info("")
-    logger.info("=" * 70)
-    logger.info("CONTEXT: Published results on this dataset")
-    logger.info("=" * 70)
-    logger.info("Nieto et al. (2022) - original paper:")
-    logger.info("  Inner speech 4-class: ~25-33%% (close to chance)")
-    logger.info("  Pronounced speech 4-class: ~30-40%%")
-    logger.info("  The authors note inner speech decoding remains an open problem")
-    logger.info("")
-    logger.info("Key insight: if our models match published baselines on real data,")
-    logger.info("the architecture is sound — the bottleneck is the EEG signal itself.")
-
-    # Save results
-    import json
-    out_dir = Path("checkpoints/benchmark")
-    out_dir.mkdir(parents=True, exist_ok=True)
-    with open(out_dir / "results.json", "w") as f:
-        json.dump({
-            "condition": args.condition,
-            "subjects": args.subjects,
-            "n_trials": N,
-            "n_channels": n_channels,
-            "n_folds": args.n_folds,
-            "chance_level": 100.0 / n_classes,
-            "results": {k: {"mean": float(np.mean(v)), "std": float(np.std(v)), "folds": [float(x) for x in v]}
-                        for k, v in results.items()},
-        }, f, indent=2)
+    out = Path(args.out)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    with open(out, "w") as f:
+        json.dump(report, f, indent=2)
+    logger.info("Saved %s", out)
 
 
 if __name__ == "__main__":
