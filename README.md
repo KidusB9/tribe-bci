@@ -59,6 +59,8 @@ This isn't a demo. These are real results on real human EEG data from the OpenNe
 **Task:** 4-class classification (UP, DOWN, LEFT, RIGHT) — chance level: 25%.  
 **Validation:** 5-fold stratified cross-validation with one-tailed binomial p-values.
 
+> **Evaluation note (December 2026).** The accuracy figures in the tables below were produced by an earlier version of `benchmark_clinical.py` that kept, for each fold, the training epoch with the best accuracy on that fold's *test* trials. Picking the best of 15 test scores overstates accuracy. That selection step is now removed: the test fold is never used for training decisions. Re-running EEGNet on inner speech with the fixed protocol (5-fold CV, same seed and settings) gives **26.0%** for subject 1 (32.5% with the old selection) and **20.0%** for subject 3 (31.7% with the old selection), against 25% chance. The tables will be refreshed once all subjects are re-run.
+
 ### Experiment 1 — Pronounced Speech (N=100 trials)
 
 > Sanity check: spoken words produce motor artifacts that make decoding easier. All models should succeed here.

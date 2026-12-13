@@ -152,9 +152,30 @@ class ShallowConvNet(nn.Module):
 # Training helpers
 # =====================================================================
 
-def train_neural_fold(model, X_train, y_train, X_test, y_test, device,
-                      n_epochs=150, lr=1e-3, batch_size=16, weight_decay=0.01):
+def train_neural_fold(model, X_train, y_train, X_test, device,
+                      n_epochs=150, lr=1e-3, batch_size=16, weight_decay=0.01,
+                      val_fraction=0.0, seed=0):
+    """Train on one CV fold and return predictions for ``X_test``.
+
+    The test fold is never looked at during training. By default the
+    weights after the last epoch are used. With ``val_fraction > 0`` a
+    stratified slice of the *training* fold is held out and the epoch with
+    the best accuracy on that slice is kept instead.
+
+    (An earlier version picked the epoch with the best accuracy on the test
+    fold itself, which reports the maximum of many noisy test scores and
+    overstates accuracy.)
+    """
     model = model.to(device)
+
+    X_val = y_val = None
+    if val_fraction > 0:
+        from sklearn.model_selection import train_test_split
+        X_train, X_val, y_train, y_val = train_test_split(
+            X_train, y_train, test_size=val_fraction,
+            stratify=y_train, random_state=seed,
+        )
+
     train_ds = TensorDataset(
         torch.tensor(X_train, dtype=torch.float32),
         torch.tensor(y_train, dtype=torch.long),
@@ -164,7 +185,7 @@ def train_neural_fold(model, X_train, y_train, X_test, y_test, device,
     optimizer = optim.AdamW(model.parameters(), lr=lr, weight_decay=weight_decay)
     scheduler = optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=n_epochs, eta_min=1e-6)
 
-    best_acc = 0.0
+    best_acc = -1.0
     best_state = None
 
     for epoch in range(n_epochs):
@@ -185,25 +206,29 @@ def train_neural_fold(model, X_train, y_train, X_test, y_test, device,
             optimizer.step()
         scheduler.step()
 
-        # Evaluate every 10 epochs
-        if (epoch + 1) % 10 == 0:
+        # Checkpoint selection on the validation slice only (never the test fold)
+        if X_val is not None and (epoch + 1) % 10 == 0:
             model.eval()
             with torch.no_grad():
-                xt = torch.tensor(X_test, dtype=torch.float32).to(device)
-                preds = model(xt).argmax(dim=-1).cpu().numpy()
-                acc = (preds == y_test).mean()
-                if acc > best_acc:
-                    best_acc = acc
-                    best_state = {k: v.cpu().clone() for k, v in model.state_dict().items()}
+                xv = torch.tensor(X_val, dtype=torch.float32).to(device)
+                acc = (model(xv).argmax(dim=-1).cpu().numpy() == y_val).mean()
+            if acc > best_acc:
+                best_acc = acc
+                best_state = {k: v.cpu().clone() for k, v in model.state_dict().items()}
 
-    # Load best and final eval
-    if best_state:
+    if best_state is not None:
         model.load_state_dict(best_state)
     model.eval()
     with torch.no_grad():
         xt = torch.tensor(X_test, dtype=torch.float32).to(device)
         preds = model(xt).argmax(dim=-1).cpu().numpy()
     return preds
+
+
+def binomial_pvalue(n_correct: int, n_total: int, n_classes: int) -> float:
+    """One-sided binomial test of pooled CV predictions against chance."""
+    return binomtest(int(n_correct), int(n_total), 1.0 / n_classes,
+                     alternative="greater").pvalue
 
 
 # =====================================================================
@@ -220,6 +245,10 @@ def main():
     parser.add_argument("--epochs", type=int, default=150)
     parser.add_argument("--device", default="auto")
     parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument("--val-fraction", type=float, default=0.0,
+                        help="Hold out this share of each training fold to pick the "
+                             "best epoch (0 = use the final epoch). The test fold is "
+                             "never used for selection.")
     args = parser.parse_args()
 
     torch.manual_seed(args.seed)
@@ -285,6 +314,7 @@ def main():
     # K-fold cross-validation
     skf = StratifiedKFold(n_splits=args.n_folds, shuffle=True, random_state=args.seed)
     results = defaultdict(list)
+    n_correct_total = defaultdict(int)
 
     for fold_idx, (train_idx, test_idx) in enumerate(skf.split(X, y)):
         logger.info("-" * 50)
@@ -306,14 +336,17 @@ def main():
                 preds = train_neural_fold(
                     model,
                     X_feat[train_idx], y[train_idx],
-                    X_feat[test_idx], y[test_idx],
+                    X_feat[test_idx],
                     device,
                     n_epochs=args.epochs,
                     batch_size=16,
+                    val_fraction=args.val_fraction,
+                    seed=args.seed + fold_idx,
                 )
 
             acc = (preds == y[test_idx]).mean() * 100
             results[model_name].append(acc)
+            n_correct_total[model_name] += int((preds == y[test_idx]).sum())
             logger.info("  %-25s  Acc: %.1f%%", model_name, acc)
 
     # ================================================================
@@ -336,10 +369,8 @@ def main():
         std_acc = np.std(accs)
         best_acc = np.max(accs)
 
-        # Aggregate prediction counts for binomial test
-        n_correct = int(mean_acc / 100 * N)
-        binom = binomtest(n_correct, N, 1.0 / n_classes, alternative="greater")
-        p_val = binom.pvalue
+        # Binomial test on the pooled out-of-fold predictions
+        p_val = binomial_pvalue(n_correct_total[model_name], N, n_classes)
         sig = "***" if p_val < 0.01 else "**" if p_val < 0.05 else "*" if p_val < 0.1 else ""
 
         logger.info("%-25s  %6.1f%%  %6.1f%%  %6.1f%%  %8.4f  %s",
