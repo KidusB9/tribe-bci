@@ -33,6 +33,8 @@ from torch.utils.data import DataLoader, TensorDataset
 from scipy.stats import binomtest
 from sklearn.model_selection import StratifiedKFold
 
+from reverse_bci.alignment import EuclideanAlignment
+
 logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s [%(levelname)s] %(name)s: %(message)s",
@@ -163,23 +165,6 @@ class SubjectAdversarialEEGNet(nn.Module):
 # =====================================================================
 # Cross-Subject Alignment Methods
 # =====================================================================
-
-class EuclideanAlignment:
-    """He & Wu (2020) — whitens each subject's data to a reference."""
-
-    def fit(self, X):
-        n, c, t = X.shape
-        flat = X.reshape(n, -1)
-        self.mean = flat.mean(axis=0)
-        self.std = flat.std(axis=0)
-        self.std[self.std < 1e-8] = 1.0
-        return self
-
-    def transform(self, X):
-        n, c, t = X.shape
-        flat = X.reshape(n, -1)
-        return ((flat - self.mean) / self.std).reshape(n, c, t)
-
 
 class WassersteinNeuralAlignment:
     """Align brain embedding distributions via the Bures-Wasserstein map.
