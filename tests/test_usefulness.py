@@ -6,7 +6,7 @@ from reverse_bci.experiments.usefulness import (
 )
 
 
-def _toy(n_per=24, n_ses=3, signal=3.0, seed=0):
+def _toy(n_per=24, n_ses=3, signal=3.0, seed=0, shuffle=False):
     """Four classes; class k has extra 10 Hz power on electrode k."""
     rng = np.random.default_rng(seed)
     t = np.arange(256) / 128.0
@@ -19,7 +19,11 @@ def _toy(n_per=24, n_ses=3, signal=3.0, seed=0):
                 X.append(x)
                 y.append(c)
                 ses.append(s)
-    return np.array(X), np.array(y), np.array(ses)
+    X, y, ses = np.array(X), np.array(y), np.array(ses)
+    if shuffle:  # mix the classes within each session, as in a real recording
+        order = np.concatenate([rng.permutation(np.flatnonzero(ses == s)) for s in range(n_ses)])
+        X, y, ses = X[order], y[order], ses[order]
+    return X, y, ses
 
 
 def test_filterbank_logvar_shape():
@@ -54,3 +58,22 @@ def test_selector_and_yesno_run_on_a_learnable_problem():
     yn = analyse_yesno(X, F, y, ses, ["logvar-lda"], 4.5, seed=0)["logvar-lda"]
     assert yn["single_attempt_accuracy"] > 0.7
     assert len(yn["pairs_chosen"]) == 3
+
+
+def test_warmup_analysis_runs():
+    from reverse_bci.experiments.usefulness import analyse_warmup
+    X, y, ses = _toy(n_per=8, signal=1.0, shuffle=True)
+    F = filterbank_logvar(X, 128.0, bands=[(8, 13), (13, 30)])
+    res = analyse_warmup(X, F, y, ses, ["logvar-lda"], 4.5, seed=0)["logvar-lda"]
+    assert res["warm-up of 16"]["n_trials"] == 3 * (32 - 16)
+    assert res["warm-up of 16"]["accuracy"] > 0.5
+    assert 0 <= res["yes/no, one attempt"]["accuracy"] <= 1
+
+
+def test_sameday_analysis_runs():
+    from reverse_bci.experiments.usefulness import analyse_sameday
+    X, y, ses = _toy(n_per=10, signal=1.0, shuffle=True)
+    F = filterbank_logvar(X, 128.0, bands=[(8, 13), (13, 30)])
+    res = analyse_sameday(F, y, ses, seed=0)
+    assert set(res) == {"same sitting", "another day"}
+    assert res["another day"] > 0.5

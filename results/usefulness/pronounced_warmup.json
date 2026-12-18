@@ -1,0 +1,937 @@
+{
+ "condition": "pronounced",
+ "seconds_per_attempt": 4.5,
+ "results": {
+  "1": {
+   "n_trials": 100,
+   "warmup": {
+    "logvar-lda": {
+     "no warm-up": {
+      "accuracy": 0.4807692307692308,
+      "n_trials": 52
+     },
+     "re-centre on 16, no labels": {
+      "accuracy": 0.4807692307692308,
+      "n_trials": 52
+     },
+     "warm-up of 4": {
+      "accuracy": 0.34615384615384615,
+      "n_trials": 52
+     },
+     "warm-up of 8": {
+      "accuracy": 0.36538461538461536,
+      "n_trials": 52
+     },
+     "warm-up of 16": {
+      "accuracy": 0.5384615384615384,
+      "n_trials": 52
+     },
+     "selector, one attempt": {
+      "accuracy": 0.602,
+      "abstain_rate": 0.0,
+      "mean_attempts": 1.0,
+      "seconds_per_decision": 4.5,
+      "wolpaw_bits_per_min": 5.325550459154741,
+      "utility_bits_per_min": 4.311098001961543,
+      "n_decisions": 1000
+     },
+     "selector, stop at 95%": {
+      "accuracy": 0.8045112781954887,
+      "abstain_rate": 0.601,
+      "mean_attempts": 4.374,
+      "seconds_per_decision": 19.683,
+      "wolpaw_bits_per_min": 1.1887225539660067,
+      "utility_bits_per_min": 1.174046296830486,
+      "n_decisions": 1000
+     },
+     "yes/no, one attempt": {
+      "accuracy": 0.8,
+      "n_trials": 30
+     }
+    },
+    "ts-lr": {
+     "no warm-up": {
+      "accuracy": 0.4423076923076923,
+      "n_trials": 52
+     },
+     "re-centre on 16, no labels": {
+      "accuracy": 0.34615384615384615,
+      "n_trials": 52
+     },
+     "warm-up of 4": {
+      "accuracy": 0.4230769230769231,
+      "n_trials": 52
+     },
+     "warm-up of 8": {
+      "accuracy": 0.34615384615384615,
+      "n_trials": 52
+     },
+     "warm-up of 16": {
+      "accuracy": 0.36538461538461536,
+      "n_trials": 52
+     },
+     "selector, one attempt": {
+      "accuracy": 0.284,
+      "abstain_rate": 0.0,
+      "mean_attempts": 1.0,
+      "seconds_per_decision": 4.5,
+      "wolpaw_bits_per_min": 0.057637910428036676,
+      "utility_bits_per_min": 0.0,
+      "n_decisions": 1000
+     },
+     "selector, stop at 95%": {
+      "accuracy": 0.0,
+      "abstain_rate": 0.985,
+      "mean_attempts": 4.799,
+      "seconds_per_decision": 21.5955,
+      "wolpaw_bits_per_min": 0.0,
+      "utility_bits_per_min": 0.0,
+      "n_decisions": 1000
+     },
+     "yes/no, one attempt": {
+      "accuracy": 0.5555555555555556,
+      "n_trials": 27
+     }
+    }
+   }
+  },
+  "2": {
+   "n_trials": 120,
+   "warmup": {
+    "logvar-lda": {
+     "no warm-up": {
+      "accuracy": 0.2916666666666667,
+      "n_trials": 72
+     },
+     "re-centre on 16, no labels": {
+      "accuracy": 0.4722222222222222,
+      "n_trials": 72
+     },
+     "warm-up of 4": {
+      "accuracy": 0.3611111111111111,
+      "n_trials": 72
+     },
+     "warm-up of 8": {
+      "accuracy": 0.4444444444444444,
+      "n_trials": 72
+     },
+     "warm-up of 16": {
+      "accuracy": 0.4861111111111111,
+      "n_trials": 72
+     },
+     "selector, one attempt": {
+      "accuracy": 0.479,
+      "abstain_rate": 0.0,
+      "mean_attempts": 1.0,
+      "seconds_per_decision": 4.5,
+      "wolpaw_bits_per_min": 2.340098246892316,
+      "utility_bits_per_min": 0.0,
+      "n_decisions": 1000
+     },
+     "selector, stop at 95%": {
+      "accuracy": 0.7791878172588832,
+      "abstain_rate": 0.606,
+      "mean_attempts": 5.592,
+      "seconds_per_decision": 25.163999999999998,
+      "wolpaw_bits_per_min": 0.8345709280851968,
+      "utility_bits_per_min": 0.8314061758670823,
+      "n_decisions": 1000
+     },
+     "yes/no, one attempt": {
+      "accuracy": 0.8285714285714286,
+      "n_trials": 35
+     }
+    },
+    "ts-lr": {
+     "no warm-up": {
+      "accuracy": 0.375,
+      "n_trials": 72
+     },
+     "re-centre on 16, no labels": {
+      "accuracy": 0.3888888888888889,
+      "n_trials": 72
+     },
+     "warm-up of 4": {
+      "accuracy": 0.3472222222222222,
+      "n_trials": 72
+     },
+     "warm-up of 8": {
+      "accuracy": 0.4444444444444444,
+      "n_trials": 72
+     },
+     "warm-up of 16": {
+      "accuracy": 0.375,
+      "n_trials": 72
+     },
+     "selector, one attempt": {
+      "accuracy": 0.405,
+      "abstain_rate": 0.0,
+      "mean_attempts": 1.0,
+      "seconds_per_decision": 4.5,
+      "wolpaw_bits_per_min": 1.1086259017691595,
+      "utility_bits_per_min": 0.0,
+      "n_decisions": 1000
+     },
+     "selector, stop at 95%": {
+      "accuracy": 1.0,
+      "abstain_rate": 0.915,
+      "mean_attempts": 5.986,
+      "seconds_per_decision": 26.936999999999998,
+      "wolpaw_bits_per_min": 0.378661320859784,
+      "utility_bits_per_min": 0.30008199701814964,
+      "n_decisions": 1000
+     },
+     "yes/no, one attempt": {
+      "accuracy": 0.7,
+      "n_trials": 40
+     }
+    }
+   }
+  },
+  "3": {
+   "n_trials": 100,
+   "warmup": {
+    "logvar-lda": {
+     "no warm-up": {
+      "accuracy": 0.46153846153846156,
+      "n_trials": 52
+     },
+     "re-centre on 16, no labels": {
+      "accuracy": 0.5192307692307693,
+      "n_trials": 52
+     },
+     "warm-up of 4": {
+      "accuracy": 0.38461538461538464,
+      "n_trials": 52
+     },
+     "warm-up of 8": {
+      "accuracy": 0.4423076923076923,
+      "n_trials": 52
+     },
+     "warm-up of 16": {
+      "accuracy": 0.5961538461538461,
+      "n_trials": 52
+     },
+     "selector, one attempt": {
+      "accuracy": 0.616,
+      "abstain_rate": 0.0,
+      "mean_attempts": 1.0,
+      "seconds_per_decision": 4.5,
+      "wolpaw_bits_per_min": 5.740749658746296,
+      "utility_bits_per_min": 4.902817335564109,
+      "n_decisions": 1000
+     },
+     "selector, stop at 95%": {
+      "accuracy": 1.0,
+      "abstain_rate": 0.618,
+      "mean_attempts": 4.2,
+      "seconds_per_decision": 18.900000000000002,
+      "wolpaw_bits_per_min": 2.4253968253968248,
+      "utility_bits_per_min": 1.9220815088110526,
+      "n_decisions": 1000
+     },
+     "yes/no, one attempt": {
+      "accuracy": 0.625,
+      "n_trials": 24
+     }
+    },
+    "ts-lr": {
+     "no warm-up": {
+      "accuracy": 0.2692307692307692,
+      "n_trials": 52
+     },
+     "re-centre on 16, no labels": {
+      "accuracy": 0.34615384615384615,
+      "n_trials": 52
+     },
+     "warm-up of 4": {
+      "accuracy": 0.4807692307692308,
+      "n_trials": 52
+     },
+     "warm-up of 8": {
+      "accuracy": 0.38461538461538464,
+      "n_trials": 52
+     },
+     "warm-up of 16": {
+      "accuracy": 0.4230769230769231,
+      "n_trials": 52
+     },
+     "selector, one attempt": {
+      "accuracy": 0.451,
+      "abstain_rate": 0.0,
+      "mean_attempts": 1.0,
+      "seconds_per_decision": 4.5,
+      "wolpaw_bits_per_min": 1.823927208587056,
+      "utility_bits_per_min": 0.0,
+      "n_decisions": 1000
+     },
+     "selector, stop at 95%": {
+      "accuracy": 0.4731182795698925,
+      "abstain_rate": 0.814,
+      "mean_attempts": 4.095,
+      "seconds_per_decision": 18.4275,
+      "wolpaw_bits_per_min": 0.10113694172276896,
+      "utility_bits_per_min": 0.0,
+      "n_decisions": 1000
+     },
+     "yes/no, one attempt": {
+      "accuracy": 0.7931034482758621,
+      "n_trials": 29
+     }
+    }
+   }
+  },
+  "4": {
+   "n_trials": 120,
+   "warmup": {
+    "logvar-lda": {
+     "no warm-up": {
+      "accuracy": 0.3611111111111111,
+      "n_trials": 72
+     },
+     "re-centre on 16, no labels": {
+      "accuracy": 0.4444444444444444,
+      "n_trials": 72
+     },
+     "warm-up of 4": {
+      "accuracy": 0.4027777777777778,
+      "n_trials": 72
+     },
+     "warm-up of 8": {
+      "accuracy": 0.4305555555555556,
+      "n_trials": 72
+     },
+     "warm-up of 16": {
+      "accuracy": 0.5138888888888888,
+      "n_trials": 72
+     },
+     "selector, one attempt": {
+      "accuracy": 0.524,
+      "abstain_rate": 0.0,
+      "mean_attempts": 1.0,
+      "seconds_per_decision": 4.5,
+      "wolpaw_bits_per_min": 3.2962729751313034,
+      "utility_bits_per_min": 1.0143760004615407,
+      "n_decisions": 1000
+     },
+     "selector, stop at 95%": {
+      "accuracy": 1.0,
+      "abstain_rate": 0.806,
+      "mean_attempts": 5.572,
+      "seconds_per_decision": 25.074,
+      "wolpaw_bits_per_min": 0.9284517827231396,
+      "utility_bits_per_min": 0.7357806296719414,
+      "n_decisions": 1000
+     },
+     "yes/no, one attempt": {
+      "accuracy": 0.90625,
+      "n_trials": 32
+     }
+    },
+    "ts-lr": {
+     "no warm-up": {
+      "accuracy": 0.4166666666666667,
+      "n_trials": 72
+     },
+     "re-centre on 16, no labels": {
+      "accuracy": 0.5277777777777778,
+      "n_trials": 72
+     },
+     "warm-up of 4": {
+      "accuracy": 0.4305555555555556,
+      "n_trials": 72
+     },
+     "warm-up of 8": {
+      "accuracy": 0.4583333333333333,
+      "n_trials": 72
+     },
+     "warm-up of 16": {
+      "accuracy": 0.5694444444444444,
+      "n_trials": 72
+     },
+     "selector, one attempt": {
+      "accuracy": 0.573,
+      "abstain_rate": 0.0,
+      "mean_attempts": 1.0,
+      "seconds_per_decision": 4.5,
+      "wolpaw_bits_per_min": 4.515364716875136,
+      "utility_bits_per_min": 3.085393668070515,
+      "n_decisions": 1000
+     },
+     "selector, stop at 95%": {
+      "accuracy": 0.7174657534246576,
+      "abstain_rate": 0.416,
+      "mean_attempts": 4.954,
+      "seconds_per_decision": 22.293,
+      "wolpaw_bits_per_min": 1.089744868969633,
+      "utility_bits_per_min": 1.0835162836312036,
+      "n_decisions": 1000
+     },
+     "yes/no, one attempt": {
+      "accuracy": 0.6060606060606061,
+      "n_trials": 33
+     }
+    }
+   }
+  },
+  "5": {
+   "n_trials": 120,
+   "warmup": {
+    "logvar-lda": {
+     "no warm-up": {
+      "accuracy": 0.25,
+      "n_trials": 72
+     },
+     "re-centre on 16, no labels": {
+      "accuracy": 0.4444444444444444,
+      "n_trials": 72
+     },
+     "warm-up of 4": {
+      "accuracy": 0.3333333333333333,
+      "n_trials": 72
+     },
+     "warm-up of 8": {
+      "accuracy": 0.4027777777777778,
+      "n_trials": 72
+     },
+     "warm-up of 16": {
+      "accuracy": 0.4305555555555556,
+      "n_trials": 72
+     },
+     "selector, one attempt": {
+      "accuracy": 0.438,
+      "abstain_rate": 0.0,
+      "mean_attempts": 1.0,
+      "seconds_per_decision": 4.5,
+      "wolpaw_bits_per_min": 1.604948186694634,
+      "utility_bits_per_min": 0.0,
+      "n_decisions": 1000
+     },
+     "selector, stop at 95%": {
+      "accuracy": 0.6244343891402715,
+      "abstain_rate": 0.558,
+      "mean_attempts": 5.237,
+      "seconds_per_decision": 23.5665,
+      "wolpaw_bits_per_min": 0.5062760850452283,
+      "utility_bits_per_min": 0.4438823119580604,
+      "n_decisions": 1000
+     },
+     "yes/no, one attempt": {
+      "accuracy": 0.6111111111111112,
+      "n_trials": 36
+     }
+    },
+    "ts-lr": {
+     "no warm-up": {
+      "accuracy": 0.3472222222222222,
+      "n_trials": 72
+     },
+     "re-centre on 16, no labels": {
+      "accuracy": 0.3333333333333333,
+      "n_trials": 72
+     },
+     "warm-up of 4": {
+      "accuracy": 0.4166666666666667,
+      "n_trials": 72
+     },
+     "warm-up of 8": {
+      "accuracy": 0.375,
+      "n_trials": 72
+     },
+     "warm-up of 16": {
+      "accuracy": 0.4583333333333333,
+      "n_trials": 72
+     },
+     "selector, one attempt": {
+      "accuracy": 0.466,
+      "abstain_rate": 0.0,
+      "mean_attempts": 1.0,
+      "seconds_per_decision": 4.5,
+      "wolpaw_bits_per_min": 2.0929081451048535,
+      "utility_bits_per_min": 0.0,
+      "n_decisions": 1000
+     },
+     "selector, stop at 95%": {
+      "accuracy": 0.6641221374045801,
+      "abstain_rate": 0.738,
+      "mean_attempts": 5.541,
+      "seconds_per_decision": 24.9345,
+      "wolpaw_bits_per_min": 0.34474793780060686,
+      "utility_bits_per_min": 0.32799560864349253,
+      "n_decisions": 1000
+     },
+     "yes/no, one attempt": {
+      "accuracy": 0.9166666666666666,
+      "n_trials": 36
+     }
+    }
+   }
+  },
+  "6": {
+   "n_trials": 108,
+   "warmup": {
+    "logvar-lda": {
+     "no warm-up": {
+      "accuracy": 0.6,
+      "n_trials": 60
+     },
+     "re-centre on 16, no labels": {
+      "accuracy": 0.43333333333333335,
+      "n_trials": 60
+     },
+     "warm-up of 4": {
+      "accuracy": 0.3333333333333333,
+      "n_trials": 60
+     },
+     "warm-up of 8": {
+      "accuracy": 0.4666666666666667,
+      "n_trials": 60
+     },
+     "warm-up of 16": {
+      "accuracy": 0.5333333333333333,
+      "n_trials": 60
+     },
+     "selector, one attempt": {
+      "accuracy": 0.521,
+      "abstain_rate": 0.0,
+      "mean_attempts": 1.0,
+      "seconds_per_decision": 4.5,
+      "wolpaw_bits_per_min": 3.227677247296163,
+      "utility_bits_per_min": 0.8875790004038483,
+      "n_decisions": 1000
+     },
+     "selector, stop at 95%": {
+      "accuracy": 0.8010204081632653,
+      "abstain_rate": 0.608,
+      "mean_attempts": 4.586,
+      "seconds_per_decision": 20.637,
+      "wolpaw_bits_per_min": 1.0995172387667231,
+      "utility_bits_per_min": 1.0875160638761239,
+      "n_decisions": 1000
+     },
+     "yes/no, one attempt": {
+      "accuracy": 0.6896551724137931,
+      "n_trials": 29
+     }
+    },
+    "ts-lr": {
+     "no warm-up": {
+      "accuracy": 0.43333333333333335,
+      "n_trials": 60
+     },
+     "re-centre on 16, no labels": {
+      "accuracy": 0.48333333333333334,
+      "n_trials": 60
+     },
+     "warm-up of 4": {
+      "accuracy": 0.3,
+      "n_trials": 60
+     },
+     "warm-up of 8": {
+      "accuracy": 0.36666666666666664,
+      "n_trials": 60
+     },
+     "warm-up of 16": {
+      "accuracy": 0.4166666666666667,
+      "n_trials": 60
+     },
+     "selector, one attempt": {
+      "accuracy": 0.52,
+      "abstain_rate": 0.0,
+      "mean_attempts": 1.0,
+      "seconds_per_decision": 4.5,
+      "wolpaw_bits_per_min": 3.204966182115244,
+      "utility_bits_per_min": 0.8453133337179507,
+      "n_decisions": 1000
+     },
+     "selector, stop at 95%": {
+      "accuracy": 0.0,
+      "abstain_rate": 1.0,
+      "mean_attempts": 5.121,
+      "seconds_per_decision": 23.044500000000003,
+      "wolpaw_bits_per_min": 0.0,
+      "utility_bits_per_min": 0.0,
+      "n_decisions": 1000
+     },
+     "yes/no, one attempt": {
+      "accuracy": 0.5555555555555556,
+      "n_trials": 27
+     }
+    }
+   }
+  },
+  "7": {
+   "n_trials": 120,
+   "warmup": {
+    "logvar-lda": {
+     "no warm-up": {
+      "accuracy": 0.4444444444444444,
+      "n_trials": 72
+     },
+     "re-centre on 16, no labels": {
+      "accuracy": 0.6388888888888888,
+      "n_trials": 72
+     },
+     "warm-up of 4": {
+      "accuracy": 0.5138888888888888,
+      "n_trials": 72
+     },
+     "warm-up of 8": {
+      "accuracy": 0.6805555555555556,
+      "n_trials": 72
+     },
+     "warm-up of 16": {
+      "accuracy": 0.6944444444444444,
+      "n_trials": 72
+     },
+     "selector, one attempt": {
+      "accuracy": 0.7,
+      "abstain_rate": 0.0,
+      "mean_attempts": 1.0,
+      "seconds_per_decision": 4.5,
+      "wolpaw_bits_per_min": 8.576271340706139,
+      "utility_bits_per_min": 8.453133337179498,
+      "n_decisions": 1000
+     },
+     "selector, stop at 95%": {
+      "accuracy": 0.8885448916408669,
+      "abstain_rate": 0.031,
+      "mean_attempts": 3.3,
+      "seconds_per_decision": 14.85,
+      "wolpaw_bits_per_min": 5.164313374736319,
+      "utility_bits_per_min": 4.822128335527397,
+      "n_decisions": 1000
+     },
+     "yes/no, one attempt": {
+      "accuracy": 0.96875,
+      "n_trials": 32
+     }
+    },
+    "ts-lr": {
+     "no warm-up": {
+      "accuracy": 0.3055555555555556,
+      "n_trials": 72
+     },
+     "re-centre on 16, no labels": {
+      "accuracy": 0.2916666666666667,
+      "n_trials": 72
+     },
+     "warm-up of 4": {
+      "accuracy": 0.2638888888888889,
+      "n_trials": 72
+     },
+     "warm-up of 8": {
+      "accuracy": 0.3611111111111111,
+      "n_trials": 72
+     },
+     "warm-up of 16": {
+      "accuracy": 0.3472222222222222,
+      "n_trials": 72
+     },
+     "selector, one attempt": {
+      "accuracy": 0.409,
+      "abstain_rate": 0.0,
+      "mean_attempts": 1.0,
+      "seconds_per_decision": 4.5,
+      "wolpaw_bits_per_min": 1.1641968947974195,
+      "utility_bits_per_min": 0.0,
+      "n_decisions": 1000
+     },
+     "selector, stop at 95%": {
+      "accuracy": 0.0,
+      "abstain_rate": 0.86,
+      "mean_attempts": 5.863,
+      "seconds_per_decision": 26.3835,
+      "wolpaw_bits_per_min": 0.0,
+      "utility_bits_per_min": 0.0,
+      "n_decisions": 1000
+     },
+     "yes/no, one attempt": {
+      "accuracy": 0.5142857142857142,
+      "n_trials": 35
+     }
+    }
+   }
+  },
+  "8": {
+   "n_trials": 100,
+   "warmup": {
+    "logvar-lda": {
+     "no warm-up": {
+      "accuracy": 0.3076923076923077,
+      "n_trials": 52
+     },
+     "re-centre on 16, no labels": {
+      "accuracy": 0.5384615384615384,
+      "n_trials": 52
+     },
+     "warm-up of 4": {
+      "accuracy": 0.5,
+      "n_trials": 52
+     },
+     "warm-up of 8": {
+      "accuracy": 0.5,
+      "n_trials": 52
+     },
+     "warm-up of 16": {
+      "accuracy": 0.5,
+      "n_trials": 52
+     },
+     "selector, one attempt": {
+      "accuracy": 0.503,
+      "abstain_rate": 0.0,
+      "mean_attempts": 1.0,
+      "seconds_per_decision": 4.5,
+      "wolpaw_bits_per_min": 2.8306614107751304,
+      "utility_bits_per_min": 0.1267970000576926,
+      "n_decisions": 1000
+     },
+     "selector, stop at 95%": {
+      "accuracy": 0.803448275862069,
+      "abstain_rate": 0.42,
+      "mean_attempts": 4.356,
+      "seconds_per_decision": 19.602,
+      "wolpaw_bits_per_min": 1.7282742813982288,
+      "utility_bits_per_min": 1.707703704480707,
+      "n_decisions": 1000
+     },
+     "yes/no, one attempt": {
+      "accuracy": 0.625,
+      "n_trials": 24
+     }
+    },
+    "ts-lr": {
+     "no warm-up": {
+      "accuracy": 0.3076923076923077,
+      "n_trials": 52
+     },
+     "re-centre on 16, no labels": {
+      "accuracy": 0.4230769230769231,
+      "n_trials": 52
+     },
+     "warm-up of 4": {
+      "accuracy": 0.2692307692307692,
+      "n_trials": 52
+     },
+     "warm-up of 8": {
+      "accuracy": 0.3076923076923077,
+      "n_trials": 52
+     },
+     "warm-up of 16": {
+      "accuracy": 0.36538461538461536,
+      "n_trials": 52
+     },
+     "selector, one attempt": {
+      "accuracy": 0.337,
+      "abstain_rate": 0.0,
+      "mean_attempts": 1.0,
+      "seconds_per_decision": 4.5,
+      "wolpaw_bits_per_min": 0.36334564630291055,
+      "utility_bits_per_min": 0.0,
+      "n_decisions": 1000
+     },
+     "selector, stop at 95%": {
+      "accuracy": 0.0,
+      "abstain_rate": 1.0,
+      "mean_attempts": 5.25,
+      "seconds_per_decision": 23.625,
+      "wolpaw_bits_per_min": 0.0,
+      "utility_bits_per_min": 0.0,
+      "n_decisions": 1000
+     },
+     "yes/no, one attempt": {
+      "accuracy": 0.5,
+      "n_trials": 30
+     }
+    }
+   }
+  },
+  "9": {
+   "n_trials": 120,
+   "warmup": {
+    "logvar-lda": {
+     "no warm-up": {
+      "accuracy": 0.2777777777777778,
+      "n_trials": 72
+     },
+     "re-centre on 16, no labels": {
+      "accuracy": 0.3055555555555556,
+      "n_trials": 72
+     },
+     "warm-up of 4": {
+      "accuracy": 0.3333333333333333,
+      "n_trials": 72
+     },
+     "warm-up of 8": {
+      "accuracy": 0.3472222222222222,
+      "n_trials": 72
+     },
+     "warm-up of 16": {
+      "accuracy": 0.3611111111111111,
+      "n_trials": 72
+     },
+     "selector, one attempt": {
+      "accuracy": 0.36,
+      "abstain_rate": 0.0,
+      "mean_attempts": 1.0,
+      "seconds_per_decision": 4.5,
+      "wolpaw_bits_per_min": 0.5725441371062345,
+      "utility_bits_per_min": 0.0,
+      "n_decisions": 1000
+     },
+     "selector, stop at 95%": {
+      "accuracy": 0.35546875,
+      "abstain_rate": 0.488,
+      "mean_attempts": 5.418,
+      "seconds_per_decision": 24.381,
+      "wolpaw_bits_per_min": 0.049876534955827175,
+      "utility_bits_per_min": 0.0,
+      "n_decisions": 1000
+     },
+     "yes/no, one attempt": {
+      "accuracy": 0.5263157894736842,
+      "n_trials": 38
+     }
+    },
+    "ts-lr": {
+     "no warm-up": {
+      "accuracy": 0.2777777777777778,
+      "n_trials": 72
+     },
+     "re-centre on 16, no labels": {
+      "accuracy": 0.3194444444444444,
+      "n_trials": 72
+     },
+     "warm-up of 4": {
+      "accuracy": 0.2361111111111111,
+      "n_trials": 72
+     },
+     "warm-up of 8": {
+      "accuracy": 0.25,
+      "n_trials": 72
+     },
+     "warm-up of 16": {
+      "accuracy": 0.3194444444444444,
+      "n_trials": 72
+     },
+     "selector, one attempt": {
+      "accuracy": 0.33,
+      "abstain_rate": 0.0,
+      "mean_attempts": 1.0,
+      "seconds_per_decision": 4.5,
+      "wolpaw_bits_per_min": 0.30865002316130463,
+      "utility_bits_per_min": 0.0,
+      "n_decisions": 1000
+     },
+     "selector, stop at 95%": {
+      "accuracy": 0.0,
+      "abstain_rate": 1.0,
+      "mean_attempts": 5.999,
+      "seconds_per_decision": 26.9955,
+      "wolpaw_bits_per_min": 0.0,
+      "utility_bits_per_min": 0.0,
+      "n_decisions": 1000
+     },
+     "yes/no, one attempt": {
+      "accuracy": 0.5555555555555556,
+      "n_trials": 36
+     }
+    }
+   }
+  },
+  "10": {
+   "n_trials": 120,
+   "warmup": {
+    "logvar-lda": {
+     "no warm-up": {
+      "accuracy": 0.3888888888888889,
+      "n_trials": 72
+     },
+     "re-centre on 16, no labels": {
+      "accuracy": 0.4861111111111111,
+      "n_trials": 72
+     },
+     "warm-up of 4": {
+      "accuracy": 0.4305555555555556,
+      "n_trials": 72
+     },
+     "warm-up of 8": {
+      "accuracy": 0.5555555555555556,
+      "n_trials": 72
+     },
+     "warm-up of 16": {
+      "accuracy": 0.5555555555555556,
+      "n_trials": 72
+     },
+     "selector, one attempt": {
+      "accuracy": 0.512,
+      "abstain_rate": 0.0,
+      "mean_attempts": 1.0,
+      "seconds_per_decision": 4.5,
+      "wolpaw_bits_per_min": 3.0260511428890258,
+      "utility_bits_per_min": 0.5071880002307704,
+      "n_decisions": 1000
+     },
+     "selector, stop at 95%": {
+      "accuracy": 0.869757174392936,
+      "abstain_rate": 0.547,
+      "mean_attempts": 5.086,
+      "seconds_per_decision": 22.887,
+      "wolpaw_bits_per_min": 1.4672072604395547,
+      "utility_bits_per_min": 1.3919581537333525,
+      "n_decisions": 1000
+     },
+     "yes/no, one attempt": {
+      "accuracy": 0.6857142857142857,
+      "n_trials": 35
+     }
+    },
+    "ts-lr": {
+     "no warm-up": {
+      "accuracy": 0.3472222222222222,
+      "n_trials": 72
+     },
+     "re-centre on 16, no labels": {
+      "accuracy": 0.4861111111111111,
+      "n_trials": 72
+     },
+     "warm-up of 4": {
+      "accuracy": 0.4583333333333333,
+      "n_trials": 72
+     },
+     "warm-up of 8": {
+      "accuracy": 0.4861111111111111,
+      "n_trials": 72
+     },
+     "warm-up of 16": {
+      "accuracy": 0.4861111111111111,
+      "n_trials": 72
+     },
+     "selector, one attempt": {
+      "accuracy": 0.541,
+      "abstain_rate": 0.0,
+      "mean_attempts": 1.0,
+      "seconds_per_decision": 4.5,
+      "wolpaw_bits_per_min": 3.6981067091219653,
+      "utility_bits_per_min": 1.7328923341217985,
+      "n_decisions": 1000
+     },
+     "selector, stop at 95%": {
+      "accuracy": 0.3531746031746032,
+      "abstain_rate": 0.748,
+      "mean_attempts": 5.109,
+      "seconds_per_decision": 22.9905,
+      "wolpaw_bits_per_min": 0.024948225109017258,
+      "utility_bits_per_min": 0.0,
+      "n_decisions": 1000
+     },
+     "yes/no, one attempt": {
+      "accuracy": 0.7142857142857143,
+      "n_trials": 35
+     }
+    }
+   }
+  }
+ },
+ "summary": "Daily warm-up (scored on trials after the first 16 of each session; chance 25%, yes/no 50%)\n  logvar-lda  no warm-up                    38.6%\n  logvar-lda  re-centre on 16, no labels    47.6%  better than no warm-up for 8/10, p=0.020\n  logvar-lda  warm-up of 4                  39.4%  better than no warm-up for 7/10, p=0.377\n  logvar-lda  warm-up of 8                  46.4%  better than no warm-up for 7/10, p=0.042\n  logvar-lda  warm-up of 16                 52.1%  better than no warm-up for 9/10, p=0.003\n  logvar-lda  selector, one attempt         52.6%  gives up  0.0%  utility 2.02 b/min (>0 for 7/10)\n  logvar-lda  selector, stop at 95%         79.3%  gives up 52.8%  utility 1.41 b/min (>0 for 9/10)\n  logvar-lda  yes/no, one attempt           72.7%  80%+ for 4/10\n  ts-lr       no warm-up                    35.2%\n  ts-lr       re-centre on 16, no labels    39.5%  better than no warm-up for 7/10, p=0.053\n  ts-lr       warm-up of 4                  36.3%  better than no warm-up for 4/10, p=0.566\n  ts-lr       warm-up of 8                  37.8%  better than no warm-up for 6/10, p=0.158\n  ts-lr       warm-up of 16                 41.3%  better than no warm-up for 7/10, p=0.025\n  ts-lr       selector, one attempt         43.2%  gives up  0.0%  utility 0.57 b/min (>0 for 3/10)\n  ts-lr       selector, stop at 95%         32.1%  gives up 84.8%  utility 0.17 b/min (>0 for 3/10)\n  ts-lr       yes/no, one attempt           64.1%  80%+ for 1/10"
+}

@@ -1,0 +1,77 @@
+{
+ "condition": "inner_speech",
+ "seconds_per_attempt": 4.5,
+ "results": {
+  "1": {
+   "n_trials": 200,
+   "sameday": {
+    "same sitting": 0.20833333333333334,
+    "another day": 0.26319444444444445
+   }
+  },
+  "2": {
+   "n_trials": 240,
+   "sameday": {
+    "same sitting": 0.3208333333333333,
+    "another day": 0.29583333333333334
+   }
+  },
+  "3": {
+   "n_trials": 180,
+   "sameday": {
+    "same sitting": 0.21388888888888888,
+    "another day": 0.28523809523809524
+   }
+  },
+  "4": {
+   "n_trials": 240,
+   "sameday": {
+    "same sitting": 0.21250000000000002,
+    "another day": 0.24166666666666667
+   }
+  },
+  "5": {
+   "n_trials": 240,
+   "sameday": {
+    "same sitting": 0.23749999999999996,
+    "another day": 0.2270833333333333
+   }
+  },
+  "6": {
+   "n_trials": 216,
+   "sameday": {
+    "same sitting": 0.2505952380952381,
+    "another day": 0.2371323529411765
+   }
+  },
+  "7": {
+   "n_trials": 240,
+   "sameday": {
+    "same sitting": 0.25416666666666665,
+    "another day": 0.28541666666666665
+   }
+  },
+  "8": {
+   "n_trials": 200,
+   "sameday": {
+    "same sitting": 0.225,
+    "another day": 0.2298611111111111
+   }
+  },
+  "9": {
+   "n_trials": 240,
+   "sameday": {
+    "same sitting": 0.22916666666666666,
+    "another day": 0.2770833333333333
+   }
+  },
+  "10": {
+   "n_trials": 240,
+   "sameday": {
+    "same sitting": 0.2541666666666667,
+    "another day": 0.24375
+   }
+  }
+ },
+ "summary": "Tested in the same sitting vs on another day (filter-bank LDA, chance 25%)\n  same sitting  24.1%   another day  25.9%   higher for 4/10, p=0.9199"
+}
