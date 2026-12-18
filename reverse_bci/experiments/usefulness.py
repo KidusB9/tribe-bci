@@ -51,7 +51,7 @@ from reverse_bci.riemannian import (TangentSpaceClassifier, covariances,
                                     log_euclidean_mean, tangent_vectors)
 from reverse_bci.selector import (EvidenceAccumulator, apply_temperature,
                                   fit_temperature, simulate_selections)
-from reverse_bci.warmup import first_trials, warmup_proba
+from reverse_bci.warmup import first_trials, replay_day, warmup_proba
 
 N_CLASSES = 4
 FILTER_BANK = [(1, 4), (4, 8), (8, 13), (13, 30), (30, 60), (60, 100)]
@@ -354,6 +354,15 @@ def analyse_warmup(X, F, y, ses, models, seconds_per_attempt, seed):
         for name in WARMUP_SETTINGS:
             P, Y, _ = _warmup_proba_all(kind, F, C, y, ses, name)
             res[name] = {"accuracy": float((P.argmax(1) == Y).mean()), "n_trials": int(len(Y))}
+        # keep learning from each word once it has been decoded and confirmed
+        hit = n = 0
+        for today in np.unique(ses):
+            Z = _warmup_features(kind, F, C, ses, today)
+            pred, true = replay_day(Z, y, ses, today, WARMUP_SCORE_FROM,
+                                    lda if kind == "logvar" else _ts_lr)
+            hit += int((pred == true).sum())
+            n += len(true)
+        res["warm-up of 16, then learn during use"] = {"accuracy": hit / max(n, 1), "n_trials": n}
         # what the person gets with a warm-up of 16
         P, Y, G = _warmup_proba_all(kind, F, C, y, ses, "warm-up of 16")
         for sel in ("one attempt", "stop at 95%"):
@@ -475,6 +484,13 @@ def summarise(results, a):
                 r = [results[s]["warmup"][m][key] for s in subs]
                 acc = [x["accuracy"] for x in r]
                 extra = ""
+                if key == "warm-up of 16, then learn during use":
+                    w16 = [results[s]["warmup"][m]["warm-up of 16"]["accuracy"] for s in subs]
+                    d = np.array(acc) - np.array(w16)
+                    p = (float(wilcoxon(d, alternative="greater").pvalue)
+                         if len(d) > 1 and np.any(d != 0) else float("nan"))
+                    extra = (f"  better than warm-up of 16 alone for {int((d > 0).sum())}/{len(d)}, "
+                             f"p={p:.3f}")
                 if key in WARMUP_SETTINGS and key != "no warm-up":
                     better = sum(a_ > b_ for a_, b_ in zip(acc, base))
                     d = np.array(acc) - np.array(base)

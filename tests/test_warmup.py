@@ -69,3 +69,17 @@ def test_warmup_never_reads_labels_after_the_warmup():
     y2[later] = 1 - y2[later]
     assert np.allclose(warmup_proba(Z, y, ses, today, warm, lda),
                        warmup_proba(Z, y2, ses, today, warm, lda))
+
+
+def test_replay_day_decodes_before_it_learns():
+    from reverse_bci.warmup import replay_day
+    Z, y, ses = _shifted_days()
+    pred, true = replay_day(Z, y, ses, 2, 10, lda)
+    assert len(pred) == (ses == 2).sum() - 10
+    # flipping the label of the last trial cannot change any prediction
+    y2 = y.copy()
+    last = np.flatnonzero(ses == 2)[-1]
+    y2[last] = 1 - y2[last]
+    pred2, _ = replay_day(Z, y2, ses, 2, 10, lda)
+    assert np.array_equal(pred, pred2)
+    assert (pred == true).mean() > 0.55
