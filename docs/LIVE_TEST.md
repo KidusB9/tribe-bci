@@ -26,9 +26,10 @@ decoder, without saying more wrong things?
 
 ## Equipment
 
-- A headset `reverse_bci.headsets` supports (Muse, Emotiv), or a research EEG
-  system. Record the model and channel count, since every offline number
-  comes from 128 channels.
+- A headset `reverse_bci.headsets` supports (Muse, Emotiv, or any device
+  streaming over Lab Streaming Layer), or a research EEG system. Record the
+  model and channel count, since every offline number comes from 128
+  channels.
 - A quiet room, a screen at eye level, and speakers for the spoken phrase.
 - Two face electrodes by the mouth, recorded alongside the EEG. On recorded
   data they decode spoken words at 86% against 39% for 128 scalp electrodes
