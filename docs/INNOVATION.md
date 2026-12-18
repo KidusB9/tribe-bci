@@ -42,7 +42,8 @@ All numbers below come from
 
 ### Inner speech (imagined words): no usable signal yet
 
-- Best single attempt: 27.5% (Riemannian model, chance 25%). Nominal
+- Best single attempt: 27.5% (Riemannian model, chance 25%). The neural
+  models score 25.8% (EEGNet) and 26.3% (ShallowConvNet). Nominal
   p = 0.010 across people, but not significant once corrected for the
   number of tests run. The filter-bank LDA scores 24.9%.
 - No frequency band or electrode group lifts it above 26.7%.
@@ -110,8 +111,9 @@ of the user's own data is worth more than nine other people's.
 - **Be explicit about muscle.** Many people with dysarthria or early ALS
   still have some face movement. A decoder that uses that on purpose, and
   says so, could help them sooner than a pure brain decoder.
-- **Run the neural models (EEGNet, ShallowConvNet) under this protocol.**
-  They have not been tested on all 10 people with session held out yet.
+- **Look beyond the current models.** EEGNet (25.8%) and ShallowConvNet
+  (26.3%) do no better than the classical models with sessions held out,
+  so a bigger network on the same signal is unlikely to be the answer.
 - **Close the loop.** Every number here is offline. People adapt when they
   see feedback, so an online test is the only real proof.
 

@@ -1,0 +1,148 @@
+{
+ "condition": "inner_speech",
+ "cv": "session",
+ "epochs": 150,
+ "selection": "final epoch",
+ "results": {
+  "sub-01": {
+   "EEGNet": {
+    "accuracy": 0.26,
+    "balanced_accuracy": 0.26,
+    "kappa": 0.013,
+    "binomial_p": 0.398
+   },
+   "ShallowConvNet": {
+    "accuracy": 0.275,
+    "balanced_accuracy": 0.275,
+    "kappa": 0.033,
+    "binomial_p": 0.229
+   }
+  },
+  "sub-02": {
+   "EEGNet": {
+    "accuracy": 0.267,
+    "balanced_accuracy": 0.267,
+    "kappa": 0.022,
+    "binomial_p": 0.298
+   },
+   "ShallowConvNet": {
+    "accuracy": 0.271,
+    "balanced_accuracy": 0.271,
+    "kappa": 0.028,
+    "binomial_p": 0.249
+   }
+  },
+  "sub-03": {
+   "EEGNet": {
+    "accuracy": 0.21100000000000002,
+    "balanced_accuracy": 0.21100000000000002,
+    "kappa": -0.052,
+    "binomial_p": 0.904
+   },
+   "ShallowConvNet": {
+    "accuracy": 0.278,
+    "balanced_accuracy": 0.278,
+    "kappa": 0.037,
+    "binomial_p": 0.218
+   }
+  },
+  "sub-04": {
+   "EEGNet": {
+    "accuracy": 0.271,
+    "balanced_accuracy": 0.271,
+    "kappa": 0.028,
+    "binomial_p": 0.249
+   },
+   "ShallowConvNet": {
+    "accuracy": 0.258,
+    "balanced_accuracy": 0.258,
+    "kappa": 0.011,
+    "binomial_p": 0.407
+   }
+  },
+  "sub-05": {
+   "EEGNet": {
+    "accuracy": 0.3,
+    "balanced_accuracy": 0.3,
+    "kappa": 0.067,
+    "binomial_p": 0.045
+   },
+   "ShallowConvNet": {
+    "accuracy": 0.242,
+    "balanced_accuracy": 0.242,
+    "kappa": -0.011,
+    "binomial_p": 0.641
+   }
+  },
+  "sub-06": {
+   "EEGNet": {
+    "accuracy": 0.259,
+    "balanced_accuracy": 0.259,
+    "kappa": 0.012,
+    "binomial_p": 0.402
+   },
+   "ShallowConvNet": {
+    "accuracy": 0.264,
+    "balanced_accuracy": 0.264,
+    "kappa": 0.019,
+    "binomial_p": 0.343
+   }
+  },
+  "sub-07": {
+   "EEGNet": {
+    "accuracy": 0.271,
+    "balanced_accuracy": 0.271,
+    "kappa": 0.028,
+    "binomial_p": 0.249
+   },
+   "ShallowConvNet": {
+    "accuracy": 0.258,
+    "balanced_accuracy": 0.258,
+    "kappa": 0.011,
+    "binomial_p": 0.407
+   }
+  },
+  "sub-08": {
+   "EEGNet": {
+    "accuracy": 0.205,
+    "balanced_accuracy": 0.205,
+    "kappa": -0.06,
+    "binomial_p": 0.942
+   },
+   "ShallowConvNet": {
+    "accuracy": 0.27,
+    "balanced_accuracy": 0.27,
+    "kappa": 0.027,
+    "binomial_p": 0.281
+   }
+  },
+  "sub-09": {
+   "EEGNet": {
+    "accuracy": 0.29600000000000004,
+    "balanced_accuracy": 0.29600000000000004,
+    "kappa": 0.061,
+    "binomial_p": 0.061
+   },
+   "ShallowConvNet": {
+    "accuracy": 0.275,
+    "balanced_accuracy": 0.275,
+    "kappa": 0.033,
+    "binomial_p": 0.205
+   }
+  },
+  "sub-10": {
+   "EEGNet": {
+    "accuracy": 0.242,
+    "balanced_accuracy": 0.242,
+    "kappa": -0.011,
+    "binomial_p": 0.641
+   },
+   "ShallowConvNet": {
+    "accuracy": 0.23800000000000002,
+    "balanced_accuracy": 0.23800000000000002,
+    "kappa": -0.017,
+    "binomial_p": 0.696
+   }
+  }
+ }
+}
