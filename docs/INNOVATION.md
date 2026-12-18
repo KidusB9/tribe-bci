@@ -167,6 +167,16 @@ against 2 of 10), which is not significant (p = 0.16): the recorded days hold
 only about 24 attempts after the warm-up. For inner speech the board does not
 work.
 
+### A second dataset: imagined sentences look decodable until time is controlled
+
+On Chisco, 39 sentence categories imagined by 3 people (see
+[CHISCO.md](CHISCO.md)), a random trial split gives 10.0% against 2.6%
+chance. But a rule that uses no EEG at all, only when each trial was
+recorded, gives 19.2%, and the decoder still gives 9.4% when each label is
+moved onto the wrong trial. With whole runs or days held out the decoder is
+at chance (3.0% and 2.5%). Sentence meaning is not readable from this EEG
+with these models, and a random split would have said it was.
+
 ### Other people's data does not replace calibration
 
 Training on the other nine people and aligning to the new user's own
