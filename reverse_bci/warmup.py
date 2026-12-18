@@ -90,3 +90,42 @@ def warmup_proba(
         idx = np.concatenate([past] + [np.flatnonzero(warm & keep)] * weight)
     model = factory().fit(Z[idx], y[idx])
     return model.predict_proba(Z[sessions == today])
+
+
+def replay_day(
+    Z: np.ndarray,
+    y: np.ndarray,
+    sessions: np.ndarray,
+    today,
+    n_warm: int,
+    factory: Callable,
+    *,
+    weight: int = 5,
+    learn_during_use: bool = True,
+) -> tuple[np.ndarray, np.ndarray]:
+    """Decode a day trial by trial, in recording order, after its warm-up.
+
+    With ``learn_during_use``, each trial joins the training set once it has
+    been decoded, as if the person had confirmed the right word (for example
+    by undoing a wrong choice and trying again). The re-centring reference
+    grows the same way. A trial is always decoded before its label is used.
+
+    Returns the predicted and true labels of the trials after the warm-up.
+    """
+    y = np.asarray(y)
+    sessions = np.asarray(sessions)
+    day = np.flatnonzero(sessions == today)
+    past = np.flatnonzero(sessions != today)
+    seen = list(day[:n_warm])
+    model = None
+    pred = []
+    for i in day[n_warm:]:
+        if model is None or learn_during_use:
+            ref = sessions != today
+            ref[seen] = True
+            Zr = recentre(Z, sessions, ref) if len(seen) >= 2 else Z
+            tr = np.concatenate([past] + [np.asarray(seen, dtype=int)] * weight)
+            model = factory().fit(Zr[tr], y[tr])
+        pred.append(model.predict(Zr[[i]])[0])
+        seen.append(i)
+    return np.asarray(pred), y[day[n_warm:]]

@@ -124,7 +124,16 @@ each session.
 | Warm-up of 8 trials | 46.4% | 7/10, p = 0.042 |
 | Warm-up of 16 trials | **52.1%** | **9/10, p = 0.003** |
 
-With a 16-trial warm-up, what a person gets:
+The decoder can also keep learning during the day. In real use, a person
+who gets the wrong word undoes it and tries again, so each word they keep
+tells the decoder what they meant. `replay_day` in `reverse_bci/warmup.py`
+replays a day in recording order: it decodes each trial first, then adds it
+to the training set. After the 16-trial warm-up this lifts accuracy on the
+same trials from 52.1% to **58.4%** (better for 8 of 10 people, p = 0.005).
+It assumes every word is confirmed, which an undo makes possible but which
+has not been tested with real users.
+
+With a 16-trial warm-up (and no learning during use), what a person gets:
 
 - **4-word selector, one attempt:** 52.6% correct, utility 2.02 bits per
   minute on average, above zero for 7 of 10 people. The selector check
@@ -137,8 +146,9 @@ With a 16-trial warm-up, what a person gets:
 
 The Riemannian model gains less (35.2% to 41.3%, p = 0.025), so the
 filter-bank LDA is the one to use with the warm-up. For inner speech the
-warm-up adds 1 to 2 points (24.4% to 26.3% with the LDA) and utility stays at
-zero: it fixes day-to-day drift, not a missing signal.
+warm-up adds 1 to 2 points (24.4% to 26.3% with the LDA), learning during
+use adds nothing (24.6%), and utility stays at zero: they fix day-to-day
+drift, not a missing signal.
 
 This is still mostly muscle signal (see above), so it can help people who
 can still move their face or mouth a little, such as people with dysarthria
@@ -153,8 +163,9 @@ of the user's own data is worth more than nine other people's.
 
 ## What we think would actually help next
 
-- **Use the daily warm-up by default** wherever the decoder runs across days,
-  and test it online, where the warm-up happens just before real use.
+- **Use the daily warm-up and learning during use by default** wherever the
+  decoder runs across days, and test both online, with a real undo, where
+  the warm-up happens just before use.
 
 - **Test on recordings where the target users' signal exists.** Attempted
   speech or attempted movement from people who cannot move, or at least
