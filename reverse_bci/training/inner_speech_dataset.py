@@ -83,6 +83,7 @@ class InnerSpeechDataset(Dataset):
         channel_method: str = "speech",
         normalize: bool = True,
         augment: bool = False,
+        signals: str = "eeg",
     ):
         self.data_dir = Path(data_dir)
         self.subjects = subjects or [1]
@@ -92,6 +93,11 @@ class InnerSpeechDataset(Dataset):
         self.t_end = t_end
         self.channel_select = channel_select
         self.channel_method = channel_method
+        # "eeg": the 128 scalp electrodes. "exg": the 8 external electrodes
+        # around the eyes and mouth, stored in the same derivatives folder.
+        if signals not in ("eeg", "exg"):
+            raise ValueError("signals must be 'eeg' or 'exg'")
+        self.signals = signals
         self.normalize = normalize
         self.augment = augment
 
@@ -116,7 +122,7 @@ class InnerSpeechDataset(Dataset):
             for ses_num in self.sessions:
                 sub_id = f"sub-{sub_num:02d}"
                 ses_id = f"ses-{ses_num:02d}"
-                eeg_path = self.data_dir / "derivatives" / sub_id / ses_id / f"{sub_id}_{ses_id}_eeg-epo.fif"
+                eeg_path = self.data_dir / "derivatives" / sub_id / ses_id / f"{sub_id}_{ses_id}_{self.signals}-epo.fif"
                 evt_path = self.data_dir / "derivatives" / sub_id / ses_id / f"{sub_id}_{ses_id}_events.dat"
 
                 if not eeg_path.exists():

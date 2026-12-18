@@ -20,6 +20,9 @@ Run::
 
     python -m reverse_bci.speller.replay --data /path/to/ds003626 \
         --condition pronounced --jobs 4 --out results/speller/pronounced.json
+
+Add ``--sensors mouth`` to decode from the two electrodes nearest the mouth
+instead of the 128 scalp electrodes (see :mod:`reverse_bci.experiments.muscle`).
 """
 from __future__ import annotations
 
@@ -129,8 +132,9 @@ def summarise_person(days, seconds_per_attempt):
 
 def _job(args):
     subject, a = args
-    from reverse_bci.experiments.usefulness import _load, filterbank_logvar
-    X, y, ses, sfreq, _ = _load(a.data, subject, a.condition)
+    from reverse_bci.experiments.muscle import load_sensors
+    from reverse_bci.experiments.usefulness import filterbank_logvar
+    X, y, ses, sfreq, _ = load_sensors(a.data, subject, a.condition, getattr(a, "sensors", "eeg"))
     F = filterbank_logvar(X, sfreq)
     board = Board.from_json(a.board) if a.board else default_board()
     out = {}
@@ -145,7 +149,7 @@ def _job(args):
 def summarise(results):
     from scipy.stats import wilcoxon
     subs = sorted(results)
-    lines = ["Phrase speller replayed on recorded EEG (each day decoded by a model trained on the "
+    lines = ["Phrase speller replayed on recorded data (each day decoded by a model trained on the "
              "person's other days)"]
     keys = [("attempt_accuracy", "one attempt right", 100, "%"),
             ("selection_accuracy", "choices right", 100, "%"),
@@ -178,6 +182,9 @@ def main():
     p.add_argument("--data", required=True)
     p.add_argument("--condition", default="pronounced", choices=["pronounced", "inner_speech", "visualized"])
     p.add_argument("--subjects", type=int, nargs="+", default=list(range(1, 11)))
+    p.add_argument("--sensors", default="eeg", choices=["eeg", "face", "mouth"],
+                   help="eeg: 128 scalp electrodes; face: the 8 external electrodes; "
+                        "mouth: the 2 external electrodes nearest the mouth (EXG7, EXG8)")
     p.add_argument("--board", default=None, help="JSON phrase board (default: built-in)")
     p.add_argument("--threshold", type=float, default=0.9)
     p.add_argument("--max-attempts", type=int, default=6)
@@ -192,7 +199,7 @@ def main():
     print(text)
     if a.out:
         Path(a.out).parent.mkdir(parents=True, exist_ok=True)
-        json.dump({"condition": a.condition, "threshold": a.threshold, "max_attempts": a.max_attempts,
+        json.dump({"condition": a.condition, "sensors": a.sensors, "threshold": a.threshold, "max_attempts": a.max_attempts,
                    "seconds_per_attempt": a.seconds_per_attempt,
                    "results": {str(k): v for k, v in results.items()}, "summary": text},
                   open(a.out, "w"), indent=1, default=float)

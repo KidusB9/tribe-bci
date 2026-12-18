@@ -390,10 +390,10 @@ def analyse_warmup(X, F, y, ses, models, seconds_per_attempt, seed):
 
 # ---------------------------------------------------------------- driver
 
-def _load(data_dir, subject, condition):
+def _load(data_dir, subject, condition, signals="eeg"):
     from reverse_bci.training.inner_speech_dataset import InnerSpeechDataset
     ds = InnerSpeechDataset(data_dir=data_dir, subjects=[subject], condition=condition,
-                            t_start=0.5, t_end=3.5, normalize=False)
+                            t_start=0.5, t_end=3.5, normalize=False, signals=signals)
     X = np.asarray(ds.eeg_data, dtype=np.float64)
     return X, np.asarray(ds.labels), np.asarray(ds.session_ids), ds.sfreq, list(ds.ch_names)
 
