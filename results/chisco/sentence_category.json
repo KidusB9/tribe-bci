@@ -1,0 +1,188 @@
+{
+ "people": {
+  "01": {
+   "trials": 6243,
+   "categories": 39,
+   "chance_balanced": 0.02564102564102564,
+   "majority": 0.04789364087778312,
+   "random/eeg": {
+    "accuracy": 0.11805221848470286,
+    "balanced_accuracy": 0.10777690666139524
+   },
+   "random/time_only": {
+    "accuracy": 0.1960595867371456,
+    "balanced_accuracy": 0.197419312594554
+   },
+   "random/eeg_shifted_labels": {
+    "balanced_accuracy": 0.09280507706575372,
+    "each": [
+     0.09685044753852075,
+     0.09404676476293188,
+     0.0897420160085955,
+     0.08870023649634778,
+     0.0946859205223727
+    ]
+   },
+   "run/eeg": {
+    "accuracy": 0.03940413262854397,
+    "balanced_accuracy": 0.02995235759502143,
+    "permutation_p": 0.047619047619047616
+   },
+   "run/time_only": {
+    "accuracy": 0.03459875060067275,
+    "balanced_accuracy": 0.018766110549719144
+   },
+   "run/eeg_shifted_labels": {
+    "balanced_accuracy": 0.028973087163779897,
+    "each": [
+     0.028172242157993334,
+     0.027796610100422017,
+     0.030912519178994922,
+     0.03082524812060325,
+     0.027158816260885954
+    ]
+   },
+   "session/eeg": {
+    "accuracy": 0.022745474931923755,
+    "balanced_accuracy": 0.020563521289603166
+   },
+   "session/time_only": {
+    "accuracy": 0.019221528111484865,
+    "balanced_accuracy": 0.010425093071715835
+   },
+   "session/eeg_shifted_labels": {
+    "balanced_accuracy": 0.023538211117653984,
+    "each": [
+     0.02697701792344904,
+     0.01915108374254963,
+     0.022548230366135267,
+     0.025543368841890093,
+     0.023471354714245902
+    ]
+   }
+  },
+  "02": {
+   "trials": 6395,
+   "categories": 39,
+   "chance_balanced": 0.02564102564102564,
+   "majority": 0.04956997654417514,
+   "random/eeg": {
+    "accuracy": 0.10304925723221267,
+    "balanced_accuracy": 0.0921353315157824
+   },
+   "random/time_only": {
+    "accuracy": 0.19749804534792806,
+    "balanced_accuracy": 0.20023099588679422
+   },
+   "random/eeg_shifted_labels": {
+    "balanced_accuracy": 0.09025338596196165,
+    "each": [
+     0.09242495058589313,
+     0.09263428266757809,
+     0.09207906292857365,
+     0.08471334633050541,
+     0.08941528729725794
+    ]
+   },
+   "run/eeg": {
+    "accuracy": 0.03346364347146208,
+    "balanced_accuracy": 0.02634951370124958,
+    "permutation_p": 0.47619047619047616
+   },
+   "run/time_only": {
+    "accuracy": 0.04268960125097732,
+    "balanced_accuracy": 0.02241595666280209
+   },
+   "run/eeg_shifted_labels": {
+    "balanced_accuracy": 0.0299116637495839,
+    "each": [
+     0.02484399621927643,
+     0.030373229078829684,
+     0.02940208263201818,
+     0.034169108911559554,
+     0.030769901906235644
+    ]
+   },
+   "session/eeg": {
+    "accuracy": 0.03205629397967162,
+    "balanced_accuracy": 0.027992220043947223
+   },
+   "session/time_only": {
+    "accuracy": 0.02799061767005473,
+    "balanced_accuracy": 0.014543844985485364
+   },
+   "session/eeg_shifted_labels": {
+    "balanced_accuracy": 0.026379801671822745,
+    "each": [
+     0.03129220874724231,
+     0.023672509459729346,
+     0.026276231647634336,
+     0.025599240272035896,
+     0.02505881823247182
+    ]
+   }
+  },
+  "03": {
+   "trials": 5132,
+   "categories": 39,
+   "chance_balanced": 0.02564102564102564,
+   "majority": 0.051831644583008575,
+   "random/eeg": {
+    "accuracy": 0.11593920498830865,
+    "balanced_accuracy": 0.09959890373235429
+   },
+   "random/time_only": {
+    "accuracy": 0.1818004676539361,
+    "balanced_accuracy": 0.17953224857402886
+   },
+   "random/eeg_shifted_labels": {
+    "balanced_accuracy": 0.10009229521177695,
+    "each": [
+     0.10440319317689482,
+     0.09823367815606879,
+     0.1009320758287708,
+     0.0974536441036423,
+     0.09943888479350815
+    ]
+   },
+   "run/eeg": {
+    "accuracy": 0.04423226812159002,
+    "balanced_accuracy": 0.033604501823818085,
+    "permutation_p": 0.047619047619047616
+   },
+   "run/time_only": {
+    "accuracy": 0.03604832424006235,
+    "balanced_accuracy": 0.01842755367847167
+   },
+   "run/eeg_shifted_labels": {
+    "balanced_accuracy": 0.031442223909431265,
+    "each": [
+     0.03293259514188902,
+     0.031361216484268095,
+     0.03110978315297872,
+     0.032406555573119736,
+     0.029400969194900758
+    ]
+   },
+   "session/eeg": {
+    "accuracy": 0.03176149649259548,
+    "balanced_accuracy": 0.025091388049252063
+   },
+   "session/time_only": {
+    "accuracy": 0.027084957131722525,
+    "balanced_accuracy": 0.013492330086216548
+   },
+   "session/eeg_shifted_labels": {
+    "balanced_accuracy": 0.02934854861923003,
+    "each": [
+     0.031193692066079148,
+     0.031800945127851726,
+     0.027433837535732815,
+     0.029365570825940275,
+     0.026948697540546174
+    ]
+   }
+  }
+ },
+ "summary": "Chisco sentence categories: balanced accuracy (chance about 2.6%)\n  random   eeg  10.0% | time_only  19.2% | eeg_shifted_labels   9.4%\n  run      eeg   3.0% | time_only   2.0% | eeg_shifted_labels   3.0%\n  session  eeg   2.5% | time_only   1.3% | eeg_shifted_labels   2.6%\n  runs held out, EEG permutation p per person: 0.048, 0.476, 0.048\n  runs held out, EEG above chance for 3/3 people, Wilcoxon p=0.125"
+}
