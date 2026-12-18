@@ -21,6 +21,12 @@ Two sources of EEG:
         python -m reverse_bci.speller.app headset --headset muse \
             --profile me.npz use
 
+    With two face electrodes on any board that streams over Lab Streaming
+    Layer (see docs/FACE_SENSORS.md), check the contact first::
+
+        python -m reverse_bci.speller.app headset --headset lsl --channels 0 1 \
+            --mains 60 check
+
 On every screen, attempt the word for the direction of your choice: up, down
 or right picks an option, left goes back (or undoes the last phrase on the
 first screen). The speller waits until it is confident, and says
@@ -32,13 +38,13 @@ import argparse
 import os
 import time
 from collections import deque
+from collections.abc import Callable
 from pathlib import Path
-from typing import Callable, Optional
 
 import numpy as np
 
 from reverse_bci.selector import EvidenceAccumulator
-from reverse_bci.speller.board import BACK, DIRECTIONS, Board, default_board
+from reverse_bci.speller.board import DIRECTIONS, Board, default_board
 from reverse_bci.speller.decoder import AdaptiveDecoder
 from reverse_bci.speller.session import SpellerSession
 
@@ -77,7 +83,7 @@ def speak(text: str) -> None:
 
 # ---------------------------------------------------------------- core loop
 
-def run_speller(next_features: Callable[[SpellerSession], Optional[np.ndarray]],
+def run_speller(next_features: Callable[[SpellerSession], np.ndarray | None],
                 decoder: AdaptiveDecoder, board: Board, *, threshold=0.9, max_attempts=6,
                 learn=True, show=print, on_phrase=speak, stop: Callable[[SpellerSession], bool] = None,
                 on_confirmed: Callable[[np.ndarray, int], None] = None,
@@ -139,8 +145,9 @@ def run_speller(next_features: Callable[[SpellerSession], Optional[np.ndarray]],
 # ---------------------------------------------------------------- replay source
 
 def run_replay(a) -> SpellerSession:
-    from reverse_bci.experiments.usefulness import _load, filterbank_logvar
-    X, y, ses, sfreq, _ = _load(a.data, a.subject, a.condition)
+    from reverse_bci.experiments.muscle import load_sensors
+    from reverse_bci.experiments.usefulness import filterbank_logvar
+    X, y, ses, sfreq, _ = load_sensors(a.data, a.subject, a.condition, a.sensors)
     F = filterbank_logvar(X, sfreq)
     days = np.unique(ses)
     today = days[a.day - 1]
@@ -199,10 +206,28 @@ class Recorder:
         return data[:, a:b]
 
 
-def _features(rec: Recorder, epoch: np.ndarray) -> np.ndarray:
+def remove_mains(x: np.ndarray, sfreq: float, mains: float | None) -> np.ndarray:
+    """Notch out mains hum and its harmonics below the Nyquist frequency."""
+    if not mains:
+        return x
+    from scipy.signal import filtfilt, iirnotch
+    f = mains
+    while f < sfreq / 2 - 1:
+        b, a = iirnotch(f, 30.0, fs=sfreq)
+        x = filtfilt(b, a, x, axis=-1)
+        f += mains
+    return x
+
+
+def features(epoch: np.ndarray, sfreq: float, mains: float | None = None) -> np.ndarray:
+    """Filter-bank log power of one epoch (channels, samples), as used in training."""
     from reverse_bci.experiments.usefulness import filterbank_logvar
-    bands = [b for b in [(1, 4), (4, 8), (8, 13), (13, 30), (30, 60), (60, 100)] if b[0] < rec.sfreq / 2 - 1]
-    return filterbank_logvar(epoch[None], rec.sfreq, bands)[0]
+    bands = [b for b in [(1, 4), (4, 8), (8, 13), (13, 30), (30, 60), (60, 100)] if b[0] < sfreq / 2 - 1]
+    return filterbank_logvar(remove_mains(epoch, sfreq, mains)[None], sfreq, bands)[0]
+
+
+def _features(rec: Recorder, epoch: np.ndarray) -> np.ndarray:
+    return features(epoch, rec.sfreq, getattr(rec, "mains", None))
 
 
 def _cued(rec, word_index, prompt=print):
@@ -238,16 +263,60 @@ def _csv_logger(path):
     return log
 
 
-def run_headset(a):
+def contact_check(rest: np.ndarray, active: np.ndarray, sfreq: float,
+                  mains: float | None = None) -> list[str]:
+    """Compare 20-100 Hz power at rest and while moving the mouth, per channel.
+
+    Returns one line per channel. Face electrodes that sit well show at least
+    3 times more power while the mouth moves; a flat or unchanged channel
+    usually has a loose electrode or sits too far from the muscle.
+    """
+    from reverse_bci.experiments.usefulness import bandpass
+    hi = min(100, sfreq / 2 - 1)
+    r = bandpass(remove_mains(rest, sfreq, mains), 20, hi, sfreq).std(-1)
+    m = bandpass(remove_mains(active, sfreq, mains), 20, hi, sfreq).std(-1)
+    lines = []
+    for i, (a, b) in enumerate(zip(r, m)):
+        if a <= 0 or not np.isfinite(a):
+            verdict = "no signal: check the cable and the electrode"
+        else:
+            ratio = (b / a) ** 2
+            verdict = (f"good, {ratio:.0f} times more power when moving" if ratio >= 3 else
+                       f"weak, only {ratio:.1f} times more power when moving: "
+                       "press the electrode on or move it closer to the mouth")
+        lines.append(f"   channel {i + 1}: {verdict}")
+    return lines
+
+
+def _open_headset(a):
     from reverse_bci.headsets import EmotivHeadset, MuseHeadset, SimulatedHeadset
+    from reverse_bci.headsets.lsl import LSLHeadset
+    if a.headset == "lsl":
+        return LSLHeadset(stream_type=a.lsl_type, name=a.lsl_name, channels=a.channels)
     kinds = {"muse": MuseHeadset, "emotiv": EmotivHeadset, "simulated": SimulatedHeadset}
     if a.headset not in kinds:
-        raise SystemExit(f"Unknown headset '{a.headset}'. Choose from: {', '.join(kinds)}.")
-    headset = kinds[a.headset]()
+        raise SystemExit(f"Unknown headset '{a.headset}'. Choose from: lsl, {', '.join(kinds)}.")
+    return kinds[a.headset]()
+
+
+def run_headset(a):
+    headset = _open_headset(a)
     if not headset.connect():
-        raise SystemExit(f"Could not connect to the {a.headset} headset.")
+        raise SystemExit(f"Could not connect to the {a.headset} device.")
     rec = Recorder(headset)
+    rec.mains = a.mains
     headset.start_streaming()
+    if a.mode == "check":
+        try:
+            input("\n   Relax your face and stay still, then press Enter.")
+            rest = rec.epoch(0.5, 4.5)
+            input("   Now say 'ah-ee-oo' over and over, then press Enter and keep going.")
+            active = rec.epoch(0.5, 4.5)
+            print("\n".join(contact_check(rest, active, rec.sfreq, a.mains)))
+        finally:
+            headset.stop_streaming()
+            headset.disconnect()
+        return
     F, y, day = _load_profile(a.profile)
     today = int(day.max()) + 1 if len(day) else 1
     new_F, new_y = [], []
@@ -313,15 +382,26 @@ def main():
     r.add_argument("--condition", default="pronounced", choices=["pronounced", "inner_speech"])
     r.add_argument("--say", default="Yes", help="the phrase the simulated person wants to say")
     r.add_argument("--delay", type=float, default=0.0, help="seconds to pause per attempt")
-    h = sub.add_parser("headset", help="use a real headset")
-    h.add_argument("--headset", default="simulated", choices=["muse", "emotiv", "simulated"])
-    h.add_argument("--profile", required=True, help="file that keeps this person's labeled days")
-    h.add_argument("mode", choices=["calibrate", "use"])
+    r.add_argument("--sensors", default="eeg", choices=["eeg", "face", "mouth"],
+                   help="eeg: 128 scalp electrodes; mouth: the 2 face electrodes by the mouth")
+    h = sub.add_parser("headset", help="use a real headset or EMG device")
+    h.add_argument("--headset", default="simulated", choices=["lsl", "muse", "emotiv", "simulated"],
+                   help="lsl: any device streaming over Lab Streaming Layer, such as a 2-electrode EMG board")
+    h.add_argument("--lsl-type", default=None, help="LSL stream type to look for, such as EMG or EXG")
+    h.add_argument("--lsl-name", default=None, help="part of the LSL stream name to match")
+    h.add_argument("--channels", type=int, nargs="+", default=None,
+                   help="LSL channel indices to use, such as 0 1 for two face electrodes")
+    h.add_argument("--mains", type=float, default=None, choices=[50.0, 60.0],
+                   help="notch out mains hum at 50 or 60 Hz (use the same value every day)")
+    h.add_argument("--profile", default=None, help="file that keeps this person's labeled days")
+    h.add_argument("mode", choices=["check", "calibrate", "use"])
     h.add_argument("--per-word", type=int, default=20)
     h.add_argument("--no-adapt", action="store_true",
                    help="use the decoder from earlier days only (the comparison condition of a test)")
     h.add_argument("--log", default=None, help="CSV file to append every attempt to")
     a = p.parse_args()
+    if a.source == "headset" and a.mode != "check" and not a.profile:
+        p.error("--profile is required for calibrate and use")
     if a.source == "replay":
         s = run_replay(a)
         print("\nResult:", " / ".join(s.spoken) or "nothing said")

@@ -47,7 +47,10 @@ python -m reverse_bci.speller.app headset calibrate --headset muse --profile me.
 python -m reverse_bci.speller.app headset use --headset muse --profile me.npz --log today.csv
 ```
 
-`--headset` accepts `muse`, `emotiv` or `simulated`. `--log` writes every
+`--headset` accepts `muse`, `emotiv`, `simulated`, or `lsl` for any device
+that streams over Lab Streaming Layer, such as a two-electrode EMG board
+([FACE_SENSORS.md](FACE_SENSORS.md)). `headset ... check` tests the electrode
+contact. `--log` writes every
 attempt with its probabilities, so a session can be scored afterwards.
 `--no-adapt` turns the warm-up and learning off, which is the comparison
 condition of the [live test](LIVE_TEST.md).
@@ -96,6 +99,6 @@ show whether it helps someone communicate.
 instead of the 128 scalp electrodes. On the same replay, right phrases per
 minute rise from 0.16 to 2.06, 9 of 10 people reach one right phrase per 2
 minutes, and choices are right 89.0% of the time. See [MUSCLE.md](MUSCLE.md)
-for who this could help and what is not yet shown. The `headset` mode does not
-yet read a two-electrode EMG device; one that streams two channels at 250 Hz
-or more can be added in `reverse_bci/headsets`.
+for who this could help and what is not yet shown. To run it live on two face
+electrodes with any device that streams over Lab Streaming Layer, see
+[FACE_SENSORS.md](FACE_SENSORS.md).
