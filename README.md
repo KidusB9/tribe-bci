@@ -53,6 +53,18 @@ This isn't a demo. These are real results on real human EEG data from the OpenNe
 
 ---
 
+## Does it help anyone yet?
+
+Not yet, and we now measure that directly. [docs/INNOVATION.md](docs/INNOVATION.md) defines what progress means for the people this is for (correct choices per minute with an undo, errors, working without muscle movement, setup time) and reports where the project stands, all with recording sessions held out:
+
+- **Inner speech:** no usable signal with the current models (best 27.5% against 25% chance; a personal yes/no is right about 51% of the time).
+- **Pronounced speech:** real signal (up to 39%), but most of it is in the 30-100 Hz band where face and jaw muscle activity dominates.
+- **New confidence-based selector** (`reverse_bci/selector.py`): repeats attempts until the decoder is sure and says "not sure" instead of guessing. It lifts pronounced-speech choices from 39% to 49% correct (while giving up on 37% of tries), still below the 50% needed to make progress with an undo for most people.
+
+Reproduce with `python -m reverse_bci.experiments.usefulness --data /path/to/ds003626 --condition pronounced --jobs 4` (or `--condition inner_speech`). Saved outputs are in `results/usefulness/`.
+
+---
+
 ## Benchmark Results
 
 **Dataset:** Inner Speech (OpenNeuro ds003626) — 128-channel BioSemi EEG recordings from human subjects imagining directional words.  
