@@ -330,6 +330,9 @@ def run_headset(a):
             return
         if len(np.unique(day)) < 2:
             raise SystemExit("Record at least two calibration days first (calibrate, on different days).")
+        if a.mode == "yesno":
+            run_yes_no_mode(a, rec, F, y, day)
+            return
         dec = AdaptiveDecoder().fit(F, y, day)
         dec.start_day(adapt=not a.no_adapt)
         if a.no_adapt:
@@ -366,6 +369,33 @@ def run_headset(a):
             print(f"Saved {len(new_y)} labeled attempts to {a.profile}.")
 
 
+def choose_yes_no(F, y, day, yes_word=None, no_word=None):
+    """The two words to use, picked from calibration unless given."""
+    from .yesno import pick_pair
+    from .board import DIRECTIONS
+    if (yes_word is None) != (no_word is None):
+        raise SystemExit("Give both --yes-word and --no-word, or neither.")
+    if yes_word is not None:
+        if yes_word == no_word:
+            raise SystemExit("--yes-word and --no-word must differ.")
+        return DIRECTIONS.index(yes_word), DIRECTIONS.index(no_word), None
+    (w1, w2), score = pick_pair(F, y, day)
+    return w1, w2, score
+
+
+def run_yes_no_mode(a, rec, F, y, day):
+    from .yesno import YesNoDecoder, ask
+    yes, no, score = choose_yes_no(F, y, day, a.yes_word, a.no_word)
+    dec = YesNoDecoder(yes, no).fit(F, y)
+    if score is not None:
+        print(f"Best pair on your calibration days: told apart {score:.0%} of the time.")
+    print(dec.instructions())
+    while True:
+        input("\n   Ask your question, then press Enter (Ctrl+C to stop). ")
+        ask(lambda: _features(rec, rec.epoch()), dec, threshold=a.threshold,
+            max_attempts=a.max_attempts, show=print)
+
+
 def main():
     for var in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
         os.environ.setdefault(var, "1")
@@ -394,14 +424,17 @@ def main():
     h.add_argument("--mains", type=float, default=None, choices=[50.0, 60.0],
                    help="notch out mains hum at 50 or 60 Hz (use the same value every day)")
     h.add_argument("--profile", default=None, help="file that keeps this person's labeled days")
-    h.add_argument("mode", choices=["check", "calibrate", "use"])
+    h.add_argument("mode", choices=["check", "calibrate", "use", "yesno"])
+    h.add_argument("--yes-word", default=None, choices=["up", "down", "right", "left"],
+                   help="word for Yes in yesno mode (default: the best pair from calibration)")
+    h.add_argument("--no-word", default=None, choices=["up", "down", "right", "left"], help="word for No in yesno mode")
     h.add_argument("--per-word", type=int, default=20)
     h.add_argument("--no-adapt", action="store_true",
                    help="use the decoder from earlier days only (the comparison condition of a test)")
     h.add_argument("--log", default=None, help="CSV file to append every attempt to")
     a = p.parse_args()
     if a.source == "headset" and a.mode != "check" and not a.profile:
-        p.error("--profile is required for calibrate and use")
+        p.error("--profile is required for calibrate, use and yesno")
     if a.source == "replay":
         s = run_replay(a)
         print("\nResult:", " / ".join(s.spoken) or "nothing said")
