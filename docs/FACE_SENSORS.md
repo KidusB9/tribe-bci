@@ -90,6 +90,26 @@ and ground where your board's instructions say. Clean the skin first.
    without them, so `--no-adapt` skips them; the [live test](LIVE_TEST.md)
    compares both.
 
+5. **Or answer yes / no questions:**
+
+   ```bash
+   python -m reverse_bci.speller.app headset --headset lsl --channels 0 1 --mains 60 \
+       --profile me.npz yesno
+   ```
+
+   This picks the two words your calibration days tell apart best and tells
+   you which one means Yes. A helper asks a question and presses Enter, and
+   you say your word. When the decoder is less than 90% sure it says nothing
+   and asks you to say it again (`--threshold` changes the bar). To choose
+   the words yourself, add `--yes-word down --no-word left`. Replaying the
+   recorded days through this mode gave 97.1% of answers right (lowest
+   person 87.9%) with 1.03 attempts per answer, for spoken words; imagined
+   words stayed near chance:
+
+   ```bash
+   python -m reverse_bci.speller.yesno --data /path/to/ds003626 --out yes_no.json
+   ```
+
 Every attempt you keep is added to your profile, so the decoder improves with
 use. To try the board without a device, replay a recorded day:
 

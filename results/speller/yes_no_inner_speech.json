@@ -1,0 +1,65 @@
+{
+ "people": {
+  "1": {
+   "right": 0.16666666666666666,
+   "attempts per answer": 16.666666666666668,
+   "questions with no answer": 31,
+   "answers": 6
+  },
+  "2": {
+   "right": 0.55,
+   "attempts per answer": 6.0,
+   "questions with no answer": 31,
+   "answers": 20
+  },
+  "3": {
+   "right": 0.7777777777777778,
+   "attempts per answer": 10.0,
+   "questions with no answer": 25,
+   "answers": 9
+  },
+  "4": {
+   "right": 0.6,
+   "attempts per answer": 8.0,
+   "questions with no answer": 34,
+   "answers": 15
+  },
+  "5": {
+   "right": 1.0,
+   "attempts per answer": 120.0,
+   "questions with no answer": 42,
+   "answers": 1
+  },
+  "6": {
+   "right": 0.8,
+   "attempts per answer": 21.6,
+   "questions with no answer": 35,
+   "answers": 5
+  },
+  "7": {
+   "right": 0.75,
+   "attempts per answer": 15.0,
+   "questions with no answer": 38,
+   "answers": 8
+  },
+  "8": {
+   "right": 0.0,
+   "attempts per answer": 33.333333333333336,
+   "questions with no answer": 35,
+   "answers": 3
+  },
+  "9": {
+   "right": 0.6666666666666666,
+   "attempts per answer": 20.0,
+   "questions with no answer": 37,
+   "answers": 6
+  },
+  "10": {
+   "right": 0.3333333333333333,
+   "attempts per answer": 13.333333333333334,
+   "questions with no answer": 37,
+   "answers": 9
+  }
+ },
+ "summary": "Yes / no replay, inner_speech, two mouth electrodes, confidence 0.9: right 56.4% (lowest person 0.0%), 26.39 attempts per answer"
+}
