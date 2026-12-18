@@ -52,6 +52,8 @@ All numbers below come from
   not significant).
 - More of the user's own calibration data does not help either, which
   suggests the limit is the signal, not the amount of training data.
+- A daily warm-up (below) adds only 1 to 2 points, so day-to-day drift is
+  not the main problem here.
 
 So with this recording setup and these models, imagined words cannot yet
 be told apart well enough to help anyone communicate.
@@ -95,6 +97,53 @@ training sessions only. One attempt is right 61% to 63% of the time
 (chance 50%, p ≤ 0.004 across people). With confidence stopping, at most 3 of
 10 people reach our 80% bar.
 
+### A test in the same sitting overstates the next day by 20 points
+
+Most demos train and test a decoder in one sitting. With pronounced speech,
+5-fold cross-validation inside one session gives **54.2%**. The same model,
+trained on that session and tested on the person's other days, gives
+**34.0%** (higher in the same sitting for all 10 people, p = 0.001). For
+one person it is 88% in the sitting and 52% the next day. A family shown the
+first number would expect a tool that does not exist yet. (Inner speech:
+24.1% vs 25.9%, both at chance.)
+
+### A one-minute warm-up each day recovers much of the loss (pronounced speech)
+
+`reverse_bci/warmup.py` uses the first 16 trials of a new day, about 72
+seconds at 4.5 seconds per attempt, before the person starts using the
+system. It re-centres that day's features on the warm-up trials only, then
+adds the warm-up trials, with their known words, to the training set. Every
+setting below is scored on the same trials: those after the first 16 of
+each session.
+
+| Filter-bank LDA, pronounced speech | One attempt (chance 25%) | Better than no warm-up |
+|:--|--:|--:|
+| No warm-up | 38.6% | |
+| Re-centre on 16 trials, no labels | 47.6% | 8/10, p = 0.020 |
+| Warm-up of 4 trials | 39.4% | 7/10, p = 0.38 |
+| Warm-up of 8 trials | 46.4% | 7/10, p = 0.042 |
+| Warm-up of 16 trials | **52.1%** | **9/10, p = 0.003** |
+
+With a 16-trial warm-up, what a person gets:
+
+- **4-word selector, one attempt:** 52.6% correct, utility 2.02 bits per
+  minute on average, above zero for 7 of 10 people. The selector check
+  above, without a warm-up and scored on all trials, gave 0.16 bits per
+  minute, above zero for 1 of 10. The minute spent on the warm-up is not
+  counted in the rate.
+- **Personal yes/no, one attempt:** right 72.7% of the time, and 4 of 10
+  people reach our 80% bar. Without a warm-up it was 61%, and at most 3 of
+  10 reached 80% even with repeated attempts.
+
+The Riemannian model gains less (35.2% to 41.3%, p = 0.025), so the
+filter-bank LDA is the one to use with the warm-up. For inner speech the
+warm-up adds 1 to 2 points (24.4% to 26.3% with the LDA) and utility stays at
+zero: it fixes day-to-day drift, not a missing signal.
+
+This is still mostly muscle signal (see above), so it can help people who
+can still move their face or mouth a little, such as people with dysarthria
+or early ALS. It is not yet a brain-only result.
+
 ### Other people's data does not replace calibration
 
 Training on the other nine people and aligning to the new user's own
@@ -103,6 +152,9 @@ word from the user** gives 31.7%, and 8 per word gives 34.6%. A few minutes
 of the user's own data is worth more than nine other people's.
 
 ## What we think would actually help next
+
+- **Use the daily warm-up by default** wherever the decoder runs across days,
+  and test it online, where the warm-up happens just before real use.
 
 - **Test on recordings where the target users' signal exists.** Attempted
   speech or attempted movement from people who cannot move, or at least

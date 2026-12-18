@@ -21,6 +21,14 @@ session the model never saw, separately for each person.
 4. ``transfer``: whether other people's recordings can replace calibration
    for a new user (feature alignment to the user's own unlabeled session,
    then 0-8 labeled trials per word from them).
+5. ``sameday``: how much a test within one sitting overstates accuracy on
+   another day. Each session is scored by 5-fold cross-validation inside it
+   (shuffled, as a quick demo would be) and by a model trained on it and
+   tested on the other sessions.
+6. ``warmup``: a short warm-up at the start of each new day
+   (:mod:`reverse_bci.warmup`). The first trials of the test session are used
+   to re-centre the features and as extra labeled training data; only the
+   trials after them are scored, the same trials for every setting.
 """
 from __future__ import annotations
 
@@ -43,6 +51,7 @@ from reverse_bci.riemannian import (TangentSpaceClassifier, covariances,
                                     log_euclidean_mean, tangent_vectors)
 from reverse_bci.selector import (EvidenceAccumulator, apply_temperature,
                                   fit_temperature, simulate_selections)
+from reverse_bci.warmup import first_trials, warmup_proba
 
 N_CLASSES = 4
 FILTER_BANK = [(1, 4), (4, 8), (8, 13), (13, 30), (30, 60), (60, 100)]
@@ -261,6 +270,115 @@ def analyse_transfer(target, data, models, seed):
     return out
 
 
+def analyse_sameday(F, y, ses, seed):
+    from sklearn.model_selection import StratifiedKFold
+    same, other = [], []
+    for s in np.unique(ses):
+        m = ses == s
+        Fs, ys = F[m], y[m]
+        k = min(5, int(np.bincount(ys).min()))
+        hit = 0
+        for tr, te in StratifiedKFold(k, shuffle=True, random_state=seed).split(Fs, ys):
+            hit += int((lda().fit(Fs[tr], ys[tr]).predict(Fs[te]) == ys[te]).sum())
+        same.append(hit / len(ys))
+        other.append(float((lda().fit(Fs, ys).predict(F[~m]) == y[~m]).mean()))
+    return {"same sitting": float(np.mean(same)), "another day": float(np.mean(other))}
+
+
+WARMUP_SCORE_FROM = 16  # score only trials after the first 16 of each session
+WARMUP_SETTINGS = {
+    # name: (warm-up trials, re-centre, use their labels)
+    "no warm-up": (0, False, False),
+    "re-centre on 16, no labels": (16, True, False),
+    "warm-up of 4": (4, True, True),
+    "warm-up of 8": (8, True, True),
+    "warm-up of 16": (16, True, True),
+}
+
+
+def _ts_lr():
+    return make_pipeline(StandardScaler(), LogisticRegression(C=0.01, max_iter=2000))
+
+
+def _warmup_features(kind, F, C, ses, today):
+    if kind == "logvar":
+        return F
+    # tangent space at the mean of the earlier days only
+    return tangent_vectors(C, log_euclidean_mean(C[ses != today]))
+
+
+def _warmup_day(kind, F, C, y, ses, today, n_warm, rec, lab, classes, past=None):
+    """Probabilities for the scored trials of ``today``, trained on ``past`` sessions."""
+    past = np.unique(ses) if past is None else past
+    m = np.isin(ses, past)
+    Fm, Cm, ym, sm = F[m], (C[m] if C is not None else None), y[m], ses[m]
+    Z = _warmup_features(kind, Fm, Cm, sm, today)
+    warm = first_trials(sm, n_warm) & (sm == today) if n_warm else np.zeros(len(ym), bool)
+    factory = lda if kind == "logvar" else _ts_lr
+    p = warmup_proba(Z, ym, sm, today, warm, factory, use_recentre=rec, use_labels=lab,
+                     classes=classes)
+    day = np.flatnonzero(sm == today)
+    scored = np.arange(len(day)) >= WARMUP_SCORE_FROM
+    keep = scored if classes is None else scored & np.isin(ym[day], classes)
+    return p[keep], ym[day][keep]
+
+
+def _warmup_proba_all(kind, F, C, y, ses, setting, classes=None):
+    """Calibrated probabilities for every scored trial, one test session at a time."""
+    n_warm, rec, lab = WARMUP_SETTINGS[setting]
+    cls = np.arange(N_CLASSES) if classes is None else np.asarray(classes)
+    P, Y, G = [], [], []
+    for today in np.unique(ses):
+        train = [s for s in np.unique(ses) if s != today]
+        # temperature from the same procedure run inside the training sessions
+        oof_p, oof_y = [], []
+        if len(train) > 1:
+            for t in train:
+                p, yy = _warmup_day(kind, F, C, y, ses, t, n_warm, rec, lab, classes, past=train)
+                oof_p.append(p)
+                oof_y.append(yy)
+        T = fit_temperature(np.concatenate(oof_p), np.concatenate(oof_y), cls) if oof_p else 1.0
+        p, yy = _warmup_day(kind, F, C, y, ses, today, n_warm, rec, lab, classes)
+        P.append(apply_temperature(p, T))
+        Y.append(yy)
+        G.append(np.full(len(yy), today))
+    return np.concatenate(P), np.concatenate(Y), np.concatenate(G)
+
+
+def analyse_warmup(X, F, y, ses, models, seconds_per_attempt, seed):
+    C = covariances(X) if any(MODELS[m][1] for m in models) else None
+    out = {}
+    for m in models:
+        kind = "tangent" if MODELS[m][1] else "logvar"
+        res = {}
+        for name in WARMUP_SETTINGS:
+            P, Y, _ = _warmup_proba_all(kind, F, C, y, ses, name)
+            res[name] = {"accuracy": float((P.argmax(1) == Y).mean()), "n_trials": int(len(Y))}
+        # what the person gets with a warm-up of 16
+        P, Y, G = _warmup_proba_all(kind, F, C, y, ses, "warm-up of 16")
+        for sel in ("one attempt", "stop at 95%"):
+            st = simulate_selections(P, Y, np.arange(N_CLASSES),
+                                     EvidenceAccumulator(N_CLASSES, **SELECTOR_SETTINGS[sel]),
+                                     seconds_per_attempt, groups=G, n_decisions_per_class=250,
+                                     seed=seed)
+            res[f"selector, {sel}"] = st.__dict__
+        # personal yes/no: the pair is chosen on the training sessions only
+        pairs = list(itertools.combinations(range(N_CLASSES), 2))
+        correct = total = 0
+        for today in np.unique(ses):
+            tr = ses != today
+            score = {pr: float((lambda P, Y: (np.array(pr)[P.argmax(1)] == Y).mean())(
+                *_warmup_proba_all(kind, F[tr], None if C is None else C[tr], y[tr], ses[tr],
+                                   "warm-up of 16", pr)[:2])) for pr in pairs}
+            pr = max(score, key=score.get)
+            p, yy = _warmup_day(kind, F, C, y, ses, today, 16, True, True, pr)
+            correct += int((np.array(pr)[p.argmax(1)] == yy).sum())
+            total += len(yy)
+        res["yes/no, one attempt"] = {"accuracy": correct / max(total, 1), "n_trials": total}
+        out[m] = res
+    return out
+
+
 # ---------------------------------------------------------------- driver
 
 def _load(data_dir, subject, condition):
@@ -282,6 +400,10 @@ def _per_subject(args):
         out["selector"] = analyse_selector(X, F, y, ses, a.models, a.seconds_per_attempt, subject)
     if "yesno" in a.analyses:
         out["yesno"] = analyse_yesno(X, F, y, ses, a.models, a.seconds_per_attempt, subject)
+    if "sameday" in a.analyses:
+        out["sameday"] = analyse_sameday(F, y, ses, subject)
+    if "warmup" in a.analyses:
+        out["warmup"] = analyse_warmup(X, F, y, ses, a.models, a.seconds_per_attempt, subject)
     return subject, out
 
 
@@ -336,6 +458,36 @@ def summarise(results, a):
                              f"gives up {np.mean([x[th]['abstain_rate'] for x in r])*100:4.1f}%  "
                              f"attempts {np.mean([x[th]['mean_attempts'] for x in r]):4.2f}  "
                              f"80%+ for {sum(v >= 0.8 for v in acc)}/{len(r)}")
+    if "sameday" in a.analyses:
+        same = np.array([results[s]["sameday"]["same sitting"] for s in subs])
+        other = np.array([results[s]["sameday"]["another day"] for s in subs])
+        d = same - other
+        p = float(wilcoxon(d, alternative="greater").pvalue) if len(d) > 1 and np.any(d) else float("nan")
+        lines.append("Tested in the same sitting vs on another day (filter-bank LDA, chance 25%)")
+        lines.append(f"  same sitting {same.mean()*100:5.1f}%   another day {other.mean()*100:5.1f}%   "
+                     f"higher for {int((d > 0).sum())}/{len(d)}, p={p:.4f}")
+    if "warmup" in a.analyses:
+        lines.append(f"Daily warm-up (scored on trials after the first {WARMUP_SCORE_FROM} of each "
+                     "session; chance 25%, yes/no 50%)")
+        for m in a.models:
+            base = [results[s]["warmup"][m]["no warm-up"]["accuracy"] for s in subs]
+            for key in results[subs[0]]["warmup"][m]:
+                r = [results[s]["warmup"][m][key] for s in subs]
+                acc = [x["accuracy"] for x in r]
+                extra = ""
+                if key in WARMUP_SETTINGS and key != "no warm-up":
+                    better = sum(a_ > b_ for a_, b_ in zip(acc, base))
+                    d = np.array(acc) - np.array(base)
+                    p = (float(wilcoxon(d, alternative="greater").pvalue)
+                         if len(d) > 1 and np.any(d != 0) else float("nan"))
+                    extra = f"  better than no warm-up for {better}/{len(acc)}, p={p:.3f}"
+                if key.startswith("selector"):
+                    extra = (f"  gives up {np.mean([x['abstain_rate'] for x in r])*100:4.1f}%  "
+                             f"utility {np.mean([x['utility_bits_per_min'] for x in r]):4.2f} b/min "
+                             f"(>0 for {sum(x['utility_bits_per_min'] > 0 for x in r)}/{len(r)})")
+                if key.startswith("yes/no"):
+                    extra = f"  80%+ for {sum(v >= 0.8 for v in acc)}/{len(acc)}"
+                lines.append(f"  {m:11s} {key:28s} {np.mean(acc)*100:5.1f}%{extra}")
     if "transfer" in a.analyses:
         lines.append("Calibration: other people's data vs the user's own (chance 25%)")
         for m in a.models:
@@ -353,7 +505,7 @@ def main():
     p.add_argument("--condition", default="pronounced", choices=["pronounced", "inner_speech", "visualized"])
     p.add_argument("--subjects", type=int, nargs="+", default=list(range(1, 11)))
     p.add_argument("--analyses", nargs="+", default=["source", "selector", "yesno", "transfer"],
-                   choices=["source", "selector", "yesno", "transfer"])
+                   choices=["source", "selector", "yesno", "transfer", "sameday", "warmup"])
     p.add_argument("--models", nargs="+", default=list(MODELS), choices=list(MODELS))
     p.add_argument("--seconds-per-attempt", type=float, default=4.5,
                    help="time one attempt takes, used for bits per minute (assumed)")
