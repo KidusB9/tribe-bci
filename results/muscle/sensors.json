@@ -1,0 +1,169 @@
+{
+ "results": {
+  "pronounced": {
+   "1": {
+    "eeg": 0.39,
+    "face": 0.9,
+    "mouth": 0.88,
+    "eeg + face": 0.78,
+    "eeg minus face": 0.44,
+    "eeg minus face, 1-30 Hz, central": 0.31
+   },
+   "2": {
+    "eeg": 0.325,
+    "face": 0.8833333333333333,
+    "mouth": 0.8583333333333333,
+    "eeg + face": 0.65,
+    "eeg minus face": 0.2916666666666667,
+    "eeg minus face, 1-30 Hz, central": 0.24166666666666667
+   },
+   "3": {
+    "eeg": 0.41,
+    "face": 0.84,
+    "mouth": 0.88,
+    "eeg + face": 0.75,
+    "eeg minus face": 0.41,
+    "eeg minus face, 1-30 Hz, central": 0.26
+   },
+   "4": {
+    "eeg": 0.425,
+    "face": 0.9583333333333334,
+    "mouth": 0.9666666666666667,
+    "eeg + face": 0.8833333333333333,
+    "eeg minus face": 0.4083333333333333,
+    "eeg minus face, 1-30 Hz, central": 0.39166666666666666
+   },
+   "5": {
+    "eeg": 0.2833333333333333,
+    "face": 0.7666666666666667,
+    "mouth": 0.75,
+    "eeg + face": 0.43333333333333335,
+    "eeg minus face": 0.25,
+    "eeg minus face, 1-30 Hz, central": 0.26666666666666666
+   },
+   "6": {
+    "eeg": 0.5277777777777778,
+    "face": 0.8981481481481481,
+    "mouth": 0.8240740740740741,
+    "eeg + face": 0.7870370370370371,
+    "eeg minus face": 0.46296296296296297,
+    "eeg minus face, 1-30 Hz, central": 0.3611111111111111
+   },
+   "7": {
+    "eeg": 0.5,
+    "face": 0.9333333333333333,
+    "mouth": 0.8916666666666667,
+    "eeg + face": 0.875,
+    "eeg minus face": 0.4666666666666667,
+    "eeg minus face, 1-30 Hz, central": 0.225
+   },
+   "8": {
+    "eeg": 0.28,
+    "face": 0.76,
+    "mouth": 0.73,
+    "eeg + face": 0.59,
+    "eeg minus face": 0.3,
+    "eeg minus face, 1-30 Hz, central": 0.21
+   },
+   "9": {
+    "eeg": 0.3333333333333333,
+    "face": 0.9833333333333333,
+    "mouth": 0.9833333333333333,
+    "eeg + face": 0.9083333333333333,
+    "eeg minus face": 0.31666666666666665,
+    "eeg minus face, 1-30 Hz, central": 0.30833333333333335
+   },
+   "10": {
+    "eeg": 0.44166666666666665,
+    "face": 0.9166666666666666,
+    "mouth": 0.8333333333333334,
+    "eeg + face": 0.775,
+    "eeg minus face": 0.39166666666666666,
+    "eeg minus face, 1-30 Hz, central": 0.3
+   }
+  },
+  "inner_speech": {
+   "1": {
+    "eeg": 0.225,
+    "face": 0.29,
+    "mouth": 0.24,
+    "eeg + face": 0.265,
+    "eeg minus face": 0.27,
+    "eeg minus face, 1-30 Hz, central": 0.25
+   },
+   "2": {
+    "eeg": 0.25416666666666665,
+    "face": 0.30416666666666664,
+    "mouth": 0.25833333333333336,
+    "eeg + face": 0.2875,
+    "eeg minus face": 0.2833333333333333,
+    "eeg minus face, 1-30 Hz, central": 0.25
+   },
+   "3": {
+    "eeg": 0.31666666666666665,
+    "face": 0.2111111111111111,
+    "mouth": 0.2777777777777778,
+    "eeg + face": 0.28888888888888886,
+    "eeg minus face": 0.3055555555555556,
+    "eeg minus face, 1-30 Hz, central": 0.3055555555555556
+   },
+   "4": {
+    "eeg": 0.2625,
+    "face": 0.24166666666666667,
+    "mouth": 0.22083333333333333,
+    "eeg + face": 0.25416666666666665,
+    "eeg minus face": 0.2625,
+    "eeg minus face, 1-30 Hz, central": 0.24166666666666667
+   },
+   "5": {
+    "eeg": 0.25833333333333336,
+    "face": 0.2875,
+    "mouth": 0.26666666666666666,
+    "eeg + face": 0.25416666666666665,
+    "eeg minus face": 0.24583333333333332,
+    "eeg minus face, 1-30 Hz, central": 0.2916666666666667
+   },
+   "6": {
+    "eeg": 0.18981481481481483,
+    "face": 0.2777777777777778,
+    "mouth": 0.25,
+    "eeg + face": 0.23148148148148148,
+    "eeg minus face": 0.22685185185185186,
+    "eeg minus face, 1-30 Hz, central": 0.23148148148148148
+   },
+   "7": {
+    "eeg": 0.29583333333333334,
+    "face": 0.3875,
+    "mouth": 0.2875,
+    "eeg + face": 0.3625,
+    "eeg minus face": 0.3458333333333333,
+    "eeg minus face, 1-30 Hz, central": 0.2875
+   },
+   "8": {
+    "eeg": 0.21,
+    "face": 0.3,
+    "mouth": 0.24,
+    "eeg + face": 0.225,
+    "eeg minus face": 0.25,
+    "eeg minus face, 1-30 Hz, central": 0.255
+   },
+   "9": {
+    "eeg": 0.2375,
+    "face": 0.24583333333333332,
+    "mouth": 0.26666666666666666,
+    "eeg + face": 0.24166666666666667,
+    "eeg minus face": 0.2708333333333333,
+    "eeg minus face, 1-30 Hz, central": 0.25
+   },
+   "10": {
+    "eeg": 0.2375,
+    "face": 0.275,
+    "mouth": 0.25833333333333336,
+    "eeg + face": 0.31666666666666665,
+    "eeg minus face": 0.2833333333333333,
+    "eeg minus face, 1-30 Hz, central": 0.2625
+   }
+  }
+ },
+ "summary": "Brain or face muscle? One attempt, 4 words, chance 25%, each day held out\n  pronounced\n    eeg                                 39.2%  above chance for 10/10  p=0.001\n    face                                88.4%  above chance for 10/10  p=0.001\n    mouth                               86.0%  above chance for 10/10  p=0.001\n    eeg + face                          74.3%  above chance for 10/10  p=0.001\n    eeg minus face                      37.4%  above chance for 9/10  p=0.002\n    eeg minus face, 1-30 Hz, central    28.7%  above chance for 7/10  p=0.042\n  inner_speech\n    eeg                                 24.9%  above chance for 5/10  p=0.615\n    face                                28.2%  above chance for 7/10  p=0.032\n    mouth                               25.7%  above chance for 6/10  p=0.201\n    eeg + face                          27.3%  above chance for 7/10  p=0.092\n    eeg minus face                      27.4%  above chance for 7/10  p=0.025\n    eeg minus face, 1-30 Hz, central    26.3%  above chance for 5/10  p=0.109"
+}

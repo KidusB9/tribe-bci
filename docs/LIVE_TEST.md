@@ -19,8 +19,10 @@ decoder, without saying more wrong things?
 
 - **Stage 1:** 6 to 10 healthy adults, attempting the words aloud (pronounced)
   and then silently (inner speech).
-- **Stage 2, only if stage 1 meets its bar:** people with dysarthria or early
-  ALS who still have some face or mouth movement, with their clinicians.
+- **Stage 2, only if stage 1 meets its bar:** people who have lost their voice
+  but can still move their mouth (after a laryngectomy or a tracheostomy, with
+  dysarthria, or early in ALS), with their clinicians. Test the face
+  electrodes here first: on recorded data they are the most accurate decoder.
 
 ## Equipment
 
@@ -28,8 +30,10 @@ decoder, without saying more wrong things?
   system. Record the model and channel count, since every offline number
   comes from 128 channels.
 - A quiet room, a screen at eye level, and speakers for the spoken phrase.
-- Where possible, a chin or cheek EMG sensor recorded alongside, to measure
-  how much of any result is muscle.
+- Two face electrodes by the mouth, recorded alongside the EEG. On recorded
+  data they decode spoken words at 86% against 39% for 128 scalp electrodes
+  (see [MUSCLE.md](MUSCLE.md)), so they are both a muscle check and a
+  decoder of their own.
 
 ## Schedule for each person
 
@@ -38,6 +42,7 @@ decoder, without saying more wrong things?
 | 1 | Consent, fitting, `headset calibrate`: 20 cued attempts per word | 30 min |
 | 2 | `headset calibrate` again, on a different day | 20 min |
 | 3 to 6 | Two blocks of phrase tasks each day, one with the warm-up and learning, one with `--no-adapt`; the order alternates by day | 40 min |
+| 7 | One block with the board driven by the 2 face electrodes alone, with spoken, then mouthed, then silent attempts | 30 min |
 
 Each day's adaptive block starts with the 16-attempt warm-up (about a
 minute), which is counted in the time.
@@ -68,7 +73,7 @@ probabilities to a CSV file. From it and the tester's notes:
 - **Setup time**, from putting on the headset to the first phrase.
 - **The person's own rating** after each block, from 1 to 5: "How well could
   you say what you meant?"
-- **EMG power during attempts**, where recorded.
+- **EMG power during attempts**, and accuracy from the face electrodes alone.
 
 ## Analysis, decided before the test
 

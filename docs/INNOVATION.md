@@ -167,6 +167,19 @@ against 2 of 10), which is not significant (p = 0.16): the recorded days hold
 only about 24 attempts after the warm-up. For inner speech the board does not
 work.
 
+### Two electrodes by the mouth beat the whole EEG cap for spoken words
+
+The dataset also has 8 electrodes around the eyes and mouth. For words said
+aloud, the two by the mouth decode the word at **86.0%** on a new day
+(lowest person 73%), against 39.2% for the 128 scalp electrodes, and the
+phrase board on them gives **2.06 right phrases per minute** against 0.16,
+with 9 of 10 people at one per 2 minutes or better. Removing what the face
+electrodes explain leaves the EEG at 37.4%, and at 28.7% for slow rhythms far
+from the face, so the scalp's spoken-speech signal is mostly, but perhaps not
+only, muscle. For people who have lost their voice but can still move their
+mouth, a face sensor is the most promising path this project has found (see
+[MUSCLE.md](MUSCLE.md)). It has not been tested on mouthed or silent words.
+
 ### A second dataset: imagined sentences look decodable until time is controlled
 
 On Chisco, 39 sentence categories imagined by 3 people (see
@@ -186,6 +199,9 @@ of the user's own data is worth more than nine other people's.
 
 ## What we think would actually help next
 
+- **Test two face electrodes with people who can move their mouth but have
+  lost their voice**, with mouthed and silent words, as part of the live
+  test.
 - **Use the daily warm-up and learning during use by default** wherever the
   decoder runs across days, and test both online, with a real undo, where
   the warm-up happens just before use.
