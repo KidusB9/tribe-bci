@@ -89,3 +89,13 @@ What this shows:
 
 Only a live test, with real days that are longer than the recorded ones, can
 show whether it helps someone communicate.
+
+## Two mouth electrodes instead of an EEG cap
+
+`--sensors mouth` decodes from the two external electrodes nearest the mouth
+instead of the 128 scalp electrodes. On the same replay, right phrases per
+minute rise from 0.16 to 2.06, 9 of 10 people reach one right phrase per 2
+minutes, and choices are right 89.0% of the time. See [MUSCLE.md](MUSCLE.md)
+for who this could help and what is not yet shown. The `headset` mode does not
+yet read a two-electrode EMG device; one that streams two channels at 250 Hz
+or more can be added in `reverse_bci/headsets`.
