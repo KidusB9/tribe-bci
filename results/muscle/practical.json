@@ -1,0 +1,109 @@
+{
+ "results": {
+  "practical": {
+   "pronounced": {
+    "1": {
+     "2 attempts per word per training day": 0.8109999999999999,
+     "4 attempts per word per training day": 0.8640000000000001,
+     "8 attempts per word per training day": 0.883,
+     "all attempts": 0.88,
+     "one training day": 0.8,
+     "200 Hz": 0.88,
+     "128 Hz": 0.84,
+     "best pair for each person, picked on training days": 0.88
+    },
+    "2": {
+     "2 attempts per word per training day": 0.7625,
+     "4 attempts per word per training day": 0.8191666666666666,
+     "8 attempts per word per training day": 0.8608333333333335,
+     "all attempts": 0.8583333333333333,
+     "one training day": 0.775,
+     "200 Hz": 0.8833333333333333,
+     "128 Hz": 0.85,
+     "best pair for each person, picked on training days": 0.8166666666666667
+    },
+    "3": {
+     "2 attempts per word per training day": 0.7980000000000002,
+     "4 attempts per word per training day": 0.85,
+     "8 attempts per word per training day": 0.8720000000000001,
+     "all attempts": 0.88,
+     "one training day": 0.8,
+     "200 Hz": 0.86,
+     "128 Hz": 0.87,
+     "best pair for each person, picked on training days": 0.85
+    },
+    "4": {
+     "2 attempts per word per training day": 0.9108333333333334,
+     "4 attempts per word per training day": 0.9383333333333332,
+     "8 attempts per word per training day": 0.9533333333333334,
+     "all attempts": 0.9666666666666667,
+     "one training day": 0.8583333333333333,
+     "200 Hz": 0.9583333333333334,
+     "128 Hz": 0.9333333333333333,
+     "best pair for each person, picked on training days": 0.8333333333333334
+    },
+    "5": {
+     "2 attempts per word per training day": 0.6816666666666668,
+     "4 attempts per word per training day": 0.7416666666666666,
+     "8 attempts per word per training day": 0.7566666666666666,
+     "all attempts": 0.75,
+     "one training day": 0.7416666666666667,
+     "200 Hz": 0.775,
+     "128 Hz": 0.775,
+     "best pair for each person, picked on training days": 0.7166666666666667
+    },
+    "6": {
+     "2 attempts per word per training day": 0.7620370370370371,
+     "4 attempts per word per training day": 0.7787037037037037,
+     "8 attempts per word per training day": 0.8037037037037036,
+     "all attempts": 0.8240740740740741,
+     "one training day": 0.7592592592592593,
+     "200 Hz": 0.8240740740740741,
+     "128 Hz": 0.7870370370370371,
+     "best pair for each person, picked on training days": 0.8981481481481481
+    },
+    "7": {
+     "2 attempts per word per training day": 0.8333333333333334,
+     "4 attempts per word per training day": 0.8566666666666667,
+     "8 attempts per word per training day": 0.9,
+     "all attempts": 0.8916666666666667,
+     "one training day": 0.8416666666666667,
+     "200 Hz": 0.8916666666666667,
+     "128 Hz": 0.8916666666666667,
+     "best pair for each person, picked on training days": 0.8833333333333333
+    },
+    "8": {
+     "2 attempts per word per training day": 0.604,
+     "4 attempts per word per training day": 0.689,
+     "8 attempts per word per training day": 0.716,
+     "all attempts": 0.73,
+     "one training day": 0.54,
+     "200 Hz": 0.73,
+     "128 Hz": 0.75,
+     "best pair for each person, picked on training days": 0.57
+    },
+    "9": {
+     "2 attempts per word per training day": 0.9650000000000001,
+     "4 attempts per word per training day": 0.9774999999999998,
+     "8 attempts per word per training day": 0.9816666666666665,
+     "all attempts": 0.9833333333333333,
+     "one training day": 0.9666666666666667,
+     "200 Hz": 0.9833333333333333,
+     "128 Hz": 0.9833333333333333,
+     "best pair for each person, picked on training days": 0.9833333333333333
+    },
+    "10": {
+     "2 attempts per word per training day": 0.79,
+     "4 attempts per word per training day": 0.825,
+     "8 attempts per word per training day": 0.8375,
+     "all attempts": 0.8333333333333334,
+     "one training day": 0.8666666666666667,
+     "200 Hz": 0.8583333333333333,
+     "128 Hz": 0.8416666666666667,
+     "best pair for each person, picked on training days": 0.9
+    }
+   }
+  }
+ },
+ "summary": "What two face electrodes need (EXG7 + EXG8, one attempt, chance 25%, each day held out)\n  pronounced\n    2 attempts per word per training day                  79.2%  lowest  60.4%\n    4 attempts per word per training day                  83.4%  lowest  68.9%\n    8 attempts per word per training day                  85.6%  lowest  71.6%\n    all attempts                                          86.0%  lowest  73.0%\n    one training day                                      79.5%  lowest  54.0%\n    200 Hz                                                86.4%  lowest  73.0%\n    128 Hz                                                85.2%  lowest  75.0%\n    best pair for each person, picked on training days    83.3%  lowest  57.0%"
+}
