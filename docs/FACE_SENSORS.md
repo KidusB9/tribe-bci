@@ -21,6 +21,27 @@ mouthed or silent words.
   ground electrodes that your board's instructions describe.
 - `pip install pylsl` on the computer that runs the board.
 
+## Hardware that fits
+
+Prices below were read on the sellers' own pages on 18 December 2026 and
+will change. None of these boards has been tried with this software yet;
+each one streams over LSL through its maker's own program. Nothing here is
+an endorsement.
+
+| Board | Channels | Price seen | Streams over LSL with | Notes |
+|---|---|---|---|---|
+| [OpenBCI Ganglion](https://shop.openbci.com/products/ganglion-board) | 4 | $624.99, plus the $19.99 Ganglion dongle | [OpenBCI GUI / OpenBCI_LSL](https://github.com/OpenBCI/OpenBCI_LSL) | Sold out on the day we looked. |
+| [OpenBCI Cyton](https://shop.openbci.com/collections/openbci-products) | 8 | $1,249.00 | OpenBCI GUI | More channels than this needs. |
+| [BITalino (r)evolution Board Kit BLE/BT](https://www.pluxbiosignals.com/products/bitalino-revolution-board-kit-ble-bt) | EMG on board | €195.00 | [OpenSignals, Integrations tab](https://support.pluxbiosignals.com/knowledge-base/how-do-i-use-the-opensignals-lab-streaming-layer-lsl-feature/) | Bluetooth; Windows and macOS software. |
+| [Upside Down Labs Neuro PlayGround Lite](https://www.crowdsupply.com/upside-down-labs/neuro-playground-lite) | 3 | $99 to $199 per pack in mid-2025 ([CNX Software](https://www.cnx-software.com/2025/07/31/neuro-playground-lite-a-multichannel-wireless-bio-signal-capture-board-for-hci-bci-projects/)); current price not confirmed | [Chords LSL Connector](https://neurojai0504.github.io/docs.upsidedownlabs.tech/software/chords/chords-lsl-connector/index.html) | Wireless, LiPo battery; packs include gel electrodes and snap cables; [firmware](https://github.com/upsidedownlabs/Chords-Arduino-Firmware) samples at 500 Hz. |
+
+Electrodes for the OpenBCI boards: [snap electrode cables](https://shop.openbci.com/collections/openbci-products)
+from $54.99 and [Kendall foam solid-gel electrodes](https://shop.openbci.com/collections/openbci-products),
+50 for $24.99. Upside Down Labs sells [100 gel electrodes for $35](https://www.crowdsupply.com/upside-down-labs/bioamp-exg-pill).
+
+Any of these is fast enough: on recorded data, sampling at 200 Hz kept 86%
+accuracy and even 128 Hz kept 85% (see [MUSCLE.md](MUSCLE.md)).
+
 ## Where to put the electrodes
 
 The study behind these numbers did not publish the exact positions of its
