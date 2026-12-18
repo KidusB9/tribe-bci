@@ -69,9 +69,9 @@ Reproduce with `python -m reverse_bci.experiments.usefulness --data /path/to/ds0
 
 **Dataset:** Inner Speech (OpenNeuro ds003626) — 128-channel BioSemi EEG recordings from human subjects imagining directional words.  
 **Task:** 4-class classification (UP, DOWN, LEFT, RIGHT) — chance level: 25%.  
-**Validation:** 5-fold stratified cross-validation with one-tailed binomial p-values.
+**Validation:** each person separately, trained on two recording sessions and tested on the third, with permutation and group tests (see the protocol below).
 
-> **Evaluation note (December 2026).** The accuracy figures in the tables below were produced by an earlier version of `benchmark_clinical.py` that kept, for each fold, the training epoch with the best accuracy on that fold's *test* trials. Picking the best of 15 test scores overstates accuracy. That selection step is now removed: the test fold is never used for training decisions. Re-running EEGNet on inner speech with the fixed protocol (5-fold CV, same seed and settings) gives **26.0%** for subject 1 (32.5% with the old selection) and **20.0%** for subject 3 (31.7% with the old selection), against 25% chance. The tables will be refreshed once all subjects are re-run.
+> **Evaluation note (December 2026).** The accuracy figures in the tables below were produced by an earlier version of `benchmark_clinical.py` that kept, for each fold, the training epoch with the best accuracy on that fold's *test* trials. Picking the best of 15 test scores overstates accuracy. That selection step is now removed: the test fold is never used for training decisions. Re-running EEGNet on inner speech with the fixed protocol (5-fold CV, same seed and settings) gives **26.0%** for subject 1 (32.5% with the old selection) and **20.0%** for subject 3 (31.7% with the old selection), against 25% chance. All 10 subjects have now been re-run with recording sessions held out; see the next section. Experiments 1 to 3 below are kept for the record.
 
 ### Benchmark protocol and current results (all 10 subjects)
 
@@ -82,7 +82,7 @@ python -m reverse_bci.benchmark_clinical --data /path/to/ds003626 \
     --subjects 1 2 3 4 5 6 7 8 9 10 --cv session --permutations 100 --no-neural
 ```
 
-Inner speech, 4 classes, chance 25%, 2,236 trials from 10 subjects (each trial tested exactly once per scheme), 100 permutations per subject and model:
+Inner speech, 4 classes, chance 25%, 2,236 trials from 10 subjects (each trial tested exactly once per scheme). Classical models: 100 permutations per subject and model. Neural models: 150 epochs, final epoch kept, no permutations (each person takes about 1.5 hours on a CPU); per-subject results are in `results/benchmark/inner_speech_session_neural.json`:
 
 | Model | 5-fold shuffled CV | Leave-one-session-out | Subjects above chance (session) | Wilcoxon p (session) |
 |:--|--:|--:|--:|--:|
@@ -90,14 +90,18 @@ Inner speech, 4 classes, chance 25%, 2,236 trials from 10 subjects (each trial t
 | LDA (combined) | 24.8% | 26.5% | 7/10 | 0.14 |
 | SVM-RBF (combined) | 23.5% | 25.1% | 4/10 | 0.63 |
 | Riemannian TS+LR | 21.3% | **27.3%** (95% CI 25.5–29.1) | 7/10 | 0.031 |
+| EEGNet | not run | 25.8% (95% CI 23.9–27.6) | 7/10 | 0.13 |
+| ShallowConvNet | not run | 26.3% (95% CI 25.4–27.0) | 8/10 | 0.014 |
 
 What this shows:
-- No classical model decodes inner speech reliably. The best result, the Riemannian tangent-space model under session-held-out testing, has a nominal p = 0.031, which does not survive a correction for the 8 group tests in this table.
+- No model decodes inner speech reliably, neural networks included. The best result, the Riemannian tangent-space model under session-held-out testing, has a nominal p = 0.031. The neural models do no better: EEGNet averages 25.8% and ShallowConvNet 26.3%. ShallowConvNet is above 25% for 8 of 10 subjects (nominal p = 0.014), but no single subject is significant on their own, and none of these results survives a correction for the 10 group tests in this table.
 - Shuffled k-fold is the wrong protocol for this data. The Riemannian model scores *below* chance with it (21.3%, 0 of 10 subjects above 25%) and above chance when whole sessions are held out.
 - 25% is not always the right yardstick. With shuffled k-fold, the SVM's shuffled-label accuracy averages 21.9%, so the permutation p-value is the one to trust.
 - Positive control: the same pipeline on **pronounced** speech (session-held-out) reaches 35.2–38.9% across models with 10/10 or 8/10 subjects above chance (Wilcoxon p ≤ 0.005), so the benchmark does find signal when it is there.
 
 ### Experiment 1 — Pronounced Speech (N=100 trials)
+
+> **Earlier protocol, kept for the record.** Measured with test-fold epoch selection and shuffled 5-fold splits, which overstate accuracy. Current results are in the protocol section above.
 
 > Sanity check: spoken words produce motor artifacts that make decoding easier. All models should succeed here.
 
@@ -110,11 +114,13 @@ What this shows:
 | SVM-RBF | 40.0% | 7.1% | < 0.001 | `████████████████████░░░░░░░░░░░░░░░░░░░░░` |
 | *Chance* | *25.0%* | — | — | `▓▓▓▓▓▓▓▓▓▓▓▓▓░░░░░░░░░░░░░░░░░░░░░░░░░░░` |
 
-ShallowConvNet at **53% (2.1x chance)** exceeds the published baseline — Nieto et al. 2022 reported 30–40% on the same dataset.
+With recording sessions held out, pronounced speech reaches 35–39% with the classical models, and most of that signal is in the 30–100 Hz band where muscle activity dominates (see [docs/INNOVATION.md](docs/INNOVATION.md)).
 
 ---
 
 ### Experiment 2 — Inner Speech, Single Subject (N=200 trials)
+
+> **Earlier protocol, kept for the record.** Measured with test-fold epoch selection and shuffled 5-fold splits, which overstate accuracy. Current results are in the protocol section above.
 
 > The real test: purely imagined speech with zero muscle activity. This is the hardest problem in BCI.
 
@@ -127,13 +133,13 @@ ShallowConvNet at **53% (2.1x chance)** exceeds the published baseline — Nieto
 | LDA (bandpower) | 24.0% | 3.4% | 0.654 | No | `████████████░░░░░░░░░░░░░░░░░░░░░░░░░░░░░` |
 | *Chance* | *25.0%* | — | — | — | `▓▓▓▓▓▓▓▓▓▓▓▓▓░░░░░░░░░░░░░░░░░░░░░░░░░░░` |
 
-**EEGNet decodes imagined speech at p = 0.0006.** Classical methods (LDA, SVM) fail entirely — they cannot extract the subtle non-linear neural dynamics that deep learning temporal convolutions capture.
-
-Published state of the art on this dataset: 25–33% (Nieto et al. 2022). **Our 35.5% exceeds it.**
+With the fixed protocol, EEGNet averages 25.8% across all 10 subjects. It does not beat the classical models.
 
 ---
 
 ### Experiment 3 — Inner Speech, Cross-Subject (N=440 trials, 2 subjects)
+
+> **Earlier protocol, kept for the record.** Measured with test-fold epoch selection and shuffled 5-fold splits, which overstate accuracy. Current results are in the protocol section above.
 
 > The generalization test: does the neural signal survive across different human brains?
 
@@ -146,11 +152,13 @@ Published state of the art on this dataset: 25–33% (Nieto et al. 2022). **Our 
 | LDA (bandpower) | 21.4% | 3.9% | 0.967 | No | `███████████░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░` |
 | *Chance* | *25.0%* | — | — | — | `▓▓▓▓▓▓▓▓▓▓▓▓▓░░░░░░░░░░░░░░░░░░░░░░░░░░░` |
 
-**Both deep learning models achieve statistically significant decoding across different brains.** ShallowConvNet's lower variance (2.3% std) makes it the winner at scale — its log-variance spectral features generalize better across subjects than EEGNet's higher-peak but noisier temporal filters.
+These two-subject numbers came from the earlier protocol. Training on other people does not transfer to a new person under the current checks (see [docs/INNOVATION.md](docs/INNOVATION.md)).
 
 ---
 
 ### The Accuracy Hierarchy
+
+> **Earlier protocol, kept for the record.** Measured with test-fold epoch selection and shuffled 5-fold splits, which overstate accuracy. Current results are in the protocol section above.
 
 ```
 Pronounced Speech     ████████████████████████████  53.0%   (motor + speech signal)
@@ -230,8 +238,8 @@ EEG Signal (8ch)  -->  Temporal Conv  -->  Spatial Conv  -->  Separable Conv  --
 
 | Model | Parameters | Design Philosophy |
 |:------|:-----------|:-----------------|
-| **EEGNet** | ~8,000 | Temporal → spatial → separable convolutions. Best single-subject accuracy (35.5%). Captures non-linear temporal dynamics. |
-| **ShallowConvNet** | ~12,000 | Temporal conv → spatial conv → log-variance pooling. Best cross-subject generalization (30.9%, p=0.003). Spectral features transfer across brains. |
+| **EEGNet** | ~8,000 | Temporal → spatial → separable convolutions. 25.8% on inner speech across 10 subjects, sessions held out. |
+| **ShallowConvNet** | ~12,000 | Temporal conv → spatial conv → log-variance pooling. 26.3% on inner speech across 10 subjects, sessions held out. |
 
 Both models are deliberately compact — under 15K parameters. Larger models overfit on the small trial counts typical in BCI.
 
@@ -300,11 +308,11 @@ uvicorn start:app --host 0.0.0.0 --port $PORT
 
 | # | Experiment | N | Key Result | Significance |
 |:--|:-----------|:--|:-----------|:-------------|
-| 1 | Channel Downsample | 200 | 8ch speech-targeted beats 128ch clinical | p = 0.045 |
-| 2 | Pronounced Speech | 100 | ShallowConvNet 53% (2x chance) | p < 0.001 |
-| 3 | Inner Speech (single-subject) | 200 | EEGNet 35.5% — exceeds published SOTA | p = 0.0006 |
-| 4 | Inner Speech (cross-subject) | 440 | ShallowConvNet 30.9% generalizes across brains | p = 0.003 |
-| 5 | Few-Shot Calibration | — | 10 trials (~20s) sufficient for new users | — |
+| 1 | Channel Downsample (earlier protocol) | 200 | 8ch 30.5% vs 128ch 28.0% | p = 0.045, n.s. after correction |
+| 2 | Pronounced Speech (10 subjects, sessions held out) | 1,000 | 35–39% across classical models, mostly from the muscle-dominated band | p ≤ 0.005 |
+| 3 | Inner Speech (10 subjects, sessions held out) | 2,236 | Best 27.3% (Riemannian); EEGNet 25.8%, ShallowConvNet 26.3% | not significant after correction |
+| 4 | Inner Speech (train on 9 people, test on the 10th) | 2,236 | 23.8–25.8%; other people's data does not transfer | n.s. |
+| 5 | Few-Shot Calibration (earlier protocol) | — | Inner speech stays at chance with sessions held out | — |
 | 6 | Repetition voting | 200 | 7 repeated attempts: 26% → 35.7% (28 decisions) | p = 0.14 |
 
 ---
