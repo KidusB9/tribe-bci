@@ -174,6 +174,81 @@ def summarise_practical(results):
     return "\n".join(lines)
 
 
+WORDS = ["up", "down", "right", "left"]
+
+
+def yes_no(G, y, ses, sfreq, gch, thresholds=(0.5, 0.8, 0.9, 0.95)):
+    """Two-answer accuracy for every pair of words, on EXG7 + EXG8 alone.
+
+    For each pair, an LDA is trained on two days and tested on the third.
+    With a confidence threshold, the board says nothing when the larger of the
+    two probabilities is below it, so the person repeats the word; we report
+    how often an answer is given and how often a given answer is right.
+    """
+    mouth = [gch.index(c) for c in MOUTH]
+    F = filterbank_logvar(G[:, mouth], sfreq)
+    out = {}
+    for a, b in itertools.combinations(sorted(np.unique(y)), 2):
+        keep = np.isin(y, [a, b])
+        Fp, yp, sp = F[keep], y[keep], ses[keep]
+        prob = np.zeros(len(yp))
+        pred = np.zeros(len(yp), dtype=yp.dtype)
+        for t in np.unique(sp):
+            tr, te = sp != t, sp == t
+            m = lda().fit(Fp[tr], yp[tr])
+            P = m.predict_proba(Fp[te])
+            prob[te] = P.max(1)
+            pred[te] = m.classes_[P.argmax(1)]
+        row = {}
+        for th in thresholds:
+            said = prob >= th
+            row[f"{th:.2f}"] = {"answered": float(said.mean()),
+                                "right when answered": float((pred[said] == yp[said]).mean()) if said.any() else float("nan")}
+        out[f"{WORDS[int(a)]} / {WORDS[int(b)]}"] = row
+    # Picking the best pair after seeing every day would flatter it, so also
+    # pick each person's pair on the training days only.
+    pairs = list(itertools.combinations(sorted(np.unique(y)), 2))
+    right = total = 0
+    for t in np.unique(ses):
+        tr = ses != t
+
+        def score(p):
+            k = tr & np.isin(y, p)
+            return session_heldout_accuracy(F[k], y[k], ses[k], lda)
+        best = max(pairs, key=score)
+        k_tr, k_te = tr & np.isin(y, best), ~tr & np.isin(y, best)
+        right += int((lda().fit(F[k_tr], y[k_tr]).predict(F[k_te]) == y[k_te]).sum())
+        total += int(k_te.sum())
+    out["pair picked on training days"] = {"right": right / total}
+    return out
+
+
+def _yesno_job(args):
+    subject, condition, data = args
+    G, y, ses, sfreq, gch = _load(data, subject, condition, signals="exg")
+    return subject, condition, yes_no(G, y, ses, sfreq, gch)
+
+
+def summarise_yesno(results):
+    lines = ["Yes / no from two face electrodes (EXG7 + EXG8, each day held out, chance 50%)"]
+    for condition, people in results.items():
+        lines.append(f"  {condition}")
+        subj = sorted(people)
+        picked = np.array([people[s]["pair picked on training days"]["right"] for s in subj])
+        lines.append(f"    each person's best pair, picked on training days: right {picked.mean():6.1%} "
+                     f"(lowest person {picked.min():6.1%})")
+        for pair in people[subj[0]]:
+            if pair == "pair picked on training days":
+                continue
+            lines.append(f"    {pair}")
+            for th in people[subj[0]][pair]:
+                ans = np.array([people[s][pair][th]["answered"] for s in subj])
+                ok = np.array([people[s][pair][th]["right when answered"] for s in subj])
+                lines.append(f"      confidence >= {th}: answers {ans.mean():6.1%} of attempts, "
+                             f"right {np.nanmean(ok):6.1%} (lowest person {np.nanmin(ok):6.1%})")
+    return "\n".join(lines)
+
+
 def _job(args):
     subject, condition, data = args
     E, y, ses, sfreq, ch = _load(data, subject, condition)
@@ -202,14 +277,15 @@ def main(argv=None):
     ap.add_argument("--data", required=True)
     ap.add_argument("--subjects", type=int, nargs="+", default=list(range(1, 11)))
     ap.add_argument("--conditions", nargs="+", default=["pronounced", "inner_speech"])
-    ap.add_argument("--analyses", nargs="+", default=["sensors"], choices=["sensors", "practical"])
+    ap.add_argument("--analyses", nargs="+", default=["sensors"], choices=["sensors", "practical", "yesno"])
     ap.add_argument("--jobs", type=int, default=1)
     ap.add_argument("--out")
     a = ap.parse_args(argv)
     jobs = [(s, c, a.data) for c in a.conditions for s in a.subjects]
     texts, results = [], {}
     for analysis, job, summary in (("sensors", _job, summarise),
-                                   ("practical", _practical_job, summarise_practical)):
+                                   ("practical", _practical_job, summarise_practical),
+                                   ("yesno", _yesno_job, summarise_yesno)):
         if analysis not in a.analyses:
             continue
         with ProcessPoolExecutor(a.jobs) as ex:

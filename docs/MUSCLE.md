@@ -91,6 +91,30 @@ What this shows:
   speak aloud, which uses the condition of each trial but never which word
   was said.
 
+## A yes / no answer from two mouth electrodes
+
+Someone who can still move their mouth can answer a yes / no question with
+two words instead of four. `python -m reverse_bci.experiments.muscle
+--analyses yesno` scores every pair of the 4 words on EXG7 and EXG8, each
+day held out, 10 people, chance 50% (full numbers in
+`results/muscle/yes_no.json`):
+
+| Spoken words | Right | Lowest person |
+|:--|--:|--:|
+| Each person's best pair, picked on training days only | 95.4% | 85.0% |
+| "down" / "left" | 97.0% | 93.3% |
+| "down" / "right" | 94.6% | 84.0% |
+| "up" / "down" (the worst pair) | 90.8% | 74.0% |
+| Any pair, imagined instead of spoken | 51% to 54% | 40% to 46% |
+
+The board can also stay silent when it is unsure and let the person say the
+word again. With "down" / "left" and a 90% confidence bar it answers 98.3%
+of attempts and is right 97.7% of the time; with "up" / "down" it answers
+89.4% and is right 94.2%. Which pair works best varies between people, so a
+live setup should let each person try a few pairs on the first day. The best
+single pair in the table was chosen after seeing every day, so the honest
+figure is the first row, where each pair was picked on training days only.
+
 ## Who this could help, and what is not shown yet
 
 Many people lose their voice but can still move their mouth and face: after
