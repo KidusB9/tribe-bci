@@ -1,0 +1,2271 @@
+{
+ "results": {
+  "yesno": {
+   "pronounced": {
+    "1": {
+     "up / down": {
+      "0.50": {
+       "answered": 1.0,
+       "right when answered": 0.94
+      },
+      "0.80": {
+       "answered": 0.98,
+       "right when answered": 0.9591836734693877
+      },
+      "0.90": {
+       "answered": 0.98,
+       "right when answered": 0.9591836734693877
+      },
+      "0.95": {
+       "answered": 0.98,
+       "right when answered": 0.9591836734693877
+      }
+     },
+     "up / right": {
+      "0.50": {
+       "answered": 1.0,
+       "right when answered": 1.0
+      },
+      "0.80": {
+       "answered": 1.0,
+       "right when answered": 1.0
+      },
+      "0.90": {
+       "answered": 1.0,
+       "right when answered": 1.0
+      },
+      "0.95": {
+       "answered": 1.0,
+       "right when answered": 1.0
+      }
+     },
+     "up / left": {
+      "0.50": {
+       "answered": 1.0,
+       "right when answered": 0.96
+      },
+      "0.80": {
+       "answered": 0.96,
+       "right when answered": 1.0
+      },
+      "0.90": {
+       "answered": 0.94,
+       "right when answered": 1.0
+      },
+      "0.95": {
+       "answered": 0.94,
+       "right when answered": 1.0
+      }
+     },
+     "down / right": {
+      "0.50": {
+       "answered": 1.0,
+       "right when answered": 0.96
+      },
+      "0.80": {
+       "answered": 0.96,
+       "right when answered": 1.0
+      },
+      "0.90": {
+       "answered": 0.92,
+       "right when answered": 1.0
+      },
+      "0.95": {
+       "answered": 0.86,
+       "right when answered": 1.0
+      }
+     },
+     "down / left": {
+      "0.50": {
+       "answered": 1.0,
+       "right when answered": 0.98
+      },
+      "0.80": {
+       "answered": 0.96,
+       "right when answered": 0.9791666666666666
+      },
+      "0.90": {
+       "answered": 0.94,
+       "right when answered": 0.9787234042553191
+      },
+      "0.95": {
+       "answered": 0.92,
+       "right when answered": 0.9782608695652174
+      }
+     },
+     "right / left": {
+      "0.50": {
+       "answered": 1.0,
+       "right when answered": 0.84
+      },
+      "0.80": {
+       "answered": 0.9,
+       "right when answered": 0.8444444444444444
+      },
+      "0.90": {
+       "answered": 0.8,
+       "right when answered": 0.825
+      },
+      "0.95": {
+       "answered": 0.62,
+       "right when answered": 0.8064516129032258
+      }
+     },
+     "pair picked on training days": {
+      "right": 0.96
+     }
+    },
+    "2": {
+     "up / down": {
+      "0.50": {
+       "answered": 1.0,
+       "right when answered": 0.9666666666666667
+      },
+      "0.80": {
+       "answered": 0.9833333333333333,
+       "right when answered": 0.9661016949152542
+      },
+      "0.90": {
+       "answered": 0.9666666666666667,
+       "right when answered": 0.9655172413793104
+      },
+      "0.95": {
+       "answered": 0.95,
+       "right when answered": 0.9649122807017544
+      }
+     },
+     "up / right": {
+      "0.50": {
+       "answered": 1.0,
+       "right when answered": 0.9833333333333333
+      },
+      "0.80": {
+       "answered": 1.0,
+       "right when answered": 0.9833333333333333
+      },
+      "0.90": {
+       "answered": 1.0,
+       "right when answered": 0.9833333333333333
+      },
+      "0.95": {
+       "answered": 1.0,
+       "right when answered": 0.9833333333333333
+      }
+     },
+     "up / left": {
+      "0.50": {
+       "answered": 1.0,
+       "right when answered": 0.7333333333333333
+      },
+      "0.80": {
+       "answered": 0.8,
+       "right when answered": 0.8125
+      },
+      "0.90": {
+       "answered": 0.7333333333333333,
+       "right when answered": 0.8636363636363636
+      },
+      "0.95": {
+       "answered": 0.6333333333333333,
+       "right when answered": 0.8947368421052632
+      }
+     },
+     "down / right": {
+      "0.50": {
+       "answered": 1.0,
+       "right when answered": 0.9333333333333333
+      },
+      "0.80": {
+       "answered": 0.9,
+       "right when answered": 0.9444444444444444
+      },
+      "0.90": {
+       "answered": 0.85,
+       "right when answered": 0.9607843137254902
+      },
+      "0.95": {
+       "answered": 0.8166666666666667,
+       "right when answered": 0.9795918367346939
+      }
+     },
+     "down / left": {
+      "0.50": {
+       "answered": 1.0,
+       "right when answered": 0.9833333333333333
+      },
+      "0.80": {
+       "answered": 1.0,
+       "right when answered": 0.9833333333333333
+      },
+      "0.90": {
+       "answered": 1.0,
+       "right when answered": 0.9833333333333333
+      },
+      "0.95": {
+       "answered": 0.9666666666666667,
+       "right when answered": 0.9827586206896551
+      }
+     },
+     "right / left": {
+      "0.50": {
+       "answered": 1.0,
+       "right when answered": 0.9833333333333333
+      },
+      "0.80": {
+       "answered": 0.9833333333333333,
+       "right when answered": 1.0
+      },
+      "0.90": {
+       "answered": 0.9833333333333333,
+       "right when answered": 1.0
+      },
+      "0.95": {
+       "answered": 0.9833333333333333,
+       "right when answered": 1.0
+      }
+     },
+     "pair picked on training days": {
+      "right": 1.0
+     }
+    },
+    "3": {
+     "up / down": {
+      "0.50": {
+       "answered": 1.0,
+       "right when answered": 0.9
+      },
+      "0.80": {
+       "answered": 0.96,
+       "right when answered": 0.9375
+      },
+      "0.90": {
+       "answered": 0.96,
+       "right when answered": 0.9375
+      },
+      "0.95": {
+       "answered": 0.94,
+       "right when answered": 0.9361702127659575
+      }
+     },
+     "up / right": {
+      "0.50": {
+       "answered": 1.0,
+       "right when answered": 0.9
+      },
+      "0.80": {
+       "answered": 0.82,
+       "right when answered": 0.975609756097561
+      },
+      "0.90": {
+       "answered": 0.76,
+       "right when answered": 0.9736842105263158
+      },
+      "0.95": {
+       "answered": 0.7,
+       "right when answered": 1.0
+      }
+     },
+     "up / left": {
+      "0.50": {
+       "answered": 1.0,
+       "right when answered": 0.94
+      },
+      "0.80": {
+       "answered": 0.94,
+       "right when answered": 0.9787234042553191
+      },
+      "0.90": {
+       "answered": 0.92,
+       "right when answered": 0.9782608695652174
+      },
+      "0.95": {
+       "answered": 0.92,
+       "right when answered": 0.9782608695652174
+      }
+     },
+     "down / right": {
+      "0.50": {
+       "answered": 1.0,
+       "right when answered": 0.98
+      },
+      "0.80": {
+       "answered": 0.98,
+       "right when answered": 0.9795918367346939
+      },
+      "0.90": {
+       "answered": 0.92,
+       "right when answered": 1.0
+      },
+      "0.95": {
+       "answered": 0.9,
+       "right when answered": 1.0
+      }
+     },
+     "down / left": {
+      "0.50": {
+       "answered": 1.0,
+       "right when answered": 1.0
+      },
+      "0.80": {
+       "answered": 1.0,
+       "right when answered": 1.0
+      },
+      "0.90": {
+       "answered": 1.0,
+       "right when answered": 1.0
+      },
+      "0.95": {
+       "answered": 1.0,
+       "right when answered": 1.0
+      }
+     },
+     "right / left": {
+      "0.50": {
+       "answered": 1.0,
+       "right when answered": 0.98
+      },
+      "0.80": {
+       "answered": 1.0,
+       "right when answered": 0.98
+      },
+      "0.90": {
+       "answered": 1.0,
+       "right when answered": 0.98
+      },
+      "0.95": {
+       "answered": 0.98,
+       "right when answered": 1.0
+      }
+     },
+     "pair picked on training days": {
+      "right": 0.94
+     }
+    },
+    "4": {
+     "up / down": {
+      "0.50": {
+       "answered": 1.0,
+       "right when answered": 0.9833333333333333
+      },
+      "0.80": {
+       "answered": 0.9833333333333333,
+       "right when answered": 0.9830508474576272
+      },
+      "0.90": {
+       "answered": 0.95,
+       "right when answered": 0.9824561403508771
+      },
+      "0.95": {
+       "answered": 0.9166666666666666,
+       "right when answered": 1.0
+      }
+     },
+     "up / right": {
+      "0.50": {
+       "answered": 1.0,
+       "right when answered": 0.9666666666666667
+      },
+      "0.80": {
+       "answered": 0.9833333333333333,
+       "right when answered": 0.9661016949152542
+      },
+      "0.90": {
+       "answered": 0.9833333333333333,
+       "right when answered": 0.9661016949152542
+      },
+      "0.95": {
+       "answered": 0.9833333333333333,
+       "right when answered": 0.9661016949152542
+      }
+     },
+     "up / left": {
+      "0.50": {
+       "answered": 1.0,
+       "right when answered": 1.0
+      },
+      "0.80": {
+       "answered": 1.0,
+       "right when answered": 1.0
+      },
+      "0.90": {
+       "answered": 1.0,
+       "right when answered": 1.0
+      },
+      "0.95": {
+       "answered": 1.0,
+       "right when answered": 1.0
+      }
+     },
+     "down / right": {
+      "0.50": {
+       "answered": 1.0,
+       "right when answered": 1.0
+      },
+      "0.80": {
+       "answered": 1.0,
+       "right when answered": 1.0
+      },
+      "0.90": {
+       "answered": 1.0,
+       "right when answered": 1.0
+      },
+      "0.95": {
+       "answered": 1.0,
+       "right when answered": 1.0
+      }
+     },
+     "down / left": {
+      "0.50": {
+       "answered": 1.0,
+       "right when answered": 0.9333333333333333
+      },
+      "0.80": {
+       "answered": 1.0,
+       "right when answered": 0.9333333333333333
+      },
+      "0.90": {
+       "answered": 1.0,
+       "right when answered": 0.9333333333333333
+      },
+      "0.95": {
+       "answered": 1.0,
+       "right when answered": 0.9333333333333333
+      }
+     },
+     "right / left": {
+      "0.50": {
+       "answered": 1.0,
+       "right when answered": 1.0
+      },
+      "0.80": {
+       "answered": 1.0,
+       "right when answered": 1.0
+      },
+      "0.90": {
+       "answered": 1.0,
+       "right when answered": 1.0
+      },
+      "0.95": {
+       "answered": 1.0,
+       "right when answered": 1.0
+      }
+     },
+     "pair picked on training days": {
+      "right": 0.9833333333333333
+     }
+    },
+    "5": {
+     "up / down": {
+      "0.50": {
+       "answered": 1.0,
+       "right when answered": 0.7833333333333333
+      },
+      "0.80": {
+       "answered": 0.7833333333333333,
+       "right when answered": 0.7659574468085106
+      },
+      "0.90": {
+       "answered": 0.65,
+       "right when answered": 0.8205128205128205
+      },
+      "0.95": {
+       "answered": 0.5666666666666667,
+       "right when answered": 0.8529411764705882
+      }
+     },
+     "up / right": {
+      "0.50": {
+       "answered": 1.0,
+       "right when answered": 0.8166666666666667
+      },
+      "0.80": {
+       "answered": 0.75,
+       "right when answered": 0.9111111111111111
+      },
+      "0.90": {
+       "answered": 0.65,
+       "right when answered": 0.9230769230769231
+      },
+      "0.95": {
+       "answered": 0.5666666666666667,
+       "right when answered": 0.9117647058823529
+      }
+     },
+     "up / left": {
+      "0.50": {
+       "answered": 1.0,
+       "right when answered": 0.85
+      },
+      "0.80": {
+       "answered": 0.8666666666666667,
+       "right when answered": 0.9038461538461539
+      },
+      "0.90": {
+       "answered": 0.8166666666666667,
+       "right when answered": 0.9387755102040817
+      },
+      "0.95": {
+       "answered": 0.7666666666666667,
+       "right when answered": 0.9347826086956522
+      }
+     },
+     "down / right": {
+      "0.50": {
+       "answered": 1.0,
+       "right when answered": 0.9333333333333333
+      },
+      "0.80": {
+       "answered": 0.9666666666666667,
+       "right when answered": 0.9655172413793104
+      },
+      "0.90": {
+       "answered": 0.9333333333333333,
+       "right when answered": 0.9642857142857143
+      },
+      "0.95": {
+       "answered": 0.9166666666666666,
+       "right when answered": 0.9636363636363636
+      }
+     },
+     "down / left": {
+      "0.50": {
+       "answered": 1.0,
+       "right when answered": 0.95
+      },
+      "0.80": {
+       "answered": 1.0,
+       "right when answered": 0.95
+      },
+      "0.90": {
+       "answered": 0.9833333333333333,
+       "right when answered": 0.9661016949152542
+      },
+      "0.95": {
+       "answered": 0.9833333333333333,
+       "right when answered": 0.9661016949152542
+      }
+     },
+     "right / left": {
+      "0.50": {
+       "answered": 1.0,
+       "right when answered": 0.9333333333333333
+      },
+      "0.80": {
+       "answered": 0.9333333333333333,
+       "right when answered": 0.9464285714285714
+      },
+      "0.90": {
+       "answered": 0.8333333333333334,
+       "right when answered": 0.96
+      },
+      "0.95": {
+       "answered": 0.7833333333333333,
+       "right when answered": 0.9787234042553191
+      }
+     },
+     "pair picked on training days": {
+      "right": 0.9
+     }
+    },
+    "6": {
+     "up / down": {
+      "0.50": {
+       "answered": 1.0,
+       "right when answered": 0.9629629629629629
+      },
+      "0.80": {
+       "answered": 1.0,
+       "right when answered": 0.9629629629629629
+      },
+      "0.90": {
+       "answered": 1.0,
+       "right when answered": 0.9629629629629629
+      },
+      "0.95": {
+       "answered": 1.0,
+       "right when answered": 0.9629629629629629
+      }
+     },
+     "up / right": {
+      "0.50": {
+       "answered": 1.0,
+       "right when answered": 0.9259259259259259
+      },
+      "0.80": {
+       "answered": 0.9629629629629629,
+       "right when answered": 0.9615384615384616
+      },
+      "0.90": {
+       "answered": 0.9074074074074074,
+       "right when answered": 0.9591836734693877
+      },
+      "0.95": {
+       "answered": 0.8703703703703703,
+       "right when answered": 0.9574468085106383
+      }
+     },
+     "up / left": {
+      "0.50": {
+       "answered": 1.0,
+       "right when answered": 1.0
+      },
+      "0.80": {
+       "answered": 1.0,
+       "right when answered": 1.0
+      },
+      "0.90": {
+       "answered": 0.9814814814814815,
+       "right when answered": 1.0
+      },
+      "0.95": {
+       "answered": 0.9814814814814815,
+       "right when answered": 1.0
+      }
+     },
+     "down / right": {
+      "0.50": {
+       "answered": 1.0,
+       "right when answered": 0.9629629629629629
+      },
+      "0.80": {
+       "answered": 1.0,
+       "right when answered": 0.9629629629629629
+      },
+      "0.90": {
+       "answered": 0.9814814814814815,
+       "right when answered": 0.9811320754716981
+      },
+      "0.95": {
+       "answered": 0.9444444444444444,
+       "right when answered": 1.0
+      }
+     },
+     "down / left": {
+      "0.50": {
+       "answered": 1.0,
+       "right when answered": 0.9629629629629629
+      },
+      "0.80": {
+       "answered": 1.0,
+       "right when answered": 0.9629629629629629
+      },
+      "0.90": {
+       "answered": 1.0,
+       "right when answered": 0.9629629629629629
+      },
+      "0.95": {
+       "answered": 0.9814814814814815,
+       "right when answered": 0.9622641509433962
+      }
+     },
+     "right / left": {
+      "0.50": {
+       "answered": 1.0,
+       "right when answered": 0.7777777777777778
+      },
+      "0.80": {
+       "answered": 0.7592592592592593,
+       "right when answered": 0.7804878048780488
+      },
+      "0.90": {
+       "answered": 0.5185185185185185,
+       "right when answered": 0.8214285714285714
+      },
+      "0.95": {
+       "answered": 0.4074074074074074,
+       "right when answered": 0.8181818181818182
+      }
+     },
+     "pair picked on training days": {
+      "right": 0.9629629629629629
+     }
+    },
+    "7": {
+     "up / down": {
+      "0.50": {
+       "answered": 1.0,
+       "right when answered": 0.9666666666666667
+      },
+      "0.80": {
+       "answered": 0.9666666666666667,
+       "right when answered": 1.0
+      },
+      "0.90": {
+       "answered": 0.9666666666666667,
+       "right when answered": 1.0
+      },
+      "0.95": {
+       "answered": 0.95,
+       "right when answered": 1.0
+      }
+     },
+     "up / right": {
+      "0.50": {
+       "answered": 1.0,
+       "right when answered": 1.0
+      },
+      "0.80": {
+       "answered": 1.0,
+       "right when answered": 1.0
+      },
+      "0.90": {
+       "answered": 0.9833333333333333,
+       "right when answered": 1.0
+      },
+      "0.95": {
+       "answered": 0.9666666666666667,
+       "right when answered": 1.0
+      }
+     },
+     "up / left": {
+      "0.50": {
+       "answered": 1.0,
+       "right when answered": 0.9666666666666667
+      },
+      "0.80": {
+       "answered": 0.9833333333333333,
+       "right when answered": 0.9661016949152542
+      },
+      "0.90": {
+       "answered": 0.95,
+       "right when answered": 0.9649122807017544
+      },
+      "0.95": {
+       "answered": 0.9166666666666666,
+       "right when answered": 0.9818181818181818
+      }
+     },
+     "down / right": {
+      "0.50": {
+       "answered": 1.0,
+       "right when answered": 1.0
+      },
+      "0.80": {
+       "answered": 0.9833333333333333,
+       "right when answered": 1.0
+      },
+      "0.90": {
+       "answered": 0.9833333333333333,
+       "right when answered": 1.0
+      },
+      "0.95": {
+       "answered": 0.9833333333333333,
+       "right when answered": 1.0
+      }
+     },
+     "down / left": {
+      "0.50": {
+       "answered": 1.0,
+       "right when answered": 0.9666666666666667
+      },
+      "0.80": {
+       "answered": 1.0,
+       "right when answered": 0.9666666666666667
+      },
+      "0.90": {
+       "answered": 0.9833333333333333,
+       "right when answered": 0.9661016949152542
+      },
+      "0.95": {
+       "answered": 0.9833333333333333,
+       "right when answered": 0.9661016949152542
+      }
+     },
+     "right / left": {
+      "0.50": {
+       "answered": 1.0,
+       "right when answered": 0.8333333333333334
+      },
+      "0.80": {
+       "answered": 0.85,
+       "right when answered": 0.9215686274509803
+      },
+      "0.90": {
+       "answered": 0.7333333333333333,
+       "right when answered": 0.9772727272727273
+      },
+      "0.95": {
+       "answered": 0.65,
+       "right when answered": 0.9743589743589743
+      }
+     },
+     "pair picked on training days": {
+      "right": 0.9666666666666667
+     }
+    },
+    "8": {
+     "up / down": {
+      "0.50": {
+       "answered": 1.0,
+       "right when answered": 0.74
+      },
+      "0.80": {
+       "answered": 0.74,
+       "right when answered": 0.7837837837837838
+      },
+      "0.90": {
+       "answered": 0.58,
+       "right when answered": 0.8620689655172413
+      },
+      "0.95": {
+       "answered": 0.46,
+       "right when answered": 0.8260869565217391
+      }
+     },
+     "up / right": {
+      "0.50": {
+       "answered": 1.0,
+       "right when answered": 0.72
+      },
+      "0.80": {
+       "answered": 0.7,
+       "right when answered": 0.7142857142857143
+      },
+      "0.90": {
+       "answered": 0.62,
+       "right when answered": 0.7096774193548387
+      },
+      "0.95": {
+       "answered": 0.54,
+       "right when answered": 0.6666666666666666
+      }
+     },
+     "up / left": {
+      "0.50": {
+       "answered": 1.0,
+       "right when answered": 0.98
+      },
+      "0.80": {
+       "answered": 1.0,
+       "right when answered": 0.98
+      },
+      "0.90": {
+       "answered": 0.98,
+       "right when answered": 1.0
+      },
+      "0.95": {
+       "answered": 0.98,
+       "right when answered": 1.0
+      }
+     },
+     "down / right": {
+      "0.50": {
+       "answered": 1.0,
+       "right when answered": 0.84
+      },
+      "0.80": {
+       "answered": 0.84,
+       "right when answered": 0.9285714285714286
+      },
+      "0.90": {
+       "answered": 0.78,
+       "right when answered": 0.9230769230769231
+      },
+      "0.95": {
+       "answered": 0.72,
+       "right when answered": 0.9444444444444444
+      }
+     },
+     "down / left": {
+      "0.50": {
+       "answered": 1.0,
+       "right when answered": 0.96
+      },
+      "0.80": {
+       "answered": 0.96,
+       "right when answered": 1.0
+      },
+      "0.90": {
+       "answered": 0.94,
+       "right when answered": 1.0
+      },
+      "0.95": {
+       "answered": 0.92,
+       "right when answered": 1.0
+      }
+     },
+     "right / left": {
+      "0.50": {
+       "answered": 1.0,
+       "right when answered": 0.94
+      },
+      "0.80": {
+       "answered": 0.88,
+       "right when answered": 0.9545454545454546
+      },
+      "0.90": {
+       "answered": 0.74,
+       "right when answered": 1.0
+      },
+      "0.95": {
+       "answered": 0.7,
+       "right when answered": 1.0
+      }
+     },
+     "pair picked on training days": {
+      "right": 0.98
+     }
+    },
+    "9": {
+     "up / down": {
+      "0.50": {
+       "answered": 1.0,
+       "right when answered": 0.9666666666666667
+      },
+      "0.80": {
+       "answered": 0.9833333333333333,
+       "right when answered": 0.9830508474576272
+      },
+      "0.90": {
+       "answered": 0.9833333333333333,
+       "right when answered": 0.9830508474576272
+      },
+      "0.95": {
+       "answered": 0.9833333333333333,
+       "right when answered": 0.9830508474576272
+      }
+     },
+     "up / right": {
+      "0.50": {
+       "answered": 1.0,
+       "right when answered": 1.0
+      },
+      "0.80": {
+       "answered": 1.0,
+       "right when answered": 1.0
+      },
+      "0.90": {
+       "answered": 1.0,
+       "right when answered": 1.0
+      },
+      "0.95": {
+       "answered": 1.0,
+       "right when answered": 1.0
+      }
+     },
+     "up / left": {
+      "0.50": {
+       "answered": 1.0,
+       "right when answered": 1.0
+      },
+      "0.80": {
+       "answered": 1.0,
+       "right when answered": 1.0
+      },
+      "0.90": {
+       "answered": 1.0,
+       "right when answered": 1.0
+      },
+      "0.95": {
+       "answered": 1.0,
+       "right when answered": 1.0
+      }
+     },
+     "down / right": {
+      "0.50": {
+       "answered": 1.0,
+       "right when answered": 1.0
+      },
+      "0.80": {
+       "answered": 1.0,
+       "right when answered": 1.0
+      },
+      "0.90": {
+       "answered": 1.0,
+       "right when answered": 1.0
+      },
+      "0.95": {
+       "answered": 1.0,
+       "right when answered": 1.0
+      }
+     },
+     "down / left": {
+      "0.50": {
+       "answered": 1.0,
+       "right when answered": 1.0
+      },
+      "0.80": {
+       "answered": 1.0,
+       "right when answered": 1.0
+      },
+      "0.90": {
+       "answered": 1.0,
+       "right when answered": 1.0
+      },
+      "0.95": {
+       "answered": 1.0,
+       "right when answered": 1.0
+      }
+     },
+     "right / left": {
+      "0.50": {
+       "answered": 1.0,
+       "right when answered": 1.0
+      },
+      "0.80": {
+       "answered": 1.0,
+       "right when answered": 1.0
+      },
+      "0.90": {
+       "answered": 1.0,
+       "right when answered": 1.0
+      },
+      "0.95": {
+       "answered": 1.0,
+       "right when answered": 1.0
+      }
+     },
+     "pair picked on training days": {
+      "right": 1.0
+     }
+    },
+    "10": {
+     "up / down": {
+      "0.50": {
+       "answered": 1.0,
+       "right when answered": 0.8666666666666667
+      },
+      "0.80": {
+       "answered": 0.9333333333333333,
+       "right when answered": 0.9107142857142857
+      },
+      "0.90": {
+       "answered": 0.9,
+       "right when answered": 0.9444444444444444
+      },
+      "0.95": {
+       "answered": 0.8166666666666667,
+       "right when answered": 0.9591836734693877
+      }
+     },
+     "up / right": {
+      "0.50": {
+       "answered": 1.0,
+       "right when answered": 0.8666666666666667
+      },
+      "0.80": {
+       "answered": 0.9833333333333333,
+       "right when answered": 0.864406779661017
+      },
+      "0.90": {
+       "answered": 0.8666666666666667,
+       "right when answered": 0.8846153846153846
+      },
+      "0.95": {
+       "answered": 0.8333333333333334,
+       "right when answered": 0.88
+      }
+     },
+     "up / left": {
+      "0.50": {
+       "answered": 1.0,
+       "right when answered": 0.85
+      },
+      "0.80": {
+       "answered": 0.9833333333333333,
+       "right when answered": 0.864406779661017
+      },
+      "0.90": {
+       "answered": 0.9166666666666666,
+       "right when answered": 0.8909090909090909
+      },
+      "0.95": {
+       "answered": 0.8833333333333333,
+       "right when answered": 0.9056603773584906
+      }
+     },
+     "down / right": {
+      "0.50": {
+       "answered": 1.0,
+       "right when answered": 0.85
+      },
+      "0.80": {
+       "answered": 0.9333333333333333,
+       "right when answered": 0.8928571428571429
+      },
+      "0.90": {
+       "answered": 0.9166666666666666,
+       "right when answered": 0.8909090909090909
+      },
+      "0.95": {
+       "answered": 0.8333333333333334,
+       "right when answered": 0.94
+      }
+     },
+     "down / left": {
+      "0.50": {
+       "answered": 1.0,
+       "right when answered": 0.9666666666666667
+      },
+      "0.80": {
+       "answered": 0.9833333333333333,
+       "right when answered": 0.9830508474576272
+      },
+      "0.90": {
+       "answered": 0.9833333333333333,
+       "right when answered": 0.9830508474576272
+      },
+      "0.95": {
+       "answered": 0.9833333333333333,
+       "right when answered": 0.9830508474576272
+      }
+     },
+     "right / left": {
+      "0.50": {
+       "answered": 1.0,
+       "right when answered": 0.9833333333333333
+      },
+      "0.80": {
+       "answered": 1.0,
+       "right when answered": 0.9833333333333333
+      },
+      "0.90": {
+       "answered": 0.9833333333333333,
+       "right when answered": 0.9830508474576272
+      },
+      "0.95": {
+       "answered": 0.9833333333333333,
+       "right when answered": 0.9830508474576272
+      }
+     },
+     "pair picked on training days": {
+      "right": 0.85
+     }
+    }
+   },
+   "inner_speech": {
+    "1": {
+     "up / down": {
+      "0.50": {
+       "answered": 1.0,
+       "right when answered": 0.49
+      },
+      "0.80": {
+       "answered": 0.12,
+       "right when answered": 0.4166666666666667
+      },
+      "0.90": {
+       "answered": 0.04,
+       "right when answered": 0.5
+      },
+      "0.95": {
+       "answered": 0.01,
+       "right when answered": 0.0
+      }
+     },
+     "up / right": {
+      "0.50": {
+       "answered": 1.0,
+       "right when answered": 0.44
+      },
+      "0.80": {
+       "answered": 0.19,
+       "right when answered": 0.5789473684210527
+      },
+      "0.90": {
+       "answered": 0.03,
+       "right when answered": 0.3333333333333333
+      },
+      "0.95": {
+       "answered": 0.0,
+       "right when answered": NaN
+      }
+     },
+     "up / left": {
+      "0.50": {
+       "answered": 1.0,
+       "right when answered": 0.53
+      },
+      "0.80": {
+       "answered": 0.05,
+       "right when answered": 0.4
+      },
+      "0.90": {
+       "answered": 0.02,
+       "right when answered": 0.0
+      },
+      "0.95": {
+       "answered": 0.01,
+       "right when answered": 0.0
+      }
+     },
+     "down / right": {
+      "0.50": {
+       "answered": 1.0,
+       "right when answered": 0.49
+      },
+      "0.80": {
+       "answered": 0.26,
+       "right when answered": 0.4230769230769231
+      },
+      "0.90": {
+       "answered": 0.09,
+       "right when answered": 0.4444444444444444
+      },
+      "0.95": {
+       "answered": 0.05,
+       "right when answered": 0.2
+      }
+     },
+     "down / left": {
+      "0.50": {
+       "answered": 1.0,
+       "right when answered": 0.49
+      },
+      "0.80": {
+       "answered": 0.09,
+       "right when answered": 0.2222222222222222
+      },
+      "0.90": {
+       "answered": 0.04,
+       "right when answered": 0.25
+      },
+      "0.95": {
+       "answered": 0.02,
+       "right when answered": 0.0
+      }
+     },
+     "right / left": {
+      "0.50": {
+       "answered": 1.0,
+       "right when answered": 0.51
+      },
+      "0.80": {
+       "answered": 0.12,
+       "right when answered": 0.5
+      },
+      "0.90": {
+       "answered": 0.02,
+       "right when answered": 0.0
+      },
+      "0.95": {
+       "answered": 0.01,
+       "right when answered": 0.0
+      }
+     },
+     "pair picked on training days": {
+      "right": 0.46
+     }
+    },
+    "2": {
+     "up / down": {
+      "0.50": {
+       "answered": 1.0,
+       "right when answered": 0.43333333333333335
+      },
+      "0.80": {
+       "answered": 0.08333333333333333,
+       "right when answered": 0.3
+      },
+      "0.90": {
+       "answered": 0.025,
+       "right when answered": 0.0
+      },
+      "0.95": {
+       "answered": 0.016666666666666666,
+       "right when answered": 0.0
+      }
+     },
+     "up / right": {
+      "0.50": {
+       "answered": 1.0,
+       "right when answered": 0.49166666666666664
+      },
+      "0.80": {
+       "answered": 0.15,
+       "right when answered": 0.6666666666666666
+      },
+      "0.90": {
+       "answered": 0.008333333333333333,
+       "right when answered": 1.0
+      },
+      "0.95": {
+       "answered": 0.0,
+       "right when answered": NaN
+      }
+     },
+     "up / left": {
+      "0.50": {
+       "answered": 1.0,
+       "right when answered": 0.5416666666666666
+      },
+      "0.80": {
+       "answered": 0.08333333333333333,
+       "right when answered": 0.7
+      },
+      "0.90": {
+       "answered": 0.016666666666666666,
+       "right when answered": 0.0
+      },
+      "0.95": {
+       "answered": 0.008333333333333333,
+       "right when answered": 0.0
+      }
+     },
+     "down / right": {
+      "0.50": {
+       "answered": 1.0,
+       "right when answered": 0.44166666666666665
+      },
+      "0.80": {
+       "answered": 0.15,
+       "right when answered": 0.2777777777777778
+      },
+      "0.90": {
+       "answered": 0.05,
+       "right when answered": 0.3333333333333333
+      },
+      "0.95": {
+       "answered": 0.041666666666666664,
+       "right when answered": 0.2
+      }
+     },
+     "down / left": {
+      "0.50": {
+       "answered": 1.0,
+       "right when answered": 0.6416666666666667
+      },
+      "0.80": {
+       "answered": 0.3,
+       "right when answered": 0.6666666666666666
+      },
+      "0.90": {
+       "answered": 0.10833333333333334,
+       "right when answered": 0.6923076923076923
+      },
+      "0.95": {
+       "answered": 0.05,
+       "right when answered": 0.5
+      }
+     },
+     "right / left": {
+      "0.50": {
+       "answered": 1.0,
+       "right when answered": 0.6
+      },
+      "0.80": {
+       "answered": 0.125,
+       "right when answered": 0.5333333333333333
+      },
+      "0.90": {
+       "answered": 0.05,
+       "right when answered": 0.3333333333333333
+      },
+      "0.95": {
+       "answered": 0.016666666666666666,
+       "right when answered": 1.0
+      }
+     },
+     "pair picked on training days": {
+      "right": 0.5583333333333333
+     }
+    },
+    "3": {
+     "up / down": {
+      "0.50": {
+       "answered": 1.0,
+       "right when answered": 0.4888888888888889
+      },
+      "0.80": {
+       "answered": 0.0,
+       "right when answered": NaN
+      },
+      "0.90": {
+       "answered": 0.0,
+       "right when answered": NaN
+      },
+      "0.95": {
+       "answered": 0.0,
+       "right when answered": NaN
+      }
+     },
+     "up / right": {
+      "0.50": {
+       "answered": 1.0,
+       "right when answered": 0.5777777777777777
+      },
+      "0.80": {
+       "answered": 0.2,
+       "right when answered": 0.6666666666666666
+      },
+      "0.90": {
+       "answered": 0.07777777777777778,
+       "right when answered": 0.7142857142857143
+      },
+      "0.95": {
+       "answered": 0.06666666666666667,
+       "right when answered": 0.8333333333333334
+      }
+     },
+     "up / left": {
+      "0.50": {
+       "answered": 1.0,
+       "right when answered": 0.5666666666666667
+      },
+      "0.80": {
+       "answered": 0.2111111111111111,
+       "right when answered": 0.6842105263157895
+      },
+      "0.90": {
+       "answered": 0.07777777777777778,
+       "right when answered": 1.0
+      },
+      "0.95": {
+       "answered": 0.03333333333333333,
+       "right when answered": 1.0
+      }
+     },
+     "down / right": {
+      "0.50": {
+       "answered": 1.0,
+       "right when answered": 0.5666666666666667
+      },
+      "0.80": {
+       "answered": 0.022222222222222223,
+       "right when answered": 1.0
+      },
+      "0.90": {
+       "answered": 0.011111111111111112,
+       "right when answered": 1.0
+      },
+      "0.95": {
+       "answered": 0.011111111111111112,
+       "right when answered": 1.0
+      }
+     },
+     "down / left": {
+      "0.50": {
+       "answered": 1.0,
+       "right when answered": 0.4777777777777778
+      },
+      "0.80": {
+       "answered": 0.05555555555555555,
+       "right when answered": 0.6
+      },
+      "0.90": {
+       "answered": 0.011111111111111112,
+       "right when answered": 1.0
+      },
+      "0.95": {
+       "answered": 0.011111111111111112,
+       "right when answered": 1.0
+      }
+     },
+     "right / left": {
+      "0.50": {
+       "answered": 1.0,
+       "right when answered": 0.4888888888888889
+      },
+      "0.80": {
+       "answered": 0.18888888888888888,
+       "right when answered": 0.29411764705882354
+      },
+      "0.90": {
+       "answered": 0.03333333333333333,
+       "right when answered": 0.0
+      },
+      "0.95": {
+       "answered": 0.011111111111111112,
+       "right when answered": 0.0
+      }
+     },
+     "pair picked on training days": {
+      "right": 0.5111111111111111
+     }
+    },
+    "4": {
+     "up / down": {
+      "0.50": {
+       "answered": 1.0,
+       "right when answered": 0.6166666666666667
+      },
+      "0.80": {
+       "answered": 0.23333333333333334,
+       "right when answered": 0.6785714285714286
+      },
+      "0.90": {
+       "answered": 0.09166666666666666,
+       "right when answered": 0.6363636363636364
+      },
+      "0.95": {
+       "answered": 0.041666666666666664,
+       "right when answered": 0.6
+      }
+     },
+     "up / right": {
+      "0.50": {
+       "answered": 1.0,
+       "right when answered": 0.4083333333333333
+      },
+      "0.80": {
+       "answered": 0.09166666666666666,
+       "right when answered": 0.6363636363636364
+      },
+      "0.90": {
+       "answered": 0.016666666666666666,
+       "right when answered": 1.0
+      },
+      "0.95": {
+       "answered": 0.0,
+       "right when answered": NaN
+      }
+     },
+     "up / left": {
+      "0.50": {
+       "answered": 1.0,
+       "right when answered": 0.49166666666666664
+      },
+      "0.80": {
+       "answered": 0.025,
+       "right when answered": 0.3333333333333333
+      },
+      "0.90": {
+       "answered": 0.0,
+       "right when answered": NaN
+      },
+      "0.95": {
+       "answered": 0.0,
+       "right when answered": NaN
+      }
+     },
+     "down / right": {
+      "0.50": {
+       "answered": 1.0,
+       "right when answered": 0.6083333333333333
+      },
+      "0.80": {
+       "answered": 0.23333333333333334,
+       "right when answered": 0.7142857142857143
+      },
+      "0.90": {
+       "answered": 0.14166666666666666,
+       "right when answered": 0.6470588235294118
+      },
+      "0.95": {
+       "answered": 0.075,
+       "right when answered": 0.5555555555555556
+      }
+     },
+     "down / left": {
+      "0.50": {
+       "answered": 1.0,
+       "right when answered": 0.5333333333333333
+      },
+      "0.80": {
+       "answered": 0.15,
+       "right when answered": 0.4444444444444444
+      },
+      "0.90": {
+       "answered": 0.025,
+       "right when answered": 0.6666666666666666
+      },
+      "0.95": {
+       "answered": 0.0,
+       "right when answered": NaN
+      }
+     },
+     "right / left": {
+      "0.50": {
+       "answered": 1.0,
+       "right when answered": 0.4
+      },
+      "0.80": {
+       "answered": 0.1,
+       "right when answered": 0.6666666666666666
+      },
+      "0.90": {
+       "answered": 0.025,
+       "right when answered": 1.0
+      },
+      "0.95": {
+       "answered": 0.0,
+       "right when answered": NaN
+      }
+     },
+     "pair picked on training days": {
+      "right": 0.6083333333333333
+     }
+    },
+    "5": {
+     "up / down": {
+      "0.50": {
+       "answered": 1.0,
+       "right when answered": 0.48333333333333334
+      },
+      "0.80": {
+       "answered": 0.10833333333333334,
+       "right when answered": 0.6153846153846154
+      },
+      "0.90": {
+       "answered": 0.0,
+       "right when answered": NaN
+      },
+      "0.95": {
+       "answered": 0.0,
+       "right when answered": NaN
+      }
+     },
+     "up / right": {
+      "0.50": {
+       "answered": 1.0,
+       "right when answered": 0.55
+      },
+      "0.80": {
+       "answered": 0.058333333333333334,
+       "right when answered": 0.42857142857142855
+      },
+      "0.90": {
+       "answered": 0.0,
+       "right when answered": NaN
+      },
+      "0.95": {
+       "answered": 0.0,
+       "right when answered": NaN
+      }
+     },
+     "up / left": {
+      "0.50": {
+       "answered": 1.0,
+       "right when answered": 0.4583333333333333
+      },
+      "0.80": {
+       "answered": 0.1,
+       "right when answered": 0.4166666666666667
+      },
+      "0.90": {
+       "answered": 0.025,
+       "right when answered": 0.0
+      },
+      "0.95": {
+       "answered": 0.008333333333333333,
+       "right when answered": 0.0
+      }
+     },
+     "down / right": {
+      "0.50": {
+       "answered": 1.0,
+       "right when answered": 0.6083333333333333
+      },
+      "0.80": {
+       "answered": 0.075,
+       "right when answered": 0.7777777777777778
+      },
+      "0.90": {
+       "answered": 0.008333333333333333,
+       "right when answered": 1.0
+      },
+      "0.95": {
+       "answered": 0.0,
+       "right when answered": NaN
+      }
+     },
+     "down / left": {
+      "0.50": {
+       "answered": 1.0,
+       "right when answered": 0.43333333333333335
+      },
+      "0.80": {
+       "answered": 0.05,
+       "right when answered": 0.3333333333333333
+      },
+      "0.90": {
+       "answered": 0.0,
+       "right when answered": NaN
+      },
+      "0.95": {
+       "answered": 0.0,
+       "right when answered": NaN
+      }
+     },
+     "right / left": {
+      "0.50": {
+       "answered": 1.0,
+       "right when answered": 0.5666666666666667
+      },
+      "0.80": {
+       "answered": 0.09166666666666666,
+       "right when answered": 0.6363636363636364
+      },
+      "0.90": {
+       "answered": 0.03333333333333333,
+       "right when answered": 0.75
+      },
+      "0.95": {
+       "answered": 0.0,
+       "right when answered": NaN
+      }
+     },
+     "pair picked on training days": {
+      "right": 0.5333333333333333
+     }
+    },
+    "6": {
+     "up / down": {
+      "0.50": {
+       "answered": 1.0,
+       "right when answered": 0.42592592592592593
+      },
+      "0.80": {
+       "answered": 0.08333333333333333,
+       "right when answered": 0.5555555555555556
+      },
+      "0.90": {
+       "answered": 0.027777777777777776,
+       "right when answered": 1.0
+      },
+      "0.95": {
+       "answered": 0.018518518518518517,
+       "right when answered": 1.0
+      }
+     },
+     "up / right": {
+      "0.50": {
+       "answered": 1.0,
+       "right when answered": 0.5462962962962963
+      },
+      "0.80": {
+       "answered": 0.046296296296296294,
+       "right when answered": 0.8
+      },
+      "0.90": {
+       "answered": 0.027777777777777776,
+       "right when answered": 1.0
+      },
+      "0.95": {
+       "answered": 0.018518518518518517,
+       "right when answered": 1.0
+      }
+     },
+     "up / left": {
+      "0.50": {
+       "answered": 1.0,
+       "right when answered": 0.5648148148148148
+      },
+      "0.80": {
+       "answered": 0.17592592592592593,
+       "right when answered": 0.5263157894736842
+      },
+      "0.90": {
+       "answered": 0.06481481481481481,
+       "right when answered": 0.5714285714285714
+      },
+      "0.95": {
+       "answered": 0.037037037037037035,
+       "right when answered": 0.75
+      }
+     },
+     "down / right": {
+      "0.50": {
+       "answered": 1.0,
+       "right when answered": 0.4351851851851852
+      },
+      "0.80": {
+       "answered": 0.08333333333333333,
+       "right when answered": 0.3333333333333333
+      },
+      "0.90": {
+       "answered": 0.009259259259259259,
+       "right when answered": 0.0
+      },
+      "0.95": {
+       "answered": 0.0,
+       "right when answered": NaN
+      }
+     },
+     "down / left": {
+      "0.50": {
+       "answered": 1.0,
+       "right when answered": 0.5092592592592593
+      },
+      "0.80": {
+       "answered": 0.3148148148148148,
+       "right when answered": 0.5
+      },
+      "0.90": {
+       "answered": 0.12037037037037036,
+       "right when answered": 0.7692307692307693
+      },
+      "0.95": {
+       "answered": 0.05555555555555555,
+       "right when answered": 0.8333333333333334
+      }
+     },
+     "right / left": {
+      "0.50": {
+       "answered": 1.0,
+       "right when answered": 0.5277777777777778
+      },
+      "0.80": {
+       "answered": 0.17592592592592593,
+       "right when answered": 0.6842105263157895
+      },
+      "0.90": {
+       "answered": 0.046296296296296294,
+       "right when answered": 1.0
+      },
+      "0.95": {
+       "answered": 0.037037037037037035,
+       "right when answered": 1.0
+      }
+     },
+     "pair picked on training days": {
+      "right": 0.46296296296296297
+     }
+    },
+    "7": {
+     "up / down": {
+      "0.50": {
+       "answered": 1.0,
+       "right when answered": 0.65
+      },
+      "0.80": {
+       "answered": 0.31666666666666665,
+       "right when answered": 0.6842105263157895
+      },
+      "0.90": {
+       "answered": 0.058333333333333334,
+       "right when answered": 0.7142857142857143
+      },
+      "0.95": {
+       "answered": 0.008333333333333333,
+       "right when answered": 1.0
+      }
+     },
+     "up / right": {
+      "0.50": {
+       "answered": 1.0,
+       "right when answered": 0.5416666666666666
+      },
+      "0.80": {
+       "answered": 0.05,
+       "right when answered": 0.3333333333333333
+      },
+      "0.90": {
+       "answered": 0.008333333333333333,
+       "right when answered": 0.0
+      },
+      "0.95": {
+       "answered": 0.0,
+       "right when answered": NaN
+      }
+     },
+     "up / left": {
+      "0.50": {
+       "answered": 1.0,
+       "right when answered": 0.4583333333333333
+      },
+      "0.80": {
+       "answered": 0.11666666666666667,
+       "right when answered": 0.5714285714285714
+      },
+      "0.90": {
+       "answered": 0.025,
+       "right when answered": 1.0
+      },
+      "0.95": {
+       "answered": 0.0,
+       "right when answered": NaN
+      }
+     },
+     "down / right": {
+      "0.50": {
+       "answered": 1.0,
+       "right when answered": 0.6333333333333333
+      },
+      "0.80": {
+       "answered": 0.175,
+       "right when answered": 0.7142857142857143
+      },
+      "0.90": {
+       "answered": 0.058333333333333334,
+       "right when answered": 0.5714285714285714
+      },
+      "0.95": {
+       "answered": 0.008333333333333333,
+       "right when answered": 1.0
+      }
+     },
+     "down / left": {
+      "0.50": {
+       "answered": 1.0,
+       "right when answered": 0.625
+      },
+      "0.80": {
+       "answered": 0.23333333333333334,
+       "right when answered": 0.6785714285714286
+      },
+      "0.90": {
+       "answered": 0.05,
+       "right when answered": 1.0
+      },
+      "0.95": {
+       "answered": 0.016666666666666666,
+       "right when answered": 1.0
+      }
+     },
+     "right / left": {
+      "0.50": {
+       "answered": 1.0,
+       "right when answered": 0.5583333333333333
+      },
+      "0.80": {
+       "answered": 0.041666666666666664,
+       "right when answered": 0.6
+      },
+      "0.90": {
+       "answered": 0.016666666666666666,
+       "right when answered": 0.5
+      },
+      "0.95": {
+       "answered": 0.008333333333333333,
+       "right when answered": 1.0
+      }
+     },
+     "pair picked on training days": {
+      "right": 0.6
+     }
+    },
+    "8": {
+     "up / down": {
+      "0.50": {
+       "answered": 1.0,
+       "right when answered": 0.48
+      },
+      "0.80": {
+       "answered": 0.1,
+       "right when answered": 0.6
+      },
+      "0.90": {
+       "answered": 0.02,
+       "right when answered": 0.0
+      },
+      "0.95": {
+       "answered": 0.02,
+       "right when answered": 0.0
+      }
+     },
+     "up / right": {
+      "0.50": {
+       "answered": 1.0,
+       "right when answered": 0.55
+      },
+      "0.80": {
+       "answered": 0.03,
+       "right when answered": 0.6666666666666666
+      },
+      "0.90": {
+       "answered": 0.0,
+       "right when answered": NaN
+      },
+      "0.95": {
+       "answered": 0.0,
+       "right when answered": NaN
+      }
+     },
+     "up / left": {
+      "0.50": {
+       "answered": 1.0,
+       "right when answered": 0.45
+      },
+      "0.80": {
+       "answered": 0.11,
+       "right when answered": 0.45454545454545453
+      },
+      "0.90": {
+       "answered": 0.03,
+       "right when answered": 0.6666666666666666
+      },
+      "0.95": {
+       "answered": 0.0,
+       "right when answered": NaN
+      }
+     },
+     "down / right": {
+      "0.50": {
+       "answered": 1.0,
+       "right when answered": 0.53
+      },
+      "0.80": {
+       "answered": 0.12,
+       "right when answered": 0.3333333333333333
+      },
+      "0.90": {
+       "answered": 0.04,
+       "right when answered": 0.0
+      },
+      "0.95": {
+       "answered": 0.01,
+       "right when answered": 0.0
+      }
+     },
+     "down / left": {
+      "0.50": {
+       "answered": 1.0,
+       "right when answered": 0.49
+      },
+      "0.80": {
+       "answered": 0.15,
+       "right when answered": 0.5333333333333333
+      },
+      "0.90": {
+       "answered": 0.01,
+       "right when answered": 0.0
+      },
+      "0.95": {
+       "answered": 0.01,
+       "right when answered": 0.0
+      }
+     },
+     "right / left": {
+      "0.50": {
+       "answered": 1.0,
+       "right when answered": 0.44
+      },
+      "0.80": {
+       "answered": 0.02,
+       "right when answered": 0.5
+      },
+      "0.90": {
+       "answered": 0.0,
+       "right when answered": NaN
+      },
+      "0.95": {
+       "answered": 0.0,
+       "right when answered": NaN
+      }
+     },
+     "pair picked on training days": {
+      "right": 0.51
+     }
+    },
+    "9": {
+     "up / down": {
+      "0.50": {
+       "answered": 1.0,
+       "right when answered": 0.5
+      },
+      "0.80": {
+       "answered": 0.03333333333333333,
+       "right when answered": 0.25
+      },
+      "0.90": {
+       "answered": 0.016666666666666666,
+       "right when answered": 0.5
+      },
+      "0.95": {
+       "answered": 0.0,
+       "right when answered": NaN
+      }
+     },
+     "up / right": {
+      "0.50": {
+       "answered": 1.0,
+       "right when answered": 0.5
+      },
+      "0.80": {
+       "answered": 0.11666666666666667,
+       "right when answered": 0.5
+      },
+      "0.90": {
+       "answered": 0.008333333333333333,
+       "right when answered": 1.0
+      },
+      "0.95": {
+       "answered": 0.0,
+       "right when answered": NaN
+      }
+     },
+     "up / left": {
+      "0.50": {
+       "answered": 1.0,
+       "right when answered": 0.5833333333333334
+      },
+      "0.80": {
+       "answered": 0.075,
+       "right when answered": 0.4444444444444444
+      },
+      "0.90": {
+       "answered": 0.025,
+       "right when answered": 0.3333333333333333
+      },
+      "0.95": {
+       "answered": 0.008333333333333333,
+       "right when answered": 0.0
+      }
+     },
+     "down / right": {
+      "0.50": {
+       "answered": 1.0,
+       "right when answered": 0.5583333333333333
+      },
+      "0.80": {
+       "answered": 0.03333333333333333,
+       "right when answered": 0.5
+      },
+      "0.90": {
+       "answered": 0.0,
+       "right when answered": NaN
+      },
+      "0.95": {
+       "answered": 0.0,
+       "right when answered": NaN
+      }
+     },
+     "down / left": {
+      "0.50": {
+       "answered": 1.0,
+       "right when answered": 0.48333333333333334
+      },
+      "0.80": {
+       "answered": 0.041666666666666664,
+       "right when answered": 0.4
+      },
+      "0.90": {
+       "answered": 0.016666666666666666,
+       "right when answered": 0.0
+      },
+      "0.95": {
+       "answered": 0.008333333333333333,
+       "right when answered": 0.0
+      }
+     },
+     "right / left": {
+      "0.50": {
+       "answered": 1.0,
+       "right when answered": 0.6
+      },
+      "0.80": {
+       "answered": 0.16666666666666666,
+       "right when answered": 0.75
+      },
+      "0.90": {
+       "answered": 0.05,
+       "right when answered": 0.6666666666666666
+      },
+      "0.95": {
+       "answered": 0.03333333333333333,
+       "right when answered": 0.75
+      }
+     },
+     "pair picked on training days": {
+      "right": 0.5166666666666667
+     }
+    },
+    "10": {
+     "up / down": {
+      "0.50": {
+       "answered": 1.0,
+       "right when answered": 0.5166666666666667
+      },
+      "0.80": {
+       "answered": 0.0,
+       "right when answered": NaN
+      },
+      "0.90": {
+       "answered": 0.0,
+       "right when answered": NaN
+      },
+      "0.95": {
+       "answered": 0.0,
+       "right when answered": NaN
+      }
+     },
+     "up / right": {
+      "0.50": {
+       "answered": 1.0,
+       "right when answered": 0.5
+      },
+      "0.80": {
+       "answered": 0.1,
+       "right when answered": 0.5
+      },
+      "0.90": {
+       "answered": 0.05,
+       "right when answered": 0.5
+      },
+      "0.95": {
+       "answered": 0.016666666666666666,
+       "right when answered": 0.5
+      }
+     },
+     "up / left": {
+      "0.50": {
+       "answered": 1.0,
+       "right when answered": 0.48333333333333334
+      },
+      "0.80": {
+       "answered": 0.14166666666666666,
+       "right when answered": 0.5294117647058824
+      },
+      "0.90": {
+       "answered": 0.008333333333333333,
+       "right when answered": 1.0
+      },
+      "0.95": {
+       "answered": 0.0,
+       "right when answered": NaN
+      }
+     },
+     "down / right": {
+      "0.50": {
+       "answered": 1.0,
+       "right when answered": 0.5416666666666666
+      },
+      "0.80": {
+       "answered": 0.2,
+       "right when answered": 0.5
+      },
+      "0.90": {
+       "answered": 0.075,
+       "right when answered": 0.4444444444444444
+      },
+      "0.95": {
+       "answered": 0.058333333333333334,
+       "right when answered": 0.42857142857142855
+      }
+     },
+     "down / left": {
+      "0.50": {
+       "answered": 1.0,
+       "right when answered": 0.45
+      },
+      "0.80": {
+       "answered": 0.14166666666666666,
+       "right when answered": 0.47058823529411764
+      },
+      "0.90": {
+       "answered": 0.05,
+       "right when answered": 0.6666666666666666
+      },
+      "0.95": {
+       "answered": 0.0,
+       "right when answered": NaN
+      }
+     },
+     "right / left": {
+      "0.50": {
+       "answered": 1.0,
+       "right when answered": 0.5916666666666667
+      },
+      "0.80": {
+       "answered": 0.19166666666666668,
+       "right when answered": 0.43478260869565216
+      },
+      "0.90": {
+       "answered": 0.075,
+       "right when answered": 0.3333333333333333
+      },
+      "0.95": {
+       "answered": 0.041666666666666664,
+       "right when answered": 0.4
+      }
+     },
+     "pair picked on training days": {
+      "right": 0.4666666666666667
+     }
+    }
+   }
+  }
+ },
+ "summary": "Yes / no from two face electrodes (EXG7 + EXG8, each day held out, chance 50%)\n  pronounced\n    each person's best pair, picked on training days: right  95.4% (lowest person  85.0%)\n    up / down\n      confidence >= 0.50: answers 100.0% of attempts, right  90.8% (lowest person  74.0%)\n      confidence >= 0.80: answers  93.1% of attempts, right  92.5% (lowest person  76.6%)\n      confidence >= 0.90: answers  89.4% of attempts, right  94.2% (lowest person  82.1%)\n      confidence >= 0.95: answers  85.6% of attempts, right  94.4% (lowest person  82.6%)\n    up / right\n      confidence >= 0.50: answers 100.0% of attempts, right  91.8% (lowest person  72.0%)\n      confidence >= 0.80: answers  92.0% of attempts, right  93.8% (lowest person  71.4%)\n      confidence >= 0.90: answers  87.7% of attempts, right  94.0% (lowest person  71.0%)\n      confidence >= 0.95: answers  84.6% of attempts, right  93.7% (lowest person  66.7%)\n    up / left\n      confidence >= 0.50: answers 100.0% of attempts, right  92.8% (lowest person  73.3%)\n      confidence >= 0.80: answers  95.3% of attempts, right  95.1% (lowest person  81.2%)\n      confidence >= 0.90: answers  92.4% of attempts, right  96.4% (lowest person  86.4%)\n      confidence >= 0.95: answers  90.2% of attempts, right  97.0% (lowest person  89.5%)\n    down / right\n      confidence >= 0.50: answers 100.0% of attempts, right  94.6% (lowest person  84.0%)\n      confidence >= 0.80: answers  95.6% of attempts, right  96.7% (lowest person  89.3%)\n      confidence >= 0.90: answers  92.8% of attempts, right  97.2% (lowest person  89.1%)\n      confidence >= 0.95: answers  89.7% of attempts, right  98.3% (lowest person  94.0%)\n    down / left\n      confidence >= 0.50: answers 100.0% of attempts, right  97.0% (lowest person  93.3%)\n      confidence >= 0.80: answers  99.0% of attempts, right  97.6% (lowest person  93.3%)\n      confidence >= 0.90: answers  98.3% of attempts, right  97.7% (lowest person  93.3%)\n      confidence >= 0.95: answers  97.4% of attempts, right  97.7% (lowest person  93.3%)\n    right / left\n      confidence >= 0.50: answers 100.0% of attempts, right  92.7% (lowest person  77.8%)\n      confidence >= 0.80: answers  93.1% of attempts, right  94.1% (lowest person  78.0%)\n      confidence >= 0.90: answers  85.9% of attempts, right  95.5% (lowest person  82.1%)\n      confidence >= 0.95: answers  81.1% of attempts, right  95.6% (lowest person  80.6%)\n  inner_speech\n    each person's best pair, picked on training days: right  52.3% (lowest person  46.0%)\n    up / down\n      confidence >= 0.50: answers 100.0% of attempts, right  50.8% (lowest person  42.6%)\n      confidence >= 0.80: answers  10.8% of attempts, right  51.3% (lowest person  25.0%)\n      confidence >= 0.90: answers   2.8% of attempts, right  47.9% (lowest person   0.0%)\n      confidence >= 0.95: answers   1.2% of attempts, right  43.3% (lowest person   0.0%)\n    up / right\n      confidence >= 0.50: answers 100.0% of attempts, right  51.1% (lowest person  40.8%)\n      confidence >= 0.80: answers  10.3% of attempts, right  57.8% (lowest person  33.3%)\n      confidence >= 0.90: answers   2.3% of attempts, right  69.3% (lowest person   0.0%)\n      confidence >= 0.95: answers   1.0% of attempts, right  77.8% (lowest person  50.0%)\n    up / left\n      confidence >= 0.50: answers 100.0% of attempts, right  51.3% (lowest person  45.0%)\n      confidence >= 0.80: answers  10.9% of attempts, right  50.6% (lowest person  33.3%)\n      confidence >= 0.90: answers   2.9% of attempts, right  50.8% (lowest person   0.0%)\n      confidence >= 0.95: answers   1.1% of attempts, right  29.2% (lowest person   0.0%)\n    down / right\n      confidence >= 0.50: answers 100.0% of attempts, right  54.1% (lowest person  43.5%)\n      confidence >= 0.80: answers  13.5% of attempts, right  55.7% (lowest person  27.8%)\n      confidence >= 0.90: answers   4.8% of attempts, right  49.3% (lowest person   0.0%)\n      confidence >= 0.95: answers   2.5% of attempts, right  48.3% (lowest person   0.0%)\n    down / left\n      confidence >= 0.50: answers 100.0% of attempts, right  51.3% (lowest person  43.3%)\n      confidence >= 0.80: answers  15.3% of attempts, right  48.5% (lowest person  22.2%)\n      confidence >= 0.90: answers   4.3% of attempts, right  56.1% (lowest person   0.0%)\n      confidence >= 0.95: answers   1.7% of attempts, right  47.6% (lowest person   0.0%)\n    right / left\n      confidence >= 0.50: answers 100.0% of attempts, right  52.8% (lowest person  40.0%)\n      confidence >= 0.80: answers  12.2% of attempts, right  56.0% (lowest person  29.4%)\n      confidence >= 0.90: answers   3.5% of attempts, right  50.9% (lowest person   0.0%)\n      confidence >= 0.95: answers   1.6% of attempts, right  59.3% (lowest person   0.0%)"
+}
