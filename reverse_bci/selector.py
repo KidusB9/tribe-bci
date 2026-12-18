@@ -171,6 +171,8 @@ def simulate_selections(
     for ci, c in enumerate(classes):
         pools = [np.flatnonzero((y == c) & (groups == g)) for g in np.unique(groups)]
         pools = [p for p in pools if len(p)]
+        if not pools:  # no trials of this class to draw from
+            continue
         for _ in range(n_decisions_per_class):
             pool = rng.permutation(pools[rng.integers(len(pools))])
             accumulator.reset()
