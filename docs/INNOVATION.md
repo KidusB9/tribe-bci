@@ -180,6 +180,12 @@ only, muscle. For people who have lost their voice but can still move their
 mouth, a face sensor is the most promising path this project has found (see
 [MUSCLE.md](MUSCLE.md)). It has not been tested on mouthed or silent words.
 
+A two-electrode setup is also practical: 8 calibration attempts per word on
+each of two sittings (about 5 minutes) give 85.6%, and sampling at 200 Hz or
+128 Hz, as on low-cost boards, loses nothing (86.4% and 85.2%). The phrase
+board now runs live from any board that streams over Lab Streaming Layer
+([FACE_SENSORS.md](FACE_SENSORS.md)).
+
 ### A second dataset: imagined sentences look decodable until time is controlled
 
 On Chisco, 39 sentence categories imagined by 3 people (see

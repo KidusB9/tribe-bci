@@ -32,12 +32,14 @@ them next to the ``eeg-epo.fif`` files.
 from __future__ import annotations
 
 import argparse
+import itertools
 import json
 import os
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 import numpy as np
+from scipy.signal import resample_poly
 from scipy.stats import wilcoxon
 
 from reverse_bci.experiments.usefulness import (
@@ -101,6 +103,77 @@ def analyse(E, G, y, ses, sfreq, ch_names, mouth_idx):
     return {k: float(v) for k, v in out.items()}
 
 
+def _bands_for(sfreq):
+    return [b for b in [(1, 4), (4, 8), (8, 13), (13, 30), (30, 60), (60, 100)] if b[0] < sfreq / 2 - 1]
+
+
+def calibration_subset(y, ses, train, n, rng):
+    """Indices of ``n`` random training trials per word from each training day."""
+    picked = []
+    for day in np.unique(ses[train]):
+        for c in np.unique(y):
+            pool = train[(ses[train] == day) & (y[train] == c)]
+            picked.append(rng.choice(pool, min(n, len(pool)), replace=False))
+    return np.concatenate(picked)
+
+
+def practical(G, y, ses, sfreq, gch, seed=0):
+    """What a two-electrode setup needs (see the module docstring)."""
+    rng = np.random.default_rng(seed)
+    mouth = [gch.index(c) for c in MOUTH]
+    F = filterbank_logvar(G[:, mouth], sfreq)
+    days = np.unique(ses)
+    out = {}
+    for n in (2, 4, 8):
+        accs = []
+        for _ in range(10):
+            right = 0
+            for t in days:
+                tr = calibration_subset(y, ses, np.flatnonzero(ses != t), n, rng)
+                right += int((lda().fit(F[tr], y[tr]).predict(F[ses == t]) == y[ses == t]).sum())
+            accs.append(right / len(y))
+        out[f"{n} attempts per word per training day"] = float(np.mean(accs))
+    out["all attempts"] = float(session_heldout_accuracy(F, y, ses, lda))
+    right = 0
+    for t in days:
+        tr = ses == [d for d in days if d != t][-1]
+        right += int((lda().fit(F[tr], y[tr]).predict(F[ses == t]) == y[ses == t]).sum())
+    out["one training day"] = right / len(y)
+    for fs in (200, 128):
+        Gr = resample_poly(G[:, mouth], fs, int(sfreq), axis=-1)
+        out[f"{fs} Hz"] = float(session_heldout_accuracy(filterbank_logvar(Gr, fs, _bands_for(fs)), y, ses, lda))
+    # EXG2 is EXG1 with the sign flipped, so it is left out of the pairs.
+    single = {c: filterbank_logvar(G[:, [i]], sfreq) for i, c in enumerate(gch) if c != "EXG2"}
+    pairs = list(itertools.combinations(sorted(single), 2))
+
+    def pair_features(p):
+        return np.c_[single[p[0]], single[p[1]]]
+    right = 0
+    for t in days:
+        tr = ses != t
+        best = max(pairs, key=lambda p: session_heldout_accuracy(pair_features(p)[tr], y[tr], ses[tr], lda))
+        Fp = pair_features(best)
+        right += int((lda().fit(Fp[tr], y[tr]).predict(Fp[~tr]) == y[~tr]).sum())
+    out["best pair for each person, picked on training days"] = right / len(y)
+    return out
+
+
+def _practical_job(args):
+    subject, condition, data = args
+    G, y, ses, sfreq, gch = _load(data, subject, condition, signals="exg")
+    return subject, condition, practical(G, y, ses, sfreq, gch, seed=subject)
+
+
+def summarise_practical(results):
+    lines = ["What two face electrodes need (EXG7 + EXG8, one attempt, chance 25%, each day held out)"]
+    for condition, people in results.items():
+        lines.append(f"  {condition}")
+        for k in people[sorted(people)[0]]:
+            acc = np.array([people[s][k] for s in sorted(people)])
+            lines.append(f"    {k:52s} {acc.mean():6.1%}  lowest {acc.min():6.1%}")
+    return "\n".join(lines)
+
+
 def _job(args):
     subject, condition, data = args
     E, y, ses, sfreq, ch = _load(data, subject, condition)
@@ -129,16 +202,26 @@ def main(argv=None):
     ap.add_argument("--data", required=True)
     ap.add_argument("--subjects", type=int, nargs="+", default=list(range(1, 11)))
     ap.add_argument("--conditions", nargs="+", default=["pronounced", "inner_speech"])
+    ap.add_argument("--analyses", nargs="+", default=["sensors"], choices=["sensors", "practical"])
     ap.add_argument("--jobs", type=int, default=1)
     ap.add_argument("--out")
     a = ap.parse_args(argv)
     jobs = [(s, c, a.data) for c in a.conditions for s in a.subjects]
-    with ProcessPoolExecutor(a.jobs) as ex:
-        done = list(ex.map(_job, jobs))
-    results = {}
-    for s, c, r in done:
-        results.setdefault(c, {})[str(s)] = r
-    text = summarise(results)
+    texts, results = [], {}
+    for analysis, job, summary in (("sensors", _job, summarise),
+                                   ("practical", _practical_job, summarise_practical)):
+        if analysis not in a.analyses:
+            continue
+        with ProcessPoolExecutor(a.jobs) as ex:
+            done = list(ex.map(job, jobs))
+        part = {}
+        for s, c, r in done:
+            part.setdefault(c, {})[str(s)] = r
+        results[analysis] = part
+        texts.append(summary(part))
+    if a.analyses == ["sensors"]:
+        results = results["sensors"]
+    text = "\n".join(texts)
     print(text)
     if a.out:
         Path(a.out).parent.mkdir(parents=True, exist_ok=True)

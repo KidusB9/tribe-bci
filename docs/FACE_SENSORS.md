@@ -43,17 +43,19 @@ and ground where your board's instructions say. Clean the skin first.
    same value every day. A well-placed electrode shows at least 3 times more
    power when the mouth moves. The check says which channel to press on or
    move.
-3. **Calibrate twice.** Each run records 20 cued attempts of each word (up,
-   down, right, left), about 7 minutes:
+3. **Calibrate twice.** Each run records 8 cued attempts of each word (up,
+   down, right, left), about 2.5 minutes:
 
    ```bash
    python -m reverse_bci.speller.app headset --headset lsl --channels 0 1 --mains 60 \
-       --profile me.npz calibrate
+       --profile me.npz calibrate --per-word 8
    ```
 
    The decoder needs two calibration runs. They can be on the same day if
    you take the electrodes off and put them back on in between, so the
-   decoder learns how much a new placement changes the signal.
+   decoder learns how much a new placement changes the signal. On recorded
+   data, 8 attempts per word on each of two sittings gave 85.6%, nearly the
+   same as using every attempt, while a single sitting gave 79.5%.
 4. **Use the phrase board:**
 
    ```bash
