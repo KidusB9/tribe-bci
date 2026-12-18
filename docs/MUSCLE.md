@@ -61,6 +61,36 @@ makes the fixed decoder faster, so the warm-up is optional with mouth
 electrodes. The one person below one phrase per 2 minutes had 16 attempts
 recorded on their test day, too few to finish a phrase.
 
+## What a two-electrode setup needs
+
+`python -m reverse_bci.experiments.muscle --analyses practical`, spoken
+words, EXG7 and EXG8, each day held out, 10 people:
+
+| Setup | Accuracy | Lowest person |
+|:--|--:|--:|
+| All recorded attempts on two training days (about 10 per word per day) | 86.0% | 73.0% |
+| 8 attempts per word on each of two training days | 85.6% | 71.6% |
+| 4 attempts per word on each of two training days | 83.4% | 68.9% |
+| 2 attempts per word on each of two training days | 79.2% | 60.4% |
+| One training day only | 79.5% | 54.0% |
+| Sampled at 200 Hz, as on low-cost boards | 86.4% | 73.0% |
+| Sampled at 128 Hz | 85.2% | 75.0% |
+| Best pair of the 7 distinct electrodes for each person, picked on training days | 83.3% | 57.0% |
+
+What this shows:
+
+- **Calibration can be short.** 8 attempts per word on each of two sittings,
+  64 attempts or about 5 minutes in all, gives nearly the full accuracy.
+- **Two sittings matter more than many attempts.** One training day gives
+  79.5%, and its worst person drops to 54%.
+- **Low-cost hardware is enough.** Sampling at 200 Hz or even 128 Hz loses
+  nothing.
+- **Picking electrodes for each person does not help.** Choosing the best
+  pair from training days gives 83.3%, below always using EXG7 and EXG8.
+  EXG7 and EXG8 were themselves chosen because they respond most when people
+  speak aloud, which uses the condition of each trial but never which word
+  was said.
+
 ## Who this could help, and what is not shown yet
 
 Many people lose their voice but can still move their mouth and face: after

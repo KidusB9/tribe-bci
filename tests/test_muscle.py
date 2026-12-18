@@ -22,3 +22,13 @@ def test_remove_linear_keeps_signal_the_face_sensors_do_not_see():
     E = rng.normal(size=(20, 4, 100))
     clean = remove_linear(E, G, np.ones(20, bool))
     assert np.corrcoef(clean.ravel(), E.ravel())[0, 1] > 0.95
+
+
+def test_calibration_subset_takes_n_per_word_per_day():
+    from reverse_bci.experiments.muscle import calibration_subset
+    y = np.tile(np.repeat(np.arange(4), 5), 3)
+    ses = np.repeat([1, 2, 3], 20)
+    train = np.flatnonzero(ses != 3)
+    idx = calibration_subset(y, ses, train, 2, np.random.default_rng(0))
+    assert len(idx) == 2 * 4 * 2 and set(ses[idx]) == {1, 2}
+    assert all((y[idx][ses[idx] == d] == c).sum() == 2 for d in (1, 2) for c in range(4))
