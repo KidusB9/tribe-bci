@@ -154,6 +154,19 @@ This is still mostly muscle signal (see above), so it can help people who
 can still move their face or mouth a little, such as people with dysarthria
 or early ALS. It is not yet a brain-only result.
 
+### A phrase board a person can use, replayed on recorded days
+
+`reverse_bci/speller/` puts the decoder, the confidence rule, the warm-up
+and learning during use together into a phrase board with an undo (see
+[SPELLER.md](SPELLER.md)). Replayed on every recorded day of all 10 people,
+with a simulated user who undoes mistakes, the warm-up lifts single attempts
+from 30.4% to 56.1% and choices from 40.5% to 64.1% for pronounced speech,
+and cuts wrong phrases spoken aloud from 13 to 2. Right phrases per minute
+rise from 0.16 to 0.38 (one per 2 minutes or better for 4 of 10 people,
+against 2 of 10), which is not significant (p = 0.16): the recorded days hold
+only about 24 attempts after the warm-up. For inner speech the board does not
+work.
+
 ### Other people's data does not replace calibration
 
 Training on the other nine people and aligning to the new user's own
