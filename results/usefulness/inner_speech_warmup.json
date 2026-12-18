@@ -26,6 +26,10 @@
       "accuracy": 0.24342105263157895,
       "n_trials": 152
      },
+     "warm-up of 16, then learn during use": {
+      "accuracy": 0.2631578947368421,
+      "n_trials": 152
+     },
      "selector, one attempt": {
       "accuracy": 0.252,
       "abstain_rate": 0.0,
@@ -68,6 +72,10 @@
      },
      "warm-up of 16": {
       "accuracy": 0.34210526315789475,
+      "n_trials": 152
+     },
+     "warm-up of 16, then learn during use": {
+      "accuracy": 0.3157894736842105,
       "n_trials": 152
      },
      "selector, one attempt": {
@@ -119,6 +127,10 @@
       "accuracy": 0.34375,
       "n_trials": 192
      },
+     "warm-up of 16, then learn during use": {
+      "accuracy": 0.328125,
+      "n_trials": 192
+     },
      "selector, one attempt": {
       "accuracy": 0.356,
       "abstain_rate": 0.0,
@@ -161,6 +173,10 @@
      },
      "warm-up of 16": {
       "accuracy": 0.359375,
+      "n_trials": 192
+     },
+     "warm-up of 16, then learn during use": {
+      "accuracy": 0.328125,
       "n_trials": 192
      },
      "selector, one attempt": {
@@ -212,6 +228,10 @@
       "accuracy": 0.2803030303030303,
       "n_trials": 132
      },
+     "warm-up of 16, then learn during use": {
+      "accuracy": 0.25757575757575757,
+      "n_trials": 132
+     },
      "selector, one attempt": {
       "accuracy": 0.279,
       "abstain_rate": 0.0,
@@ -254,6 +274,10 @@
      },
      "warm-up of 16": {
       "accuracy": 0.3106060606060606,
+      "n_trials": 132
+     },
+     "warm-up of 16, then learn during use": {
+      "accuracy": 0.2878787878787879,
       "n_trials": 132
      },
      "selector, one attempt": {
@@ -305,6 +329,10 @@
       "accuracy": 0.2916666666666667,
       "n_trials": 192
      },
+     "warm-up of 16, then learn during use": {
+      "accuracy": 0.3020833333333333,
+      "n_trials": 192
+     },
      "selector, one attempt": {
       "accuracy": 0.295,
       "abstain_rate": 0.0,
@@ -346,6 +374,10 @@
       "n_trials": 192
      },
      "warm-up of 16": {
+      "accuracy": 0.21354166666666666,
+      "n_trials": 192
+     },
+     "warm-up of 16, then learn during use": {
       "accuracy": 0.21354166666666666,
       "n_trials": 192
      },
@@ -398,6 +430,10 @@
       "accuracy": 0.23958333333333334,
       "n_trials": 192
      },
+     "warm-up of 16, then learn during use": {
+      "accuracy": 0.15104166666666666,
+      "n_trials": 192
+     },
      "selector, one attempt": {
       "accuracy": 0.232,
       "abstain_rate": 0.0,
@@ -440,6 +476,10 @@
      },
      "warm-up of 16": {
       "accuracy": 0.24479166666666666,
+      "n_trials": 192
+     },
+     "warm-up of 16, then learn during use": {
+      "accuracy": 0.265625,
       "n_trials": 192
      },
      "selector, one attempt": {
@@ -491,6 +531,10 @@
       "accuracy": 0.20833333333333334,
       "n_trials": 168
      },
+     "warm-up of 16, then learn during use": {
+      "accuracy": 0.21428571428571427,
+      "n_trials": 168
+     },
      "selector, one attempt": {
       "accuracy": 0.22,
       "abstain_rate": 0.0,
@@ -533,6 +577,10 @@
      },
      "warm-up of 16": {
       "accuracy": 0.25595238095238093,
+      "n_trials": 168
+     },
+     "warm-up of 16, then learn during use": {
+      "accuracy": 0.16071428571428573,
       "n_trials": 168
      },
      "selector, one attempt": {
@@ -584,6 +632,10 @@
       "accuracy": 0.2916666666666667,
       "n_trials": 192
      },
+     "warm-up of 16, then learn during use": {
+      "accuracy": 0.2708333333333333,
+      "n_trials": 192
+     },
      "selector, one attempt": {
       "accuracy": 0.28,
       "abstain_rate": 0.0,
@@ -626,6 +678,10 @@
      },
      "warm-up of 16": {
       "accuracy": 0.2552083333333333,
+      "n_trials": 192
+     },
+     "warm-up of 16, then learn during use": {
+      "accuracy": 0.22395833333333334,
       "n_trials": 192
      },
      "selector, one attempt": {
@@ -677,6 +733,10 @@
       "accuracy": 0.2236842105263158,
       "n_trials": 152
      },
+     "warm-up of 16, then learn during use": {
+      "accuracy": 0.2236842105263158,
+      "n_trials": 152
+     },
      "selector, one attempt": {
       "accuracy": 0.231,
       "abstain_rate": 0.0,
@@ -719,6 +779,10 @@
      },
      "warm-up of 16": {
       "accuracy": 0.3355263157894737,
+      "n_trials": 152
+     },
+     "warm-up of 16, then learn during use": {
+      "accuracy": 0.2565789473684211,
       "n_trials": 152
      },
      "selector, one attempt": {
@@ -770,6 +834,10 @@
       "accuracy": 0.265625,
       "n_trials": 192
      },
+     "warm-up of 16, then learn during use": {
+      "accuracy": 0.203125,
+      "n_trials": 192
+     },
      "selector, one attempt": {
       "accuracy": 0.272,
       "abstain_rate": 0.0,
@@ -812,6 +880,10 @@
      },
      "warm-up of 16": {
       "accuracy": 0.2552083333333333,
+      "n_trials": 192
+     },
+     "warm-up of 16, then learn during use": {
+      "accuracy": 0.23958333333333334,
       "n_trials": 192
      },
      "selector, one attempt": {
@@ -863,6 +935,10 @@
       "accuracy": 0.24479166666666666,
       "n_trials": 192
      },
+     "warm-up of 16, then learn during use": {
+      "accuracy": 0.25,
+      "n_trials": 192
+     },
      "selector, one attempt": {
       "accuracy": 0.241,
       "abstain_rate": 0.0,
@@ -907,6 +983,10 @@
       "accuracy": 0.21875,
       "n_trials": 192
      },
+     "warm-up of 16, then learn during use": {
+      "accuracy": 0.17708333333333334,
+      "n_trials": 192
+     },
      "selector, one attempt": {
       "accuracy": 0.242,
       "abstain_rate": 0.0,
@@ -933,5 +1013,5 @@
    }
   }
  },
- "summary": "Daily warm-up (scored on trials after the first 16 of each session; chance 25%, yes/no 50%)\n  logvar-lda  no warm-up                    24.4%\n  logvar-lda  re-centre on 16, no labels    26.0%  better than no warm-up for 9/10, p=0.039\n  logvar-lda  warm-up of 4                  26.9%  better than no warm-up for 8/10, p=0.019\n  logvar-lda  warm-up of 8                  26.0%  better than no warm-up for 7/10, p=0.109\n  logvar-lda  warm-up of 16                 26.3%  better than no warm-up for 8/10, p=0.049\n  logvar-lda  selector, one attempt         26.6%  gives up  0.0%  utility 0.00 b/min (>0 for 0/10)\n  logvar-lda  selector, stop at 95%         32.2%  gives up 71.6%  utility 0.01 b/min (>0 for 2/10)\n  logvar-lda  yes/no, one attempt           51.0%  80%+ for 0/10\n  ts-lr       no warm-up                    27.1%\n  ts-lr       re-centre on 16, no labels    28.3%  better than no warm-up for 7/10, p=0.169\n  ts-lr       warm-up of 4                  28.4%  better than no warm-up for 6/10, p=0.133\n  ts-lr       warm-up of 8                  27.6%  better than no warm-up for 4/10, p=0.545\n  ts-lr       warm-up of 16                 27.9%  better than no warm-up for 3/10, p=0.567\n  ts-lr       selector, one attempt         28.4%  gives up  0.0%  utility 0.00 b/min (>0 for 0/10)\n  ts-lr       selector, stop at 95%          0.0%  gives up 100.0%  utility 0.00 b/min (>0 for 0/10)\n  ts-lr       yes/no, one attempt           53.3%  80%+ for 0/10"
+ "summary": "Daily warm-up (scored on trials after the first 16 of each session; chance 25%, yes/no 50%)\n  logvar-lda  no warm-up                    24.4%\n  logvar-lda  re-centre on 16, no labels    26.0%  better than no warm-up for 9/10, p=0.039\n  logvar-lda  warm-up of 4                  26.9%  better than no warm-up for 8/10, p=0.019\n  logvar-lda  warm-up of 8                  26.0%  better than no warm-up for 7/10, p=0.109\n  logvar-lda  warm-up of 16                 26.3%  better than no warm-up for 8/10, p=0.049\n  logvar-lda  warm-up of 16, then learn during use  24.6%  better than warm-up of 16 alone for 4/10, p=0.918\n  logvar-lda  selector, one attempt         26.6%  gives up  0.0%  utility 0.00 b/min (>0 for 0/10)\n  logvar-lda  selector, stop at 95%         32.2%  gives up 71.6%  utility 0.01 b/min (>0 for 2/10)\n  logvar-lda  yes/no, one attempt           51.0%  80%+ for 0/10\n  ts-lr       no warm-up                    27.1%\n  ts-lr       re-centre on 16, no labels    28.3%  better than no warm-up for 7/10, p=0.169\n  ts-lr       warm-up of 4                  28.4%  better than no warm-up for 6/10, p=0.133\n  ts-lr       warm-up of 8                  27.6%  better than no warm-up for 4/10, p=0.545\n  ts-lr       warm-up of 16                 27.9%  better than no warm-up for 3/10, p=0.567\n  ts-lr       warm-up of 16, then learn during use  24.7%  better than warm-up of 16 alone for 1/10, p=0.996\n  ts-lr       selector, one attempt         28.4%  gives up  0.0%  utility 0.00 b/min (>0 for 0/10)\n  ts-lr       selector, stop at 95%          0.0%  gives up 100.0%  utility 0.00 b/min (>0 for 0/10)\n  ts-lr       yes/no, one attempt           53.3%  80%+ for 0/10"
 }
