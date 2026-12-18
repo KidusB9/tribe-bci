@@ -1,7 +1,7 @@
 <p align="center">
-  <img src="https://img.shields.io/badge/Inner_Speech_Decoding-35.5%25_Accuracy-00d4ff?style=for-the-badge&labelColor=0a0a0f" alt="Accuracy">
-  <img src="https://img.shields.io/badge/p--value-0.0006-10b981?style=for-the-badge&labelColor=0a0a0f" alt="p-value">
-  <img src="https://img.shields.io/badge/Cross--Subject-p%3D0.003-10b981?style=for-the-badge&labelColor=0a0a0f" alt="Cross-Subject">
+  <img src="https://img.shields.io/badge/Inner_Speech-27.5%25_vs_25%25_chance-f59e0b?style=for-the-badge&labelColor=0a0a0f" alt="Inner speech accuracy">
+  <img src="https://img.shields.io/badge/Pronounced_Speech-39%25-10b981?style=for-the-badge&labelColor=0a0a0f" alt="Pronounced speech accuracy">
+  <img src="https://img.shields.io/badge/Tested_on-unseen_sessions%2C_10_people-00d4ff?style=for-the-badge&labelColor=0a0a0f" alt="Evaluation">
   <img src="https://img.shields.io/badge/Channels-8-7c3aed?style=for-the-badge&labelColor=0a0a0f" alt="Channels">
   <img src="https://img.shields.io/badge/Cost-%24800-ef4444?style=for-the-badge&labelColor=0a0a0f" alt="Cost">
 </p>
@@ -18,8 +18,8 @@
 <h1 align="center">TRIBE BCI</h1>
 
 <p align="center">
-  <strong>The first consumer brain-computer interface that decodes inner speech from 8 electrodes.</strong><br>
-  <sub>Statistically significant thought-to-text decoding (p = 0.0006) at 62x lower cost than clinical EEG.</sub>
+  <strong>An open, honestly measured path toward a low-cost brain-computer interface for people who cannot speak.</strong><br>
+  <sub>Imagined words are not decoded reliably yet: 27.5% against 25% chance on recording sessions the model never saw. <a href="docs/INNOVATION.md">What works, what doesn't, and what's next.</a></sub>
 </p>
 
 <p align="center">
@@ -47,9 +47,9 @@ This is not just a research project. This is the software layer to give paralyze
 
 Every existing brain-computer interface requires either invasive surgery (Neuralink) or a $50,000+ clinical-grade EEG system with 128 wet-gel electrodes. Neither scales to consumers.
 
-**TRIBE BCI reads imagined words from 8 dry electrodes.** An $800 headband that decodes what you're thinking — with statistical significance confirmed across multiple human subjects.
+**The goal is a low-cost headset that turns imagined words into choices a person can rely on.** We are not there yet. On all 10 people in the dataset, imagined words are decoded at 27.5% against 25% chance, which is not enough to help anyone communicate. Pronounced words reach 39%, but mostly through face and jaw muscle activity.
 
-This isn't a demo. These are real results on real human EEG data from the OpenNeuro ds003626 clinical dataset, validated with 5-fold stratified cross-validation and one-tailed binomial testing.
+All results are on real human EEG from the OpenNeuro ds003626 dataset. They are tested on recording sessions the model never saw, for each person separately, and compared with chance levels from shuffled labels. Earlier, higher numbers in this README came from evaluation mistakes that have since been fixed (see the note under Benchmark Results).
 
 ---
 
@@ -191,7 +191,7 @@ We simulate consumer hardware by dropping channels from the 128-channel clinical
 | 64ch (Research) | 64 | $25,000 | 28.0% | 0.18 | No |
 | 128ch (Full Clinical) | 128 | $50,000 | 28.0% | 0.18 | No |
 
-> **An $800 consumer headset outperforms a $50,000 clinical system.** This is the Curse of Dimensionality applied to neuroscience — more electrodes capture more noise from irrelevant brain regions. Precision targeting wins.
+> **Measured with the earlier protocol.** Five configurations were compared, so 30.5% (p = 0.045) is not significant once that is taken into account (Bonferroni p = 0.23). These numbers do not show that fewer electrodes beat more.
 
 ---
 
@@ -207,7 +207,7 @@ New users need minimal calibration. Transfer learning with frozen convolutional 
 | 20 trials | ~40s | 27.7% |
 | 40 trials | ~80s | 28.4% |
 
-**10 trials (~20 seconds) is optimal** — the "FaceID moment" for your brain. Beyond that, accuracy plateaus due to overfitting on limited calibration data.
+> **Measured with the earlier protocol.** With recording sessions held out, inner speech stays at chance even with a full calibration session, and other people's data does not replace calibration. See [docs/INNOVATION.md](docs/INNOVATION.md).
 
 ---
 
@@ -328,28 +328,28 @@ uvicorn start:app --host 0.0.0.0 --port $PORT
 <tr>
 <td width="50%">
 
-**The signal is real and it generalizes.**  
-Both deep learning models achieve statistically significant above-chance decoding of imagined speech across two different human brains (p=0.003 and p=0.036). Classical methods fail completely.
+**Inner speech is not decoded reliably yet.**  
+With recording sessions held out, the best model reaches 27.5% against 25% chance across 10 people (nominal p = 0.031, not significant after correcting for the tests run). A personal yes/no is right about 51% of the time.
 
 </td>
 <td width="50%">
 
-**Deep learning beats classical BCI.**  
-On inner speech, LDA and SVM are at chance while EEGNet (35.5%) and ShallowConvNet (30.9%) show significant decoding. Temporal convolutions capture non-linear neural dynamics that linear models cannot.
+**Earlier numbers were inflated by evaluation.**  
+Picking each fold's best epoch on its own test trials, and mixing trials from one session into both training and testing, raised scores. Fixing the first alone moves subject 1's EEGNet result from 32.5% to 26.0%.
 
 </td>
 </tr>
 <tr>
 <td width="50%">
 
-**Fewer electrodes, better results.**  
-8 speech-targeted electrodes ($800) outperform 128-channel clinical coverage ($50,000). The Curse of Dimensionality — irrelevant channels add noise, not signal.
+**Pronounced speech decodes, mostly through muscle.**  
+Spoken words reach 39%, and most of that information is in the 30-100 Hz band where face and jaw muscle activity dominates. People who cannot move would not produce it.
 
 </td>
 <td width="50%">
 
-**Repeating a word helps.**  
-Voting over 7 repeated attempts of the same word lifts 26% single-trial accuracy to 35.7%, on 28 decisions (not yet significant, p = 0.14).
+**Repeating attempts helps a little.**  
+The confidence-based selector lifts spoken-word choices from 39% to 49% correct while saying "not sure" on 37% of tries. A decoder has to be right more than half the time to make progress when mistakes must be undone.
 
 </td>
 </tr>
@@ -375,7 +375,7 @@ If you reference this work:
 ```
 TRIBE BCI: Consumer Brain-Computer Interface for Inner Speech Decoding
 8-channel EEG, EEGNet/ShallowConvNet, OpenNeuro ds003626
-35.5% inner speech accuracy (p=0.0006), cross-subject 30.9% (p=0.003)
+Inner speech 27.5% vs 25% chance, pronounced speech 39% (10 people, recording sessions held out)
 ```
 
 ---
