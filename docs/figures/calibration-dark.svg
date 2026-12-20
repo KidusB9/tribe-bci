@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="360" viewBox="0 0 760 360" font-family="system-ui, -apple-system, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" role="img">
+<rect x="0.5" y="0.5" width="759" height="359" rx="10" fill="#191919" stroke="#30363d"/>
+<text x="24.0" y="34.0" font-size="16" font-weight="600" fill="#efefef" text-anchor="start" dominant-baseline="auto">About 5 minutes of calibration is enough</text>
+<text x="24.0" y="55.0" font-size="12.5" font-weight="400" fill="#9c9c9c" text-anchor="start" dominant-baseline="auto">Spoken words, 2 mouth electrodes, recording day held out. Attempts recorded per word on each of 2 days.</text>
+<rect x="24.0" y="75.0" width="10" height="10" rx="2" fill="#338ced"/>
+<text x="40.0" y="84.0" font-size="12" font-weight="400" fill="#9c9c9c" text-anchor="start" dominant-baseline="auto">Average of 10 people</text>
+<rect x="202.0" y="75.0" width="10" height="10" rx="2" fill="#e76624"/>
+<text x="218.0" y="84.0" font-size="12" font-weight="400" fill="#9c9c9c" text-anchor="start" dominant-baseline="auto">Lowest person</text>
+<line x1="70.0" y1="310.0" x2="610.0" y2="310.0" stroke="#303030" stroke-width="1" stroke-linecap="butt"/>
+<text x="60.0" y="314.0" font-size="12" font-weight="400" fill="#9c9c9c" text-anchor="end" dominant-baseline="auto">50%</text>
+<line x1="70.0" y1="270.0" x2="610.0" y2="270.0" stroke="#303030" stroke-width="1" stroke-linecap="butt"/>
+<text x="60.0" y="274.0" font-size="12" font-weight="400" fill="#9c9c9c" text-anchor="end" dominant-baseline="auto">60%</text>
+<line x1="70.0" y1="230.0" x2="610.0" y2="230.0" stroke="#303030" stroke-width="1" stroke-linecap="butt"/>
+<text x="60.0" y="234.0" font-size="12" font-weight="400" fill="#9c9c9c" text-anchor="end" dominant-baseline="auto">70%</text>
+<line x1="70.0" y1="190.0" x2="610.0" y2="190.0" stroke="#303030" stroke-width="1" stroke-linecap="butt"/>
+<text x="60.0" y="194.0" font-size="12" font-weight="400" fill="#9c9c9c" text-anchor="end" dominant-baseline="auto">80%</text>
+<line x1="70.0" y1="150.0" x2="610.0" y2="150.0" stroke="#303030" stroke-width="1" stroke-linecap="butt"/>
+<text x="60.0" y="154.0" font-size="12" font-weight="400" fill="#9c9c9c" text-anchor="end" dominant-baseline="auto">90%</text>
+<line x1="70.0" y1="110.0" x2="610.0" y2="110.0" stroke="#303030" stroke-width="1" stroke-linecap="butt"/>
+<text x="60.0" y="114.0" font-size="12" font-weight="400" fill="#9c9c9c" text-anchor="end" dominant-baseline="auto">100%</text>
+<text x="70.0" y="330.0" font-size="12" font-weight="400" fill="#9c9c9c" text-anchor="middle" dominant-baseline="auto">2</text>
+<text x="205.0" y="330.0" font-size="12" font-weight="400" fill="#9c9c9c" text-anchor="middle" dominant-baseline="auto">4</text>
+<text x="475.0" y="330.0" font-size="12" font-weight="400" fill="#9c9c9c" text-anchor="middle" dominant-baseline="auto">8</text>
+<text x="610.0" y="330.0" font-size="12" font-weight="400" fill="#9c9c9c" text-anchor="middle" dominant-baseline="auto">All (about 10)</text>
+<line x1="475.0" y1="104.0" x2="475.0" y2="310.0" stroke="#9c9c9c" stroke-width="1.5" stroke-linecap="butt" stroke-dasharray="6 4"/>
+<text x="469.0" y="108.0" font-size="11.5" font-weight="400" fill="#9c9c9c" text-anchor="end" dominant-baseline="hanging">8 per word: 64 attempts, about 5 minutes</text>
+<polyline points="70.0,193.3 205.0,176.4 475.0,167.4 610.0,166.1" fill="none" stroke="#338ced" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="70.0" cy="193.3" r="4.5" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<circle cx="205.0" cy="176.4" r="4.5" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<circle cx="475.0" cy="167.4" r="4.5" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<circle cx="610.0" cy="166.1" r="4.5" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<polyline points="70.0,268.4 205.0,234.4 475.0,223.6 610.0,218.0" fill="none" stroke="#e76624" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="70.0" cy="268.4" r="4.5" fill="#e76624" stroke="#191919" stroke-width="2"/>
+<circle cx="205.0" cy="234.4" r="4.5" fill="#e76624" stroke="#191919" stroke-width="2"/>
+<circle cx="475.0" cy="223.6" r="4.5" fill="#e76624" stroke="#191919" stroke-width="2"/>
+<circle cx="610.0" cy="218.0" r="4.5" fill="#e76624" stroke="#191919" stroke-width="2"/>
+<text x="622.0" y="170.1" font-size="12.5" font-weight="600" fill="#efefef" text-anchor="start" dominant-baseline="auto">Average 86.0%</text>
+<text x="622.0" y="222.0" font-size="12.5" font-weight="600" fill="#efefef" text-anchor="start" dominant-baseline="auto">Lowest 73.0%</text>
+<text x="80.0" y="183.3" font-size="12" font-weight="400" fill="#efefef" text-anchor="start" dominant-baseline="auto">79.2%</text>
+<text x="80.0" y="286.4" font-size="12" font-weight="400" fill="#efefef" text-anchor="start" dominant-baseline="auto">60.4%</text>
+</svg>
