@@ -9,7 +9,7 @@ from typing import Optional
 
 import numpy as np
 from fastapi import FastAPI, WebSocket, WebSocketDisconnect
-from fastapi.responses import HTMLResponse, JSONResponse
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 
 try:
@@ -24,6 +24,7 @@ UI_DIR = Path(__file__).resolve().parent
 TEMPLATES_DIR = UI_DIR / "templates"
 STATIC_DIR = UI_DIR / "static"
 RESULTS_PATH = ROOT_DIR / "checkpoints" / "experiments" / "all_results.json"
+FIGURES_DIR = ROOT_DIR / "docs" / "figures"
 EEG_PATH = (
     ROOT_DIR
     / "data"
@@ -238,6 +239,15 @@ if STATIC_DIR.exists():
 async def index():
     html_path = TEMPLATES_DIR / "index.html"
     return HTMLResponse(html_path.read_text(encoding="utf-8"))
+
+
+@app.get("/figures/{name}")
+async def figure(name: str):
+    """Serve the charts drawn from saved results (docs/figures/*.svg)."""
+    path = FIGURES_DIR / name
+    if not name.endswith(".svg") or "/" in name or ".." in name or not path.is_file():
+        return JSONResponse({"error": "not found"}, status_code=404)
+    return FileResponse(path, media_type="image/svg+xml", headers={"Cache-Control": "public, max-age=3600"})
 
 
 @app.get("/api/results")
