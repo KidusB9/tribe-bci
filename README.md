@@ -41,6 +41,11 @@ When I looked for a way for him to communicate, I found two extremes:
 
 TRIBE BCI aims to close that gap with affordable, non-invasive hardware and software that is measured honestly, so that the people who depend on it can trust what it says.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/figures/pipeline-dark.svg">
+  <img src="docs/figures/pipeline-light.svg" alt="Pipeline: two face electrodes, any LSL board, signal features, personal decoder, confidence gate, phrase or yes / no spoken aloud" width="100%">
+</picture>
+
 ---
 
 ## Results at a glance
@@ -55,11 +60,31 @@ Every number below holds out whole recording days: the system is trained on two 
 | Which of 4 words a person says aloud | 128-channel EEG cap | 39.2%, mostly from face and jaw muscle activity | [INNOVATION.md](docs/INNOVATION.md) |
 | Which of 4 words a person **only imagines** | 128-channel EEG cap | 27.3%, not reliably above chance | [Benchmark](#benchmark) |
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/figures/sensors-dark.svg">
+  <img src="docs/figures/sensors-light.svg" alt="Accuracy for each sensor set and each person: two mouth electrodes 86.0% for spoken words, 128-channel EEG 39.2%, imagined words near 25% chance" width="100%">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/figures/yes_no-dark.svg">
+  <img src="docs/figures/yes_no-light.svg" alt="Yes / no accuracy for each of 10 people, mean 97.1%, lowest 87.9%" width="100%">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/figures/phrases_per_minute-dark.svg">
+  <img src="docs/figures/phrases_per_minute-light.svg" alt="Right phrases per minute: EEG 0.16, or 0.38 with warm-up; two mouth electrodes 2.06, or 2.51 with warm-up" width="100%">
+</picture>
+
 What this means:
 
 - **The most useful result so far comes from face muscles, not the brain.** Two stick-on electrodes beside the mouth decode spoken words far better than a full EEG cap. This could help people who have lost their voice but can still move their mouth, such as after a laryngectomy or with dysarthria. It has not yet been tested on mouthed or silent words.
 - **Imagined speech is not decoded yet.** No model in this repository, neural networks included, decodes imagined words reliably from EEG, so nothing here helps people who cannot move their face at all.
 - **Calibration is short and the hardware is inexpensive.** About 5 minutes of calibration over two sittings gives 85.6%, and a board sampling at 200 Hz loses nothing.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/figures/calibration-dark.svg">
+  <img src="docs/figures/calibration-light.svg" alt="Accuracy against calibration attempts per word: 79.2% with 2, 85.6% with 8, 86.0% with all; lowest person 60.4% to 73.0%" width="100%">
+</picture>
 
 ---
 
@@ -105,7 +130,7 @@ python -m reverse_bci.benchmark_clinical --data /path/to/ds003626 \
     --subjects 1 2 3 4 5 6 7 8 9 10 --cv session --permutations 100 --no-neural
 ```
 
-Saved outputs are in `results/`. Run the tests with `python -m pytest tests`.
+Saved outputs are in `results/`, and `python docs/figures/make_figures.py` redraws every chart in this README from them. Run the tests with `python -m pytest tests`.
 
 ---
 
