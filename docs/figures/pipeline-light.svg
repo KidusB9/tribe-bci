@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="170" viewBox="0 0 900 170" font-family="system-ui, -apple-system, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" role="img">
+<rect x="0.5" y="0.5" width="899" height="169" rx="10" fill="#ffffff" stroke="#e1e4e8"/>
+<text x="24.0" y="34.0" font-size="16" font-weight="600" fill="#191919" text-anchor="start" dominant-baseline="auto">How a word becomes speech</text>
+<text x="24.0" y="55.0" font-size="12.5" font-weight="400" fill="#666666" text-anchor="start" dominant-baseline="auto">Runs on a laptop with two stick-on electrodes: no surgery, no EEG cap and no cloud service.</text>
+<rect x="24.0" y="80" width="123.7" height="62" rx="8" fill="#f6f8fa" stroke="#e1e4e8" stroke-width="1"/>
+<text x="85.8" y="106.0" font-size="12.5" font-weight="600" fill="#191919" text-anchor="middle" dominant-baseline="auto">2 face electrodes</text>
+<text x="85.8" y="125.0" font-size="11.5" font-weight="400" fill="#666666" text-anchor="middle" dominant-baseline="auto">beside the mouth</text>
+<line x1="151.7" y1="111.0" x2="164.7" y2="111.0" stroke="#666666" stroke-width="1.5" stroke-linecap="butt"/>
+<path d="M164.7,107.0 L169.7,111.0 L164.7,115.0 Z" fill="#666666"/>
+<rect x="169.7" y="80" width="123.7" height="62" rx="8" fill="#f6f8fa" stroke="#e1e4e8" stroke-width="1"/>
+<text x="231.5" y="106.0" font-size="12.5" font-weight="600" fill="#191919" text-anchor="middle" dominant-baseline="auto">Any LSL board</text>
+<text x="231.5" y="125.0" font-size="11.5" font-weight="400" fill="#666666" text-anchor="middle" dominant-baseline="auto">200 Hz or more</text>
+<line x1="297.3" y1="111.0" x2="310.3" y2="111.0" stroke="#666666" stroke-width="1.5" stroke-linecap="butt"/>
+<path d="M310.3,107.0 L315.3,111.0 L310.3,115.0 Z" fill="#666666"/>
+<rect x="315.3" y="80" width="123.7" height="62" rx="8" fill="#f6f8fa" stroke="#e1e4e8" stroke-width="1"/>
+<text x="377.2" y="106.0" font-size="12.5" font-weight="600" fill="#191919" text-anchor="middle" dominant-baseline="auto">Signal features</text>
+<text x="377.2" y="125.0" font-size="11.5" font-weight="400" fill="#666666" text-anchor="middle" dominant-baseline="auto">filters, band power</text>
+<line x1="443.0" y1="111.0" x2="456.0" y2="111.0" stroke="#666666" stroke-width="1.5" stroke-linecap="butt"/>
+<path d="M456.0,107.0 L461.0,111.0 L456.0,115.0 Z" fill="#666666"/>
+<rect x="461.0" y="80" width="123.7" height="62" rx="8" fill="#eaf2fd" stroke="#257de0" stroke-width="1.5"/>
+<text x="522.8" y="106.0" font-size="12.5" font-weight="600" fill="#191919" text-anchor="middle" dominant-baseline="auto">Personal decoder</text>
+<text x="522.8" y="125.0" font-size="11.5" font-weight="400" fill="#666666" text-anchor="middle" dominant-baseline="auto">learns each day</text>
+<line x1="588.7" y1="111.0" x2="601.7" y2="111.0" stroke="#666666" stroke-width="1.5" stroke-linecap="butt"/>
+<path d="M601.7,107.0 L606.7,111.0 L601.7,115.0 Z" fill="#666666"/>
+<rect x="606.7" y="80" width="123.7" height="62" rx="8" fill="#eaf2fd" stroke="#257de0" stroke-width="1.5"/>
+<text x="668.5" y="106.0" font-size="12.5" font-weight="600" fill="#191919" text-anchor="middle" dominant-baseline="auto">Confidence gate</text>
+<text x="668.5" y="125.0" font-size="11.5" font-weight="400" fill="#666666" text-anchor="middle" dominant-baseline="auto">unsure: ask again</text>
+<line x1="734.3" y1="111.0" x2="747.3" y2="111.0" stroke="#666666" stroke-width="1.5" stroke-linecap="butt"/>
+<path d="M747.3,107.0 L752.3,111.0 L747.3,115.0 Z" fill="#666666"/>
+<rect x="752.3" y="80" width="123.7" height="62" rx="8" fill="#f6f8fa" stroke="#e1e4e8" stroke-width="1"/>
+<text x="814.2" y="106.0" font-size="12.5" font-weight="600" fill="#191919" text-anchor="middle" dominant-baseline="auto">Phrase or yes / no</text>
+<text x="814.2" y="125.0" font-size="11.5" font-weight="400" fill="#666666" text-anchor="middle" dominant-baseline="auto">spoken aloud</text>
+</svg>
