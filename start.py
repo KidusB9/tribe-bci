@@ -11,10 +11,11 @@ from pathlib import Path
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from fastapi import FastAPI, WebSocket, WebSocketDisconnect
-from fastapi.responses import HTMLResponse, JSONResponse
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
 
 TEMPLATES_DIR = Path(__file__).parent / "reverse_bci" / "ui" / "templates"
 RESULTS_PATH = Path(__file__).parent / "checkpoints" / "experiments" / "all_results.json"
+FIGURES_DIR = Path(__file__).parent / "docs" / "figures"
 
 CHANNEL_NAMES = ["Cz", "F7", "Fz", "C3", "T8", "F8", "C4", "T7"]
 WORDS = ["UP", "DOWN", "LEFT", "RIGHT"]
@@ -26,6 +27,15 @@ app = FastAPI(title="TRIBE BCI")
 async def index():
     html_path = TEMPLATES_DIR / "index.html"
     return HTMLResponse(html_path.read_text(encoding="utf-8"))
+
+
+@app.get("/figures/{name}")
+async def figure(name: str):
+    """Serve the charts drawn from saved results (docs/figures/*.svg)."""
+    path = FIGURES_DIR / name
+    if not name.endswith(".svg") or "/" in name or ".." in name or not path.is_file():
+        return JSONResponse({"error": "not found"}, status_code=404)
+    return FileResponse(path, media_type="image/svg+xml", headers={"Cache-Control": "public, max-age=3600"})
 
 
 @app.get("/api/results")
