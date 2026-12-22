@@ -9,7 +9,7 @@
   <img src="https://img.shields.io/badge/PyTorch-2.0+-ee4c2c?style=flat-square&logo=pytorch&logoColor=white" alt="PyTorch">
   <img src="https://img.shields.io/badge/FastAPI-0.104+-009688?style=flat-square&logo=fastapi&logoColor=white" alt="FastAPI">
   <img src="https://img.shields.io/badge/MNE--Python-1.5+-5c6bc0?style=flat-square" alt="MNE">
-  <img src="https://img.shields.io/badge/License-Proprietary-lightgrey?style=flat-square" alt="License">
+  <img src="https://img.shields.io/badge/License-CC_BY--NC_4.0-lightgrey?style=flat-square" alt="License: CC BY-NC 4.0">
   <img src="https://img.shields.io/badge/Demo-Live-brightgreen?style=flat-square&logo=render&logoColor=white" alt="Live Demo">
 </p>
 
@@ -271,7 +271,7 @@ https://github.com/KidusB9/tribe-bci
 
 ## License
 
-Proprietary. The spatial targeting electrode configuration, channel selection algorithm, and LLM error correction pipeline are trade secrets. This repository contains the open architecture and demo interface.
+[Creative Commons Attribution-NonCommercial 4.0 International](LICENSE) (CC BY-NC 4.0). You may use, share and adapt this work for non-commercial purposes with attribution. Commercial use requires permission from the author.
 
 ---
 
