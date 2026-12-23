@@ -1,27 +1,32 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="760" height="290" viewBox="0 0 760 290" font-family="system-ui, -apple-system, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" role="img">
-<rect x="0.5" y="0.5" width="759" height="289" rx="10" fill="#191919" stroke="#30363d"/>
-<text x="24.0" y="34.0" font-size="16" font-weight="600" fill="#efefef" text-anchor="start" dominant-baseline="auto">The phrase board is 13 times faster on two mouth electrodes</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="350" viewBox="0 0 760 350" font-family="system-ui, -apple-system, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" role="img">
+<rect x="0.5" y="0.5" width="759" height="349" rx="10" fill="#191919" stroke="#30363d"/>
+<text x="24.0" y="34.0" font-size="16" font-weight="600" fill="#efefef" text-anchor="start" dominant-baseline="auto">The phrase board is 24 times faster on two mouth electrodes</text>
 <text x="24.0" y="55.0" font-size="12.5" font-weight="400" fill="#9c9c9c" text-anchor="start" dominant-baseline="auto">Right phrases per minute on replayed recording days, average of 10 people. Warm-up minute not counted.</text>
 <rect x="24.0" y="75.0" width="10" height="10" rx="2" fill="#338ced"/>
 <text x="40.0" y="84.0" font-size="12" font-weight="400" fill="#9c9c9c" text-anchor="start" dominant-baseline="auto">Decoder from earlier days</text>
 <rect x="237.0" y="75.0" width="10" height="10" rx="2" fill="#e76624"/>
 <text x="253.0" y="84.0" font-size="12" font-weight="400" fill="#9c9c9c" text-anchor="start" dominant-baseline="auto">Plus daily warm-up and learning</text>
-<line x1="200.0" y1="104.0" x2="200.0" y2="246.0" stroke="#474747" stroke-width="1" stroke-linecap="butt"/>
-<text x="200.0" y="264.0" font-size="12" font-weight="400" fill="#9c9c9c" text-anchor="middle" dominant-baseline="auto">0</text>
-<line x1="360.0" y1="104.0" x2="360.0" y2="246.0" stroke="#303030" stroke-width="1" stroke-linecap="butt"/>
-<text x="360.0" y="264.0" font-size="12" font-weight="400" fill="#9c9c9c" text-anchor="middle" dominant-baseline="auto">1</text>
-<line x1="520.0" y1="104.0" x2="520.0" y2="246.0" stroke="#303030" stroke-width="1" stroke-linecap="butt"/>
-<text x="520.0" y="264.0" font-size="12" font-weight="400" fill="#9c9c9c" text-anchor="middle" dominant-baseline="auto">2</text>
-<line x1="680.0" y1="104.0" x2="680.0" y2="246.0" stroke="#303030" stroke-width="1" stroke-linecap="butt"/>
-<text x="680.0" y="264.0" font-size="12" font-weight="400" fill="#9c9c9c" text-anchor="middle" dominant-baseline="auto">3</text>
+<line x1="200.0" y1="104.0" x2="200.0" y2="306.0" stroke="#474747" stroke-width="1" stroke-linecap="butt"/>
+<text x="200.0" y="324.0" font-size="12" font-weight="400" fill="#9c9c9c" text-anchor="middle" dominant-baseline="auto">0</text>
+<line x1="320.0" y1="104.0" x2="320.0" y2="306.0" stroke="#303030" stroke-width="1" stroke-linecap="butt"/>
+<text x="320.0" y="324.0" font-size="12" font-weight="400" fill="#9c9c9c" text-anchor="middle" dominant-baseline="auto">1</text>
+<line x1="440.0" y1="104.0" x2="440.0" y2="306.0" stroke="#303030" stroke-width="1" stroke-linecap="butt"/>
+<text x="440.0" y="324.0" font-size="12" font-weight="400" fill="#9c9c9c" text-anchor="middle" dominant-baseline="auto">2</text>
+<line x1="560.0" y1="104.0" x2="560.0" y2="306.0" stroke="#303030" stroke-width="1" stroke-linecap="butt"/>
+<text x="560.0" y="324.0" font-size="12" font-weight="400" fill="#9c9c9c" text-anchor="middle" dominant-baseline="auto">3</text>
+<line x1="680.0" y1="104.0" x2="680.0" y2="306.0" stroke="#303030" stroke-width="1" stroke-linecap="butt"/>
+<text x="680.0" y="324.0" font-size="12" font-weight="400" fill="#9c9c9c" text-anchor="middle" dominant-baseline="auto">4</text>
 <text x="24.0" y="140.0" font-size="13" font-weight="400" fill="#efefef" text-anchor="start" dominant-baseline="auto">128-channel EEG cap</text>
-<path d="M200.0,118.0 H221.9 Q225.9,118.0 225.9,122.0 V136.0 Q225.9,140.0 221.9,140.0 H200.0 Z" fill="#338ced"/>
-<text x="233.9" y="133.0" font-size="12.5" font-weight="600" fill="#efefef" text-anchor="start" dominant-baseline="auto">0.16</text>
-<path d="M200.0,144.0 H256.2 Q260.2,144.0 260.2,148.0 V162.0 Q260.2,166.0 256.2,166.0 H200.0 Z" fill="#e76624"/>
-<text x="268.2" y="159.0" font-size="12.5" font-weight="600" fill="#efefef" text-anchor="start" dominant-baseline="auto">0.38</text>
+<path d="M200.0,118.0 H215.4 Q219.4,118.0 219.4,122.0 V136.0 Q219.4,140.0 215.4,140.0 H200.0 Z" fill="#338ced"/>
+<text x="227.4" y="133.0" font-size="12.5" font-weight="600" fill="#efefef" text-anchor="start" dominant-baseline="auto">0.16</text>
+<path d="M200.0,144.0 H241.1 Q245.1,144.0 245.1,148.0 V162.0 Q245.1,166.0 241.1,166.0 H200.0 Z" fill="#e76624"/>
+<text x="253.1" y="159.0" font-size="12.5" font-weight="600" fill="#efefef" text-anchor="start" dominant-baseline="auto">0.38</text>
 <text x="24.0" y="210.0" font-size="13" font-weight="400" fill="#efefef" text-anchor="start" dominant-baseline="auto">2 mouth electrodes</text>
-<path d="M200.0,188.0 H525.7 Q529.7,188.0 529.7,192.0 V206.0 Q529.7,210.0 525.7,210.0 H200.0 Z" fill="#338ced"/>
-<text x="537.7" y="203.0" font-size="12.5" font-weight="600" fill="#efefef" text-anchor="start" dominant-baseline="auto">2.06</text>
-<path d="M200.0,214.0 H597.0 Q601.0,214.0 601.0,218.0 V232.0 Q601.0,236.0 597.0,236.0 H200.0 Z" fill="#e76624"/>
-<text x="609.0" y="229.0" font-size="12.5" font-weight="600" fill="#efefef" text-anchor="start" dominant-baseline="auto">2.51</text>
+<path d="M200.0,188.0 H443.3 Q447.3,188.0 447.3,192.0 V206.0 Q447.3,210.0 443.3,210.0 H200.0 Z" fill="#338ced"/>
+<text x="455.3" y="203.0" font-size="12.5" font-weight="600" fill="#efefef" text-anchor="start" dominant-baseline="auto">2.06</text>
+<path d="M200.0,214.0 H496.8 Q500.8,214.0 500.8,218.0 V232.0 Q500.8,236.0 496.8,236.0 H200.0 Z" fill="#e76624"/>
+<text x="508.8" y="229.0" font-size="12.5" font-weight="600" fill="#efefef" text-anchor="start" dominant-baseline="auto">2.51</text>
+<text x="24.0" y="280.0" font-size="13" font-weight="400" fill="#efefef" text-anchor="start" dominant-baseline="auto">Same, MiniRocket</text>
+<path d="M200.0,258.0 H666.6 Q670.6,258.0 670.6,262.0 V276.0 Q670.6,280.0 666.6,280.0 H200.0 Z" fill="#338ced"/>
+<text x="678.6" y="273.0" font-size="12.5" font-weight="600" fill="#efefef" text-anchor="start" dominant-baseline="auto">3.92</text>
 </svg>

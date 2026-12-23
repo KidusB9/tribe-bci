@@ -1,0 +1,172 @@
+{
+ "pronounced": {
+  "people": {
+   "1": {
+    "filterbank": 0.88,
+    "minirocket": 0.97,
+    "filterbank re-centred": 0.87,
+    "minirocket re-centred": 0.97,
+    "minirocket, shuffled labels": 0.25,
+    "trials": 100
+   },
+   "2": {
+    "filterbank": 0.8583333333333333,
+    "minirocket": 0.9916666666666667,
+    "filterbank re-centred": 0.9333333333333333,
+    "minirocket re-centred": 0.9833333333333333,
+    "minirocket, shuffled labels": 0.23333333333333334,
+    "trials": 120
+   },
+   "3": {
+    "filterbank": 0.88,
+    "minirocket": 0.99,
+    "filterbank re-centred": 0.91,
+    "minirocket re-centred": 1.0,
+    "minirocket, shuffled labels": 0.18,
+    "trials": 100
+   },
+   "4": {
+    "filterbank": 0.9666666666666667,
+    "minirocket": 0.9916666666666667,
+    "filterbank re-centred": 0.9666666666666667,
+    "minirocket re-centred": 1.0,
+    "minirocket, shuffled labels": 0.20833333333333334,
+    "trials": 120
+   },
+   "5": {
+    "filterbank": 0.75,
+    "minirocket": 0.9166666666666666,
+    "filterbank re-centred": 0.7916666666666666,
+    "minirocket re-centred": 0.9416666666666667,
+    "minirocket, shuffled labels": 0.275,
+    "trials": 120
+   },
+   "6": {
+    "filterbank": 0.8240740740740741,
+    "minirocket": 0.9074074074074074,
+    "filterbank re-centred": 0.8148148148148148,
+    "minirocket re-centred": 0.9537037037037037,
+    "minirocket, shuffled labels": 0.26851851851851855,
+    "trials": 108
+   },
+   "7": {
+    "filterbank": 0.8916666666666667,
+    "minirocket": 1.0,
+    "filterbank re-centred": 0.95,
+    "minirocket re-centred": 1.0,
+    "minirocket, shuffled labels": 0.225,
+    "trials": 120
+   },
+   "8": {
+    "filterbank": 0.73,
+    "minirocket": 0.79,
+    "filterbank re-centred": 0.8,
+    "minirocket re-centred": 0.85,
+    "minirocket, shuffled labels": 0.26,
+    "trials": 100
+   },
+   "9": {
+    "filterbank": 0.9833333333333333,
+    "minirocket": 1.0,
+    "filterbank re-centred": 1.0,
+    "minirocket re-centred": 1.0,
+    "minirocket, shuffled labels": 0.19166666666666668,
+    "trials": 120
+   },
+   "10": {
+    "filterbank": 0.8333333333333334,
+    "minirocket": 0.9666666666666667,
+    "filterbank re-centred": 0.9083333333333333,
+    "minirocket re-centred": 0.9916666666666667,
+    "minirocket, shuffled labels": 0.21666666666666667,
+    "trials": 120
+   }
+  },
+  "summary": "MiniRocket against band power (pronounced, mouth, each day decoded by a model that never saw it; chance 25%)\n  filterbank                      86.0%  lowest person  73.0%\n  minirocket                      95.2%  lowest person  79.0%\n  filterbank re-centred           89.4%  lowest person  79.2%\n  minirocket re-centred           96.9%  lowest person  85.0%\n  minirocket, shuffled labels     23.1%  lowest person  18.0%\n  minirocket vs filterbank: better for 10/10 people, p=0.002\n  minirocket re-centred vs filterbank re-centred: better for 9/10 people, p=0.004"
+ },
+ "inner_speech": {
+  "people": {
+   "1": {
+    "filterbank": 0.24,
+    "minirocket": 0.205,
+    "filterbank re-centred": 0.255,
+    "minirocket re-centred": 0.24,
+    "minirocket, shuffled labels": 0.275,
+    "trials": 200
+   },
+   "2": {
+    "filterbank": 0.25833333333333336,
+    "minirocket": 0.2625,
+    "filterbank re-centred": 0.2708333333333333,
+    "minirocket re-centred": 0.30416666666666664,
+    "minirocket, shuffled labels": 0.25833333333333336,
+    "trials": 240
+   },
+   "3": {
+    "filterbank": 0.2777777777777778,
+    "minirocket": 0.2722222222222222,
+    "filterbank re-centred": 0.2722222222222222,
+    "minirocket re-centred": 0.23333333333333334,
+    "minirocket, shuffled labels": 0.2222222222222222,
+    "trials": 180
+   },
+   "4": {
+    "filterbank": 0.22083333333333333,
+    "minirocket": 0.20416666666666666,
+    "filterbank re-centred": 0.2791666666666667,
+    "minirocket re-centred": 0.20833333333333334,
+    "minirocket, shuffled labels": 0.23333333333333334,
+    "trials": 240
+   },
+   "5": {
+    "filterbank": 0.26666666666666666,
+    "minirocket": 0.2708333333333333,
+    "filterbank re-centred": 0.275,
+    "minirocket re-centred": 0.2791666666666667,
+    "minirocket, shuffled labels": 0.22083333333333333,
+    "trials": 240
+   },
+   "6": {
+    "filterbank": 0.25,
+    "minirocket": 0.27314814814814814,
+    "filterbank re-centred": 0.28703703703703703,
+    "minirocket re-centred": 0.27314814814814814,
+    "minirocket, shuffled labels": 0.25925925925925924,
+    "trials": 216
+   },
+   "7": {
+    "filterbank": 0.2875,
+    "minirocket": 0.3333333333333333,
+    "filterbank re-centred": 0.3,
+    "minirocket re-centred": 0.3375,
+    "minirocket, shuffled labels": 0.23333333333333334,
+    "trials": 240
+   },
+   "8": {
+    "filterbank": 0.24,
+    "minirocket": 0.23,
+    "filterbank re-centred": 0.22,
+    "minirocket re-centred": 0.23,
+    "minirocket, shuffled labels": 0.25,
+    "trials": 200
+   },
+   "9": {
+    "filterbank": 0.26666666666666666,
+    "minirocket": 0.30416666666666664,
+    "filterbank re-centred": 0.2916666666666667,
+    "minirocket re-centred": 0.25833333333333336,
+    "minirocket, shuffled labels": 0.1875,
+    "trials": 240
+   },
+   "10": {
+    "filterbank": 0.25833333333333336,
+    "minirocket": 0.275,
+    "filterbank re-centred": 0.24583333333333332,
+    "minirocket re-centred": 0.275,
+    "minirocket, shuffled labels": 0.21666666666666667,
+    "trials": 240
+   }
+  },
+  "summary": "MiniRocket against band power (inner_speech, mouth, each day decoded by a model that never saw it; chance 25%)\n  filterbank                      25.7%  lowest person  22.1%\n  minirocket                      26.3%  lowest person  20.4%\n  filterbank re-centred           27.0%  lowest person  22.0%\n  minirocket re-centred           26.4%  lowest person  20.8%\n  minirocket, shuffled labels     23.6%  lowest person  18.8%\n  minirocket vs filterbank: better for 6/10 people, p=0.508\n  minirocket re-centred vs filterbank re-centred: better for 5/10 people, p=0.643"
+ }
+}

@@ -38,6 +38,7 @@ import numpy as np
 from reverse_bci.selector import EvidenceAccumulator
 from reverse_bci.speller.board import Board, default_board
 from reverse_bci.speller.decoder import AdaptiveDecoder
+from reverse_bci.speller.rocket import DECODERS, for_day, replay_features
 from reverse_bci.speller.session import SpellerSession
 
 SETTINGS = ("fixed", "warm-up", "warm-up + learning")
@@ -45,11 +46,15 @@ N_WARM = 16
 
 
 def replay_day(F, y, ses, today, setting, board: Board, *, seed=0, threshold=0.9,
-               max_attempts=6, n_warm=N_WARM):
-    """Simulate one day of use. Returns counts for that day."""
-    F, y, ses = np.asarray(F, float), np.asarray(y), np.asarray(ses)
+               max_attempts=6, n_warm=N_WARM, factory=None):
+    """Simulate one day of use. Returns counts for that day.
+
+    ``F`` may be a dict from day to features (see :func:`rocket.for_day`).
+    """
+    F, y, ses = np.asarray(for_day(F, today), float), np.asarray(y), np.asarray(ses)
     past = ses != today
-    dec = AdaptiveDecoder().fit(F[past], y[past], ses[past])
+    dec = (AdaptiveDecoder(factory=factory) if factory else AdaptiveDecoder()).fit(
+        F[past], y[past], ses[past])
     adapt = setting != "fixed"
     dec.start_day(adapt=adapt)
     day = np.flatnonzero(ses == today)
@@ -133,14 +138,13 @@ def summarise_person(days, seconds_per_attempt):
 def _job(args):
     subject, a = args
     from reverse_bci.experiments.muscle import load_sensors
-    from reverse_bci.experiments.usefulness import filterbank_logvar
     X, y, ses, sfreq, _ = load_sensors(a.data, subject, a.condition, getattr(a, "sensors", "eeg"))
-    F = filterbank_logvar(X, sfreq)
+    F, factory = replay_features(X, ses, sfreq, getattr(a, "decoder", "filterbank"))
     board = Board.from_json(a.board) if a.board else default_board()
     out = {}
     for setting in SETTINGS:
         days = [replay_day(F, y, ses, s, setting, board, seed=1000 * subject + int(s),
-                           threshold=a.threshold, max_attempts=a.max_attempts)
+                           threshold=a.threshold, max_attempts=a.max_attempts, factory=factory)
                 for s in np.unique(ses)]
         out[setting] = summarise_person(days, a.seconds_per_attempt)
     return subject, out
@@ -185,6 +189,8 @@ def main():
     p.add_argument("--sensors", default="eeg", choices=["eeg", "face", "mouth"],
                    help="eeg: 128 scalp electrodes; face: the 8 external electrodes; "
                         "mouth: the 2 external electrodes nearest the mouth (EXG7, EXG8)")
+    p.add_argument("--decoder", default="filterbank", choices=DECODERS,
+                   help="filterbank: band power with LDA; minirocket: MiniRocket kernels with ridge")
     p.add_argument("--board", default=None, help="JSON phrase board (default: built-in)")
     p.add_argument("--threshold", type=float, default=0.9)
     p.add_argument("--max-attempts", type=int, default=6)

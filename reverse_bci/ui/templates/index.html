@@ -216,9 +216,9 @@ pre.cite { font-family: var(--mono); font-size: 12.5px; background: #fff; border
         <a class="btn btn-ghost" href="#try">Try the phrase board</a>
       </div>
       <div class="stats">
-        <div class="stat"><div class="num">86.0%</div><div class="lab">of spoken words read correctly from two face electrodes</div></div>
-        <div class="stat"><div class="num">97.1%</div><div class="lab">of yes or no answers right, about one attempt each</div></div>
-        <div class="stat"><div class="num">13&times;</div><div class="lab">more phrases per minute than a 128-channel EEG cap</div></div>
+        <div class="stat"><div class="num">95.2%</div><div class="lab">of spoken words read correctly from two face electrodes</div></div>
+        <div class="stat"><div class="num">99.0%</div><div class="lab">of yes or no answers right, about one attempt each</div></div>
+        <div class="stat"><div class="num">24&times;</div><div class="lab">more phrases per minute than a 128-channel EEG cap</div></div>
       </div>
       <p class="footnote">10 people, OpenNeuro ds003626. Each decoder is tested on a recording day it never trained on. Chance is 25% for 4 words and 50% for yes or no.</p>
     </div>
@@ -275,40 +275,48 @@ pre.cite { font-family: var(--mono); font-size: 12.5px; background: #fff; border
         <div>
           <div class="kicker">Finding 1</div>
           <h3>Face muscles, not the scalp, carry the usable signal</h3>
-          <p>Two electrodes beside the mouth identify which of four spoken words a person said 86.0% of the time on a new day, and every person reaches 73% or more. The full 128-channel EEG cap reaches 39.2%. When words are only imagined, every sensor stays at chance.</p>
+          <p>With the same simple decoder for every sensor, two electrodes beside the mouth identify which of four spoken words a person said 86.0% of the time on a new day, and every person reaches 73% or more. The full 128-channel EEG cap reaches 39.2%. When words are only imagined, every sensor stays at chance.</p>
         </div>
         <img src="/figures/sensors-light.svg" alt="Accuracy for each person and sensor set: two mouth electrodes 86.0%, eight face electrodes 88.4%, 128-channel EEG 39.2% for spoken words; imagined words near 25% chance" loading="lazy">
       </article>
       <article class="finding">
         <div>
           <div class="kicker">Finding 2</div>
-          <h3>A dependable yes or no</h3>
-          <p>Each person's two most distinct words become Yes and No. When the decoder is less than 90% sure it stays silent and asks again, so answers were right 97.1% of the time at 1.03 attempts each. The lowest person was 87.9%.</p>
+          <h3>Reading when the muscles fire, not only how strongly</h3>
+          <p>MiniRocket, an open-source time-series method from the aeon library, runs each attempt through 10,000 fixed kernels and trains only a small classifier on top. On the same two electrodes it reaches 95.2% on a new day, better for all 10 people, and every person reaches 79% or more. With the words shuffled it falls to chance, and imagined speech stays at chance.</p>
         </div>
-        <img src="/figures/yes_no-light.svg" alt="Yes or no accuracy for each of 10 people, mean 97.1%, lowest 87.9%" loading="lazy">
+        <img src="/figures/minirocket-light.svg" alt="Accuracy for each of 10 people on a new day: band power 86.0%, MiniRocket 95.2%, better for every person" loading="lazy">
       </article>
       <article class="finding">
         <div>
           <div class="kicker">Finding 3</div>
-          <h3>Thirteen times more phrases per minute</h3>
-          <p>On the phrase board, two mouth electrodes produce 2.06 correct phrases per minute against 0.16 for the EEG cap. A one-minute daily warm-up and learning from kept choices raise that to 2.51.</p>
+          <h3>A dependable yes or no</h3>
+          <p>Each person's two most distinct words become Yes and No. When the decoder is less than 90% sure it stays silent and asks again, so answers were right 99.0% of the time at 1.02 attempts each. The lowest person was 93.6%.</p>
         </div>
-        <img src="/figures/phrases_per_minute-light.svg" alt="Right phrases per minute: EEG 0.16, or 0.38 with warm-up and learning; two mouth electrodes 2.06, or 2.51" loading="lazy">
+        <img src="/figures/yes_no-light.svg" alt="Yes or no accuracy for each of 10 people with MiniRocket, mean 99.0%, lowest 93.6%" loading="lazy">
       </article>
       <article class="finding">
         <div>
           <div class="kicker">Finding 4</div>
+          <h3>Twenty-four times more phrases per minute</h3>
+          <p>On the phrase board, two mouth electrodes with MiniRocket produce 3.92 correct phrases per minute against 0.16 for the EEG cap, with no daily warm-up. The earlier band-power decoder gave 2.06, or 2.51 with a warm-up.</p>
+        </div>
+        <img src="/figures/phrases_per_minute-light.svg" alt="Right phrases per minute: EEG 0.16; two mouth electrodes 2.06, or 2.51 with warm-up; with MiniRocket 3.92" loading="lazy">
+      </article>
+      <article class="finding">
+        <div>
+          <div class="kicker">Finding 5</div>
           <h3>Any message, not only fixed phrases</h3>
-          <p>Spelling mode writes anything with the same four words: three groups of letters, word prediction and an undo. Replayed on recorded days it reaches 5.0 correct characters a minute, about one word, against 0.6 for the EEG cap. A new person can even start before calibrating: other people's recordings decode 64.6% of their words.</p>
+          <p>Spelling mode writes anything with the same four words: three groups of letters, word prediction and an undo. Replayed on recorded days with MiniRocket it reaches 7.3 correct characters a minute, about one and a half words, against 0.6 for the EEG cap. A new person can even start before calibrating: other people's recordings decode 64.6% of their words.</p>
         </div>
         <div class="muted-box" style="font-size:15px">
           <div class="kicker" style="margin-bottom:10px">Replayed on recorded days, 10 people</div>
           <table>
             <thead><tr><th>Mode</th><th>Speed</th><th>Right</th></tr></thead>
             <tbody>
-              <tr><td>Yes / no</td><td class="num">1.03 attempts</td><td class="num">97.1%</td></tr>
-              <tr><td>Phrase board</td><td class="num">2.06 phrases/min</td><td class="num">11 phrases</td></tr>
-              <tr><td>Spelling</td><td class="num">5.0 characters/min</td><td class="num">any text</td></tr>
+              <tr><td>Yes / no</td><td class="num">1.02 attempts</td><td class="num">99.0%</td></tr>
+              <tr><td>Phrase board</td><td class="num">3.92 phrases/min</td><td class="num">11 phrases</td></tr>
+              <tr><td>Spelling</td><td class="num">7.3 characters/min</td><td class="num">any text</td></tr>
               <tr><td>No calibration</td><td class="num">from day one</td><td class="num">64.6%</td></tr>
             </tbody>
           </table>

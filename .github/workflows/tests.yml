@@ -16,6 +16,6 @@ jobs:
       - name: Install dependencies
         run: |
           pip install torch --index-url https://download.pytorch.org/whl/cpu
-          pip install numpy scipy scikit-learn pytest
+          pip install numpy scipy scikit-learn pytest aeon
       - name: Run tests
         run: python -m pytest -q tests

@@ -1,6 +1,6 @@
 <p align="center">
-  <img src="https://img.shields.io/badge/Spoken_words%2C_2_face_electrodes-86%25_(chance_25%25)-10b981?style=for-the-badge&labelColor=0a0a0f" alt="Spoken words from two face electrodes">
-  <img src="https://img.shields.io/badge/Yes%2Fno%2C_2_face_electrodes-97%25-10b981?style=for-the-badge&labelColor=0a0a0f" alt="Yes or no from two face electrodes">
+  <img src="https://img.shields.io/badge/Spoken_words%2C_2_face_electrodes-95%25_(chance_25%25)-10b981?style=for-the-badge&labelColor=0a0a0f" alt="Spoken words from two face electrodes">
+  <img src="https://img.shields.io/badge/Yes%2Fno%2C_2_face_electrodes-99%25-10b981?style=for-the-badge&labelColor=0a0a0f" alt="Yes or no from two face electrodes">
   <img src="https://img.shields.io/badge/Inner_speech%2C_EEG-27.3%25_(chance_25%25)-f59e0b?style=for-the-badge&labelColor=0a0a0f" alt="Inner speech accuracy">
 </p>
 
@@ -54,10 +54,10 @@ Every number below holds out whole recording days: the system is trained on two 
 
 | What is decoded | Sensors | Result | Details |
 |:--|:--|:--|:--|
-| Which of 4 words a person **says aloud** | 2 electrodes beside the mouth | **86.0%**, every person at 73% or more | [MUSCLE.md](docs/MUSCLE.md) |
-| A **yes / no** answer, spoken | 2 electrodes beside the mouth | **97.1%** of answers right, 1.03 attempts per answer | [FACE_SENSORS.md](docs/FACE_SENSORS.md) |
-| Phrases on the phrase board, spoken | 2 electrodes beside the mouth | **2.06** right phrases per minute (EEG: 0.16) | [MUSCLE.md](docs/MUSCLE.md) |
-| **Any message, spelled** letter by letter with word prediction | 2 electrodes beside the mouth | **5.0** correct characters per minute (EEG: 0.6) | [SPELLING.md](docs/SPELLING.md) |
+| Which of 4 words a person **says aloud** | 2 electrodes beside the mouth | **95.2%** with MiniRocket, every person at 79% or more (band power: 86.0%) | [MINIROCKET.md](docs/MINIROCKET.md) |
+| A **yes / no** answer, spoken | 2 electrodes beside the mouth | **99.0%** of answers right, 1.02 attempts per answer | [MINIROCKET.md](docs/MINIROCKET.md) |
+| Phrases on the phrase board, spoken | 2 electrodes beside the mouth | **3.92** right phrases per minute, no warm-up (EEG: 0.16) | [MINIROCKET.md](docs/MINIROCKET.md) |
+| **Any message, spelled** letter by letter with word prediction | 2 electrodes beside the mouth | **7.3** correct characters per minute, 8.3 re-centred on the day (EEG: 0.6) | [SPELLING.md](docs/SPELLING.md) |
 | Spoken words with **no calibration**, from other people's recordings | 2 electrodes beside the mouth | 64.6%; 78.8% after 8 of the person's own attempts | [MUSCLE.md](docs/MUSCLE.md#starting-without-calibration) |
 | Which of 4 words a person says aloud | 128-channel EEG cap | 39.2%, mostly from face and jaw muscle activity | [INNOVATION.md](docs/INNOVATION.md) |
 | Which of 4 words a person **only imagines** | 128-channel EEG cap | 27.3%, not reliably above chance | [Benchmark](#benchmark) |
@@ -69,19 +69,25 @@ Every number below holds out whole recording days: the system is trained on two 
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/figures/yes_no-dark.svg">
-  <img src="docs/figures/yes_no-light.svg" alt="Yes / no accuracy for each of 10 people, mean 97.1%, lowest 87.9%" width="100%">
+  <img src="docs/figures/yes_no-light.svg" alt="Yes / no accuracy for each of 10 people with MiniRocket, mean 99.0%, lowest 93.6%" width="100%">
 </picture>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/figures/phrases_per_minute-dark.svg">
-  <img src="docs/figures/phrases_per_minute-light.svg" alt="Right phrases per minute: EEG 0.16, or 0.38 with warm-up; two mouth electrodes 2.06, or 2.51 with warm-up" width="100%">
+  <img src="docs/figures/phrases_per_minute-light.svg" alt="Right phrases per minute: EEG 0.16, or 0.38 with warm-up; two mouth electrodes 2.06, or 2.51 with warm-up; with MiniRocket 3.92" width="100%">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/figures/minirocket-dark.svg">
+  <img src="docs/figures/minirocket-light.svg" alt="Accuracy for each of 10 people on a new day: band power 86.0%, MiniRocket 95.2%, better for every person" width="100%">
 </picture>
 
 What this means:
 
+- **A stronger decoder from open-source time-series research.** MiniRocket, from the aeon library, keeps when the muscles fire rather than only how strongly. On the same two electrodes it lifts spoken words from 86.0% to 95.2%, better for all 10 people, and nearly doubles phrases per minute. See [MINIROCKET.md](docs/MINIROCKET.md).
 - **The most useful result so far comes from face muscles, not the brain.** Two stick-on electrodes beside the mouth decode spoken words far better than a full EEG cap. This could help people who have lost their voice but can still move their mouth, such as after a laryngectomy or with dysarthria. It has not yet been tested on mouthed or silent words.
 - **Imagined speech is not decoded yet.** No model in this repository, neural networks included, decodes imagined words reliably from EEG, so nothing here helps people who cannot move their face at all.
-- **Beyond fixed phrases.** Spelling mode writes any message from the same four words at about one word a minute, and a new person can start before calibrating, at 64.6%, from other people's recordings.
+- **Beyond fixed phrases.** Spelling mode writes any message from the same four words at about one and a half words a minute, and a new person can start before calibrating, at 64.6%, from other people's recordings.
 - **Calibration is short and the hardware is inexpensive.** About 5 minutes of calibration over two sittings gives 85.6%, and a board sampling at 200 Hz loses nothing.
 
 <picture>
@@ -98,6 +104,7 @@ git clone https://github.com/KidusB9/tribe-bci.git
 cd tribe-bci
 pip install -r requirements.txt
 pip install pylsl              # only for live devices
+pip install aeon               # MiniRocket decoder, the default for live devices
 ```
 
 **Replay a recorded day** through the phrase board, using the two mouth electrodes:
@@ -131,6 +138,7 @@ python -m reverse_bci.experiments.muscle --data /path/to/ds003626 \
 python -m reverse_bci.speller.yesno --data /path/to/ds003626
 python -m reverse_bci.speller.spell_replay --data /path/to/ds003626 --jobs 4
 python -m reverse_bci.experiments.transfer --data /path/to/ds003626
+python -m reverse_bci.experiments.minirocket --data /path/to/ds003626 --jobs 4
 python -m reverse_bci.experiments.usefulness --data /path/to/ds003626 \
     --condition pronounced --jobs 4
 python -m reverse_bci.benchmark_clinical --data /path/to/ds003626 \
@@ -247,6 +255,7 @@ uvicorn start:app --host 0.0.0.0 --port $PORT
 | [FACE_SENSORS.md](docs/FACE_SENSORS.md) | Running the phrase board and yes / no mode on two face electrodes, and hardware options |
 | [SPELLER.md](docs/SPELLER.md) | The phrase board, daily warm-up and learning during use |
 | [SPELLING.md](docs/SPELLING.md) | Spelling any message with four words, and how fast it is |
+| [MINIROCKET.md](docs/MINIROCKET.md) | The MiniRocket decoder, what it changes, and the other open-source tools tried |
 | [LIVE_TEST.md](docs/LIVE_TEST.md) | Protocol for a first live test |
 | [CHISCO.md](docs/CHISCO.md) | Leakage check on a second dataset |
 | [EARLIER_RESULTS.md](docs/EARLIER_RESULTS.md) | Results from before the evaluation fixes, kept for the record |
@@ -261,6 +270,7 @@ uvicorn start:app --host 0.0.0.0 --port $PORT
 - [x] Yes / no mode on two face electrodes
 - [x] Spelling mode with word prediction, for messages beyond the phrase board
 - [x] Starting a new person from other people's recordings, before calibration
+- [x] MiniRocket decoder: 95.2% on spoken words from two electrodes, with no daily warm-up
 - [ ] First live test with healthy volunteers ([LIVE_TEST.md](docs/LIVE_TEST.md))
 - [ ] Mouthed and silent words, and the best electrode positions for two-electrode setups
 - [ ] Testing with people who have lost their voice
@@ -273,7 +283,7 @@ uvicorn start:app --host 0.0.0.0 --port $PORT
 ```
 TRIBE BCI: low-cost communication tools for people who cannot speak.
 OpenNeuro ds003626, 10 people, recording days held out.
-Spoken words from two face electrodes: 86.0% (chance 25%); yes / no: 97.1%.
+Spoken words from two face electrodes: 95.2% (chance 25%); yes / no: 99.0%.
 Imagined speech from 128-channel EEG: 27.3% (chance 25%), not reliably above chance.
 https://github.com/KidusB9/tribe-bci
 ```

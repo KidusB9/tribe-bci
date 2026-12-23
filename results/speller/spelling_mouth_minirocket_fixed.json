@@ -1,0 +1,77 @@
+{
+ "people": {
+  "1": {
+   "chars_per_minute": 7.944250871080139,
+   "words_per_minute": 1.5888501742160277,
+   "sentences_finished": 1.0,
+   "minutes_per_sentence": 2.1525000000000003
+  },
+  "2": {
+   "chars_per_minute": 9.181208053691275,
+   "words_per_minute": 1.8362416107382549,
+   "sentences_finished": 1.0,
+   "minutes_per_sentence": 1.8625
+  },
+  "3": {
+   "chars_per_minute": 9.144385026737968,
+   "words_per_minute": 1.8288770053475933,
+   "sentences_finished": 1.0,
+   "minutes_per_sentence": 1.87
+  },
+  "4": {
+   "chars_per_minute": 9.421487603305785,
+   "words_per_minute": 1.8842975206611567,
+   "sentences_finished": 1.0,
+   "minutes_per_sentence": 1.8150000000000002
+  },
+  "5": {
+   "chars_per_minute": 4.54485049833887,
+   "words_per_minute": 0.9089700996677741,
+   "sentences_finished": 1.0,
+   "minutes_per_sentence": 3.7625
+  },
+  "6": {
+   "chars_per_minute": 5.821276595744681,
+   "words_per_minute": 1.1642553191489362,
+   "sentences_finished": 1.0,
+   "minutes_per_sentence": 2.9375
+  },
+  "7": {
+   "chars_per_minute": 9.421487603305785,
+   "words_per_minute": 1.8842975206611567,
+   "sentences_finished": 1.0,
+   "minutes_per_sentence": 1.8150000000000002
+  },
+  "8": {
+   "chars_per_minute": 1.1462333825701625,
+   "words_per_minute": 0.22924667651403252,
+   "sentences_finished": 0.43333333333333335,
+   "minutes_per_sentence": 8.4625
+  },
+  "9": {
+   "chars_per_minute": 9.421487603305785,
+   "words_per_minute": 1.8842975206611567,
+   "sentences_finished": 1.0,
+   "minutes_per_sentence": 1.8150000000000002
+  },
+  "10": {
+   "chars_per_minute": 7.370689655172415,
+   "words_per_minute": 1.4741379310344829,
+   "sentences_finished": 1.0,
+   "minutes_per_sentence": 2.32
+  }
+ },
+ "summary": "Free spelling, pronounced, mouth, with word completion, fixed decoder, minirocket: 7.3 correct characters per minute (lowest person 1.1, about 1.5 words per minute); 94% of sentences finished within 10 minutes",
+ "sentences": [
+  "i need water",
+  "please call my daughter",
+  "my back hurts",
+  "turn off the light",
+  "i am tired",
+  "thank you for coming",
+  "can you open the window",
+  "i love you",
+  "where is my phone",
+  "please change my position"
+ ]
+}

@@ -16,6 +16,9 @@ The code is in `reverse_bci/speller/spelling.py`.
 
 ## How fast it is on recorded data
 
+The MiniRocket rows use the decoder described in [MINIROCKET.md](MINIROCKET.md)
+(`--decoder minirocket`); the others use band power with LDA.
+
 `python -m reverse_bci.speller.spell_replay --data /path/to/ds003626` replays
 spelling for each of the 10 people. The decoder is trained on two recording
 days and used on the third. A simulated person spells 10 everyday sentences,
@@ -26,7 +29,9 @@ and every mistake is undone with left. Each attempt takes 4.5 seconds.
 
 | Setup | Correct characters per minute | Lowest person | Sentences finished within 10 minutes |
 |:--|--:|--:|--:|
-| 2 mouth electrodes, word prediction, re-centred on the day | **5.0** | 0.8 | 87% |
+| 2 mouth electrodes, MiniRocket, word prediction, re-centred on the day | **8.3** | 4.7 | 100% |
+| 2 mouth electrodes, MiniRocket, word prediction, as in the app | **7.3** | 1.1 | 94% |
+| 2 mouth electrodes, word prediction, re-centred on the day | 5.0 | 0.8 | 87% |
 | 2 mouth electrodes, letters only | 4.1 | 0.7 | 82% |
 | 2 mouth electrodes, word prediction, decoder not re-centred | 3.5 | 0.1 | 72% |
 | 128-channel EEG cap, word prediction, re-centred | 0.6 | 0.0 | 12% |
