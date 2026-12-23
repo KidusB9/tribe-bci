@@ -86,7 +86,7 @@ What this means:
 
 - **A stronger decoder from open-source time-series research.** MiniRocket, from the aeon library, keeps when the muscles fire rather than only how strongly. On the same two electrodes it lifts spoken words from 86.0% to 95.2%, better for all 10 people, and nearly doubles phrases per minute. See [MINIROCKET.md](docs/MINIROCKET.md).
 - **The most useful result so far comes from face muscles, not the brain.** Two stick-on electrodes beside the mouth decode spoken words far better than a full EEG cap. This could help people who have lost their voice but can still move their mouth, such as after a laryngectomy or with dysarthria. It has not yet been tested on mouthed or silent words.
-- **Imagined speech is not decoded yet.** No model in this repository, neural networks included, decodes imagined words reliably from EEG, so nothing here helps people who cannot move their face at all.
+- **Imagined speech is not decoded yet.** No model in this repository decodes imagined words reliably from EEG: not the classical models, not neural networks, and not LaBraM, an EEG model pretrained on about 2,500 hours of recordings (26.5%, see [FOUNDATION_MODELS.md](docs/FOUNDATION_MODELS.md)). Nothing here helps people who cannot move their face at all yet.
 - **Beyond fixed phrases.** Spelling mode writes any message from the same four words at about one and a half words a minute, and a new person can start before calibrating, at 64.6%, from other people's recordings.
 - **Calibration is short and the hardware is inexpensive.** About 5 minutes of calibration over two sittings gives 85.6%, and a board sampling at 200 Hz loses nothing.
 
@@ -139,6 +139,7 @@ python -m reverse_bci.speller.yesno --data /path/to/ds003626
 python -m reverse_bci.speller.spell_replay --data /path/to/ds003626 --jobs 4
 python -m reverse_bci.experiments.transfer --data /path/to/ds003626
 python -m reverse_bci.experiments.minirocket --data /path/to/ds003626 --jobs 4
+python -m reverse_bci.experiments.labram --data /path/to/ds003626 --weights labram-base.pth
 python -m reverse_bci.experiments.usefulness --data /path/to/ds003626 \
     --condition pronounced --jobs 4
 python -m reverse_bci.benchmark_clinical --data /path/to/ds003626 \
@@ -256,6 +257,7 @@ uvicorn start:app --host 0.0.0.0 --port $PORT
 | [SPELLER.md](docs/SPELLER.md) | The phrase board, daily warm-up and learning during use |
 | [SPELLING.md](docs/SPELLING.md) | Spelling any message with four words, and how fast it is |
 | [MINIROCKET.md](docs/MINIROCKET.md) | The MiniRocket decoder, what it changes, and the other open-source tools tried |
+| [FOUNDATION_MODELS.md](docs/FOUNDATION_MODELS.md) | A pretrained EEG model (LaBraM) on imagined speech |
 | [LIVE_TEST.md](docs/LIVE_TEST.md) | Protocol for a first live test |
 | [CHISCO.md](docs/CHISCO.md) | Leakage check on a second dataset |
 | [EARLIER_RESULTS.md](docs/EARLIER_RESULTS.md) | Results from before the evaluation fixes, kept for the record |

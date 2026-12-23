@@ -47,6 +47,8 @@ All numbers below come from
   p = 0.010 across people, but not significant once corrected for the
   number of tests run. The filter-bank LDA scores 24.9%.
 - No frequency band or electrode group lifts it above 26.7%.
+- A pretrained EEG foundation model does not help either: LaBraM scores
+  26.5% frozen and 23.9% fine-tuned (see [FOUNDATION_MODELS.md](FOUNDATION_MODELS.md)).
 - The selector never reaches positive utility, for any person or setting.
 - The personal yes/no is right 50.9% to 52.6% of the time (chance 50%,
   not significant).

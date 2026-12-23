@@ -447,7 +447,7 @@ pre.cite { font-family: var(--mono); font-size: 12.5px; background: #fff; border
     <div class="section-head">
       <div class="eyebrow">Open problem</div>
       <h2>Imagined speech from EEG is not solved</h2>
-      <p class="lede">The long-term goal is to help people who cannot move at all. With recording days held out, no model, neural networks included, decodes imagined words reliably. We report that plainly rather than tune toward a better-looking number.</p>
+      <p class="lede">The long-term goal is to help people who cannot move at all. With recording days held out, no model decodes imagined words reliably: not neural networks, and not an EEG model pretrained on thousands of hours of recordings. We report that plainly rather than tune toward a better-looking number.</p>
     </div>
     <table class="bench">
       <thead><tr><th>Model, imagined speech, 4 words</th><th>Accuracy on a new day</th><th>95% CI</th><th>People above chance</th><th>Wilcoxon p</th></tr></thead>
@@ -458,6 +458,7 @@ pre.cite { font-family: var(--mono); font-size: 12.5px; background: #fff; border
         <tr><td>Riemannian tangent space</td><td class="num"><b>27.3%</b></td><td class="num">25.5 to 29.1</td><td class="num">7 / 10</td><td class="num">0.031</td></tr>
         <tr><td>EEGNet</td><td class="num">25.8%</td><td class="num">23.9 to 27.6</td><td class="num">7 / 10</td><td class="num">0.13</td></tr>
         <tr><td>ShallowConvNet</td><td class="num">26.3%</td><td class="num">25.4 to 27.0</td><td class="num">8 / 10</td><td class="num">0.014</td></tr>
+        <tr><td>LaBraM, pretrained on 2,500 hours of EEG</td><td class="num">26.5%</td><td class="num"></td><td class="num">6 / 10</td><td class="num">0.25</td></tr>
       </tbody>
     </table>
     <p class="footnote">Chance is 25%. 2,236 trials from 10 people. No result survives correction for the number of tests. The same pipeline finds 35.2% to 38.9% on spoken words, so it detects signal when it is present.</p>
