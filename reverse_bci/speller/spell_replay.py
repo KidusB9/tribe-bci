@@ -26,6 +26,7 @@ import numpy as np
 
 from reverse_bci.selector import EvidenceAccumulator
 from reverse_bci.speller.decoder import AdaptiveDecoder
+from reverse_bci.speller.rocket import DECODERS, for_day, replay_features
 from reverse_bci.speller.spelling import spell
 
 SENTENCES = [
@@ -59,20 +60,22 @@ def decider(F, y, rng, decoder, threshold=0.9, max_attempts=6):
 
 
 def replay_person(F, y, ses, *, completion=True, recentre=True, seed=0, sentences=SENTENCES,
-                  max_minutes=10.0):
+                  max_minutes=10.0, factory=None):
     rng = np.random.default_rng(seed)
     rows = []
     for today in np.unique(ses):
         past, now = ses != today, ses == today
-        dec = AdaptiveDecoder().fit(F[past], y[past], ses[past])
+        Fd = np.asarray(for_day(F, today), float)
+        dec = (AdaptiveDecoder(factory=factory) if factory else AdaptiveDecoder()).fit(
+            Fd[past], y[past], ses[past])
         dec.start_day(adapt=recentre)
         if recentre:
             # Re-centre once on the day's attempts, without their labels. The
             # attempts a person makes while spelling are not balanced across
             # the four words, so re-centring on them as they come would bias it.
-            for f in F[now]:
+            for f in Fd[now]:
                 dec.observe(f)
-        decide = decider(F[now], y[now], rng, dec)
+        decide = decider(Fd[now], y[now], rng, dec)
         for s in sentences:
             rows.append(spell(s, decide, completion=completion, max_minutes=max_minutes))
     minutes = sum(r["minutes"] for r in rows)
@@ -83,15 +86,16 @@ def replay_person(F, y, ses, *, completion=True, recentre=True, seed=0, sentence
 
 
 def _job(args):
-    subject, data, condition, sensors, completion, recentre = args
-    from reverse_bci.experiments.usefulness import _load, filterbank_logvar
+    subject, data, condition, sensors, completion, recentre, decoder = args
+    from reverse_bci.experiments.usefulness import _load
     if sensors == "eeg":
         X, y, ses, sfreq, _ = _load(data, subject, condition)
     else:
         X, y, ses, sfreq, ch = _load(data, subject, condition, signals="exg")
         X = X[:, [ch.index("EXG7"), ch.index("EXG8")]]
-    F = filterbank_logvar(X, sfreq)
-    return subject, replay_person(F, y, ses, completion=completion, recentre=recentre, seed=subject)
+    F, factory = replay_features(X, ses, sfreq, decoder)
+    return subject, replay_person(F, y, ses, completion=completion, recentre=recentre, seed=subject,
+                                  factory=factory)
 
 
 def main(argv=None):
@@ -104,17 +108,20 @@ def main(argv=None):
     ap.add_argument("--sensors", default="mouth", choices=["mouth", "eeg"])
     ap.add_argument("--no-completion", action="store_true", help="letters only, no whole-word choices")
     ap.add_argument("--fixed", action="store_true", help="no re-centring on the day")
+    ap.add_argument("--decoder", default="filterbank", choices=DECODERS,
+                    help="filterbank: band power with LDA; minirocket: MiniRocket kernels with ridge")
     ap.add_argument("--jobs", type=int, default=1)
     ap.add_argument("--out")
     a = ap.parse_args(argv)
-    jobs = [(s, a.data, a.condition, a.sensors, not a.no_completion, not a.fixed) for s in a.subjects]
+    jobs = [(s, a.data, a.condition, a.sensors, not a.no_completion, not a.fixed, a.decoder)
+            for s in a.subjects]
     with ProcessPoolExecutor(a.jobs) as ex:
         people = {str(s): r for s, r in ex.map(_job, jobs)}
     cpm = np.array([r["chars_per_minute"] for r in people.values()])
     fin = np.array([r["sentences_finished"] for r in people.values()])
     text = (f"Free spelling, {a.condition}, {a.sensors}, "
             f"{'with' if not a.no_completion else 'without'} word completion, "
-            f"{'fixed decoder' if a.fixed else 're-centred on the day'}: "
+            f"{'fixed decoder' if a.fixed else 're-centred on the day'}, {a.decoder}: "
             f"{cpm.mean():.1f} correct characters per minute (lowest person {cpm.min():.1f}, "
             f"about {cpm.mean() / 5:.1f} words per minute); {fin.mean():.0%} of sentences finished "
             f"within 10 minutes")

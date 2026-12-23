@@ -176,14 +176,15 @@ def calibration(t, mode):
 
 
 def yes_no(t, mode):
-    d = load("results/speller/yes_no.json")["people"]
+    d = load("results/speller/yes_no_minirocket.json")["people"]
     people = sorted(d, key=int)
     acc = np.array([d[q]["right"] for q in people])
     att = np.mean([d[q]["attempts per answer"] for q in people])
     W, H = 760, 340
     s = Svg(W, H, t)
     s.header(f"Yes / no answers were right {pct(acc.mean())} of the time",
-             f"Spoken words, 2 mouth electrodes, each recording day replayed live. {att:.2f} attempts per answer.")
+             f"Spoken words, 2 mouth electrodes, MiniRocket, each recording day replayed live. "
+             f"{att:.2f} attempts per answer.")
     x0, x1, top, bottom = 70, W - 100, 100, H - 50
     Y = lambda v: bottom - (bottom - top) * v  # noqa: E731
     for v in (0, 0.25, 0.5, 0.75, 1.0):
@@ -209,27 +210,57 @@ def phrases(t, mode):
 
     def m(r, k):
         return float(np.mean([r[q][k]["phrases_per_minute"] for q in r]))
+    rocket = load("results/speller/pronounced_mouth_minirocket.json")["results"]
     rows = [("128-channel EEG cap", m(eeg, "fixed"), m(eeg, "warm-up + learning")),
-            ("2 mouth electrodes", m(mouth, "fixed"), m(mouth, "warm-up + learning"))]
-    W, H = 760, 290
+            ("2 mouth electrodes", m(mouth, "fixed"), m(mouth, "warm-up + learning")),
+            ("Same, MiniRocket", m(rocket, "fixed"), None)]
+    W, H = 760, 350
     s = Svg(W, H, t)
-    s.header("The phrase board is 13 times faster on two mouth electrodes",
+    s.header(f"The phrase board is {m(rocket, 'fixed') / m(eeg, 'fixed'):.0f} times faster on two mouth "
+             "electrodes",
              "Right phrases per minute on replayed recording days, average of 10 people. Warm-up minute not counted.")
     s.legend(24, 84, [("Decoder from earlier days", t["s1"]), ("Plus daily warm-up and learning", t["s2"])])
     x0, x1, top, bottom = 200, W - 80, 104, H - 44
-    vmax = 3.0
+    vmax = 4.0
     X = lambda v: x0 + (x1 - x0) * v / vmax  # noqa: E731
-    for v in (0, 1, 2, 3):
+    for v in (0, 1, 2, 3, 4):
         s.line(X(v), top, X(v), bottom, t["grid"] if v else t["axis"])
         s.text(X(v), bottom + 18, f"{v}", 12, t["ink2"], anchor="middle")
     y = top + 14
     for label, a, b in rows:
         s.text(24, y + 22, label, 13)
         for v, color, dy in ((a, t["s1"], 0), (b, t["s2"], 26)):
+            if v is None:
+                continue
             s.hbar(X(0), y + dy, X(v) - X(0), 22, color)
             s.text(X(v) + 8, y + dy + 15, f"{v:.2f}", 12.5, weight=600)
         y += 70
     s.save("phrases_per_minute", mode)
+
+
+def minirocket(t, mode):
+    d = load("results/muscle/minirocket.json")["pronounced"]["people"]
+    people = sorted(d, key=int)
+    old = np.array([d[q]["filterbank"] for q in people])
+    new = np.array([d[q]["minirocket"] for q in people])
+    W, H = 760, 400
+    s = Svg(W, H, t)
+    s.header(f"MiniRocket reads the same two electrodes better: {pct(old.mean())} to {pct(new.mean())}",
+             "Which of 4 spoken words, on a recording day the decoder never saw. Each row is one person.")
+    s.legend(24, 84, [("Band power, LDA", t["s2"]), ("MiniRocket, ridge", t["s1"])])
+    x0, x1, top, bottom = 110, W - 40, 110, H - 44
+    X = lambda v: x0 + (x1 - x0) * (v - 0.5) / 0.5  # noqa: E731
+    for v in (0.5, 0.6, 0.7, 0.8, 0.9, 1.0):
+        s.line(X(v), top - 6, X(v), bottom, t["grid"])
+        s.text(X(v), bottom + 18, f"{v:.0%}", 12, t["ink2"], anchor="middle")
+    step = (bottom - top) / len(people)
+    for i, (q, a, b) in enumerate(zip(people, old, new)):
+        y = top + step * (i + 0.5)
+        s.text(24, y + 4, f"Person {q}", 12, t["ink2"])
+        s.line(X(a), y, X(b), y, t["axis"], 2)
+        s.dot(X(a), y, t["s2"])
+        s.dot(X(b), y, t["s1"])
+    s.save("minirocket", mode)
 
 
 def pipeline(t, mode):
@@ -266,7 +297,7 @@ def pipeline(t, mode):
 
 def main():
     for mode, t in THEMES.items():
-        for fig in (sensors, calibration, yes_no, phrases, pipeline):
+        for fig in (sensors, calibration, yes_no, phrases, minirocket, pipeline):
             fig(t, mode)
     print("wrote", sorted(p.name for p in OUT.glob("*.svg")))
 

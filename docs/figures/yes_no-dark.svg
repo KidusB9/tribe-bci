@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="760" height="340" viewBox="0 0 760 340" font-family="system-ui, -apple-system, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif" role="img">
 <rect x="0.5" y="0.5" width="759" height="339" rx="10" fill="#191919" stroke="#30363d"/>
-<text x="24.0" y="34.0" font-size="16" font-weight="600" fill="#efefef" text-anchor="start" dominant-baseline="auto">Yes / no answers were right 97.1% of the time</text>
-<text x="24.0" y="55.0" font-size="12.5" font-weight="400" fill="#9c9c9c" text-anchor="start" dominant-baseline="auto">Spoken words, 2 mouth electrodes, each recording day replayed live. 1.03 attempts per answer.</text>
+<text x="24.0" y="34.0" font-size="16" font-weight="600" fill="#efefef" text-anchor="start" dominant-baseline="auto">Yes / no answers were right 99.0% of the time</text>
+<text x="24.0" y="55.0" font-size="12.5" font-weight="400" fill="#9c9c9c" text-anchor="start" dominant-baseline="auto">Spoken words, 2 mouth electrodes, MiniRocket, each recording day replayed live. 1.02 attempts per answer.</text>
 <line x1="70.0" y1="290.0" x2="660.0" y2="290.0" stroke="#474747" stroke-width="1" stroke-linecap="butt"/>
 <text x="60.0" y="294.0" font-size="12" font-weight="400" fill="#9c9c9c" text-anchor="end" dominant-baseline="auto">0%</text>
 <line x1="70.0" y1="242.5" x2="660.0" y2="242.5" stroke="#303030" stroke-width="1" stroke-linecap="butt"/>
@@ -12,27 +12,27 @@
 <text x="60.0" y="151.5" font-size="12" font-weight="400" fill="#9c9c9c" text-anchor="end" dominant-baseline="auto">75%</text>
 <line x1="70.0" y1="100.0" x2="660.0" y2="100.0" stroke="#303030" stroke-width="1" stroke-linecap="butt"/>
 <text x="60.0" y="104.0" font-size="12" font-weight="400" fill="#9c9c9c" text-anchor="end" dominant-baseline="auto">100%</text>
-<path d="M87.5,290.0 V111.6 Q87.5,107.6 91.5,107.6 H107.5 Q111.5,107.6 111.5,111.6 V290.0 Z" fill="#338ced"/>
+<path d="M87.5,290.0 V108.0 Q87.5,104.0 91.5,104.0 H107.5 Q111.5,104.0 111.5,108.0 V290.0 Z" fill="#338ced"/>
 <text x="99.5" y="310.0" font-size="11.5" font-weight="400" fill="#9c9c9c" text-anchor="middle" dominant-baseline="auto">Person 1</text>
 <path d="M146.5,290.0 V104.0 Q146.5,100.0 150.5,100.0 H166.5 Q170.5,100.0 170.5,104.0 V290.0 Z" fill="#338ced"/>
 <text x="158.5" y="310.0" font-size="11.5" font-weight="400" fill="#9c9c9c" text-anchor="middle" dominant-baseline="auto">Person 2</text>
-<path d="M205.5,290.0 V111.8 Q205.5,107.8 209.5,107.8 H225.5 Q229.5,107.8 229.5,111.8 V290.0 Z" fill="#338ced"/>
+<path d="M205.5,290.0 V104.0 Q205.5,100.0 209.5,100.0 H225.5 Q229.5,100.0 229.5,104.0 V290.0 Z" fill="#338ced"/>
 <text x="217.5" y="310.0" font-size="11.5" font-weight="400" fill="#9c9c9c" text-anchor="middle" dominant-baseline="auto">Person 3</text>
-<path d="M264.5,290.0 V107.3 Q264.5,103.3 268.5,103.3 H284.5 Q288.5,103.3 288.5,107.3 V290.0 Z" fill="#338ced"/>
+<path d="M264.5,290.0 V104.0 Q264.5,100.0 268.5,100.0 H284.5 Q288.5,100.0 288.5,104.0 V290.0 Z" fill="#338ced"/>
 <text x="276.5" y="310.0" font-size="11.5" font-weight="400" fill="#9c9c9c" text-anchor="middle" dominant-baseline="auto">Person 4</text>
-<path d="M323.5,290.0 V114.2 Q323.5,110.2 327.5,110.2 H343.5 Q347.5,110.2 347.5,114.2 V290.0 Z" fill="#338ced"/>
+<path d="M323.5,290.0 V104.0 Q323.5,100.0 327.5,100.0 H343.5 Q347.5,100.0 347.5,104.0 V290.0 Z" fill="#338ced"/>
 <text x="335.5" y="310.0" font-size="11.5" font-weight="400" fill="#9c9c9c" text-anchor="middle" dominant-baseline="auto">Person 5</text>
-<path d="M382.5,290.0 V107.7 Q382.5,103.7 386.5,103.7 H402.5 Q406.5,103.7 406.5,107.7 V290.0 Z" fill="#338ced"/>
+<path d="M382.5,290.0 V104.0 Q382.5,100.0 386.5,100.0 H402.5 Q406.5,100.0 406.5,104.0 V290.0 Z" fill="#338ced"/>
 <text x="394.5" y="310.0" font-size="11.5" font-weight="400" fill="#9c9c9c" text-anchor="middle" dominant-baseline="auto">Person 6</text>
 <path d="M441.5,290.0 V104.0 Q441.5,100.0 445.5,100.0 H461.5 Q465.5,100.0 465.5,104.0 V290.0 Z" fill="#338ced"/>
 <text x="453.5" y="310.0" font-size="11.5" font-weight="400" fill="#9c9c9c" text-anchor="middle" dominant-baseline="auto">Person 7</text>
-<path d="M500.5,290.0 V104.0 Q500.5,100.0 504.5,100.0 H520.5 Q524.5,100.0 524.5,104.0 V290.0 Z" fill="#338ced"/>
+<path d="M500.5,290.0 V116.1 Q500.5,112.1 504.5,112.1 H520.5 Q524.5,112.1 524.5,116.1 V290.0 Z" fill="#338ced"/>
 <text x="512.5" y="310.0" font-size="11.5" font-weight="400" fill="#9c9c9c" text-anchor="middle" dominant-baseline="auto">Person 8</text>
+<text x="512.5" y="104.1" font-size="12" font-weight="600" fill="#efefef" text-anchor="middle" dominant-baseline="auto">Lowest 93.6%</text>
 <path d="M559.5,290.0 V104.0 Q559.5,100.0 563.5,100.0 H579.5 Q583.5,100.0 583.5,104.0 V290.0 Z" fill="#338ced"/>
 <text x="571.5" y="310.0" font-size="11.5" font-weight="400" fill="#9c9c9c" text-anchor="middle" dominant-baseline="auto">Person 9</text>
-<path d="M618.5,290.0 V126.9 Q618.5,122.9 622.5,122.9 H638.5 Q642.5,122.9 642.5,126.9 V290.0 Z" fill="#338ced"/>
+<path d="M618.5,290.0 V107.3 Q618.5,103.3 622.5,103.3 H638.5 Q642.5,103.3 642.5,107.3 V290.0 Z" fill="#338ced"/>
 <text x="630.5" y="310.0" font-size="11.5" font-weight="400" fill="#9c9c9c" text-anchor="middle" dominant-baseline="auto">Person 10</text>
-<text x="630.5" y="114.9" font-size="12" font-weight="600" fill="#efefef" text-anchor="middle" dominant-baseline="auto">Lowest 87.9%</text>
 <line x1="70.0" y1="195.0" x2="660.0" y2="195.0" stroke="#9c9c9c" stroke-width="1.5" stroke-linecap="butt" stroke-dasharray="6 4"/>
 <text x="668.0" y="199.0" font-size="11.5" font-weight="400" fill="#9c9c9c" text-anchor="start" dominant-baseline="auto">Chance 50%</text>
 </svg>

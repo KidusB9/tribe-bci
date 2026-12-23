@@ -226,26 +226,84 @@ def features(epoch: np.ndarray, sfreq: float, mains: float | None = None) -> np.
     return filterbank_logvar(remove_mains(epoch, sfreq, mains)[None], sfreq, bands)[0]
 
 
+def fixed_length(epoch: np.ndarray, n: int) -> np.ndarray:
+    """Crop or edge-pad an epoch (channels, samples) to ``n`` samples."""
+    epoch = np.asarray(epoch, float)
+    if epoch.shape[-1] >= n:
+        return epoch[..., :n]
+    return np.pad(epoch, [(0, 0)] * (epoch.ndim - 1) + [(0, n - epoch.shape[-1])], mode="edge")
+
+
+class Featurizer:
+    """Turns raw attempts into the features a decoder reads.
+
+    ``filterbank`` is band power per electrode, read with shrinkage LDA.
+    ``minirocket`` is MiniRocket kernels fitted on the person's own recorded
+    attempts (signals only), read with a ridge classifier; it needs the raw
+    attempts that profiles keep from this version on.
+    """
+
+    def __init__(self, kind: str, sfreq: float, mains: float | None = None):
+        if kind not in ("filterbank", "minirocket"):
+            raise ValueError(f"unknown decoder {kind!r}")
+        self.kind, self.sfreq, self.mains = kind, float(sfreq), mains
+        self.n = int(3.5 * sfreq) - int(0.5 * sfreq)
+        self.rocket = None
+
+    @property
+    def factory(self):
+        from .decoder import _lda
+        from .rocket import ridge_proba
+        return ridge_proba if self.kind == "minirocket" else _lda
+
+    def _clean(self, X):
+        return np.stack([remove_mains(fixed_length(x, self.n), self.sfreq, self.mains) for x in X])
+
+    def fit(self, X) -> "Featurizer":
+        if self.kind == "minirocket":
+            from .rocket import RocketFeatures
+            if len(X) == 0:
+                raise SystemExit("This profile keeps no raw attempts, which MiniRocket needs. "
+                                 "Record calibration days again, or use --decoder filterbank.")
+            self.rocket = RocketFeatures(self.sfreq).fit(self._clean(X))
+        return self
+
+    def many(self, X) -> np.ndarray:
+        if self.kind == "minirocket":
+            return self.rocket.transform(self._clean(X))
+        return np.array([features(fixed_length(x, self.n), self.sfreq, self.mains) for x in X])
+
+    def __call__(self, epoch) -> np.ndarray:
+        return self.many(np.asarray(epoch)[None])[0]
+
+
 def _features(rec: Recorder, epoch: np.ndarray) -> np.ndarray:
     return features(epoch, rec.sfreq, getattr(rec, "mains", None))
 
 
-def _cued(rec, word_index, prompt=print):
+def _cued_epoch(rec, word_index, prompt=print):
     prompt(f"\n   Get ready... then attempt: {WORDS[word_index]}")
     time.sleep(1.5)
     prompt("   Now")
-    return _features(rec, rec.epoch())
+    return rec.epoch()
+
+
+def _cued(rec, word_index, prompt=print):
+    return _features(rec, _cued_epoch(rec, word_index, prompt))
 
 
 def _load_profile(path):
+    """Features, labels, days and raw attempts (empty for profiles made before raw attempts were kept)."""
     if not Path(path).exists():
-        return np.zeros((0, 0)), np.zeros(0, int), np.zeros(0, int)
+        return np.zeros((0, 0)), np.zeros(0, int), np.zeros(0, int), np.zeros((0, 0, 0))
     d = np.load(path)
-    return d["F"], d["y"], d["day"]
+    X = d["X"] if "X" in d.files else np.zeros((0, 0, 0))
+    return d["F"], d["y"], d["day"], X
 
 
-def _save_profile(path, F, y, day):
-    np.savez(path, F=np.asarray(F), y=np.asarray(y), day=np.asarray(day))
+def _save_profile(path, F, y, day, X=None):
+    extra = {} if X is None or len(X) == 0 else {"X": np.asarray(X, np.float32)}
+    np.savez(path, F=np.asarray(F), y=np.asarray(y), day=np.asarray(day), **extra)
 
 
 def _csv_logger(path):
@@ -317,62 +375,81 @@ def run_headset(a):
             headset.stop_streaming()
             headset.disconnect()
         return
-    F, y, day = _load_profile(a.profile)
+    F, y, day, X = _load_profile(a.profile)
     today = int(day.max()) + 1 if len(day) else 1
-    new_F, new_y = [], []
+    new_F, new_y, new_X = [], [], []
+    feat = None
+
+    def record(epoch, label):
+        new_X.append(fixed_length(epoch, int(3.5 * rec.sfreq) - int(0.5 * rec.sfreq)))
+        new_F.append(_features(rec, new_X[-1]))
+        new_y.append(int(label))
     try:
         if a.mode == "calibrate":
             order = np.random.default_rng().permutation(np.repeat(np.arange(4), a.per_word))
             for k in order:
-                new_F.append(_cued(rec, int(k)))
-                new_y.append(int(k))
+                record(_cued_epoch(rec, int(k)), k)
             print(f"Recorded {len(order)} attempts for day {today}.")
             return
         if len(np.unique(day)) < 2:
             raise SystemExit("Record at least two calibration days first (calibrate, on different days).")
+        feat = Featurizer(a.decoder, rec.sfreq, a.mains)
+        if a.decoder == "minirocket":
+            if len(X) != len(y):
+                raise SystemExit("Some calibration in this profile was saved without raw attempts, "
+                                 "which MiniRocket needs. Record two calibration days again, "
+                                 "or use --decoder filterbank.")
+            feat.fit(X)
+            F = feat.many(X)
         if a.mode == "yesno":
-            run_yes_no_mode(a, rec, F, y, day)
+            run_yes_no_mode(a, rec, F, y, day, feat)
             return
         if a.mode == "spell":
-            run_spell_mode(a, rec, F, y, day)
+            run_spell_mode(a, rec, F, y, day, feat)
             return
-        dec = AdaptiveDecoder().fit(F, y, day)
+        dec = AdaptiveDecoder(factory=feat.factory).fit(F, y, day)
         dec.start_day(adapt=not a.no_adapt)
+        warm = 0 if a.no_adapt or a.decoder == "minirocket" else a.warm_up
         if a.no_adapt:
             print("Fixed decoder: no warm-up and no learning today.")
-        else:
-            print(f"Warm-up: {a.warm_up} cued attempts.")
-        for k in ([] if a.no_adapt else np.random.default_rng().permutation(np.arange(a.warm_up) % 4)):
-            f = _cued(rec, int(k))
-            dec.learn(f, int(k), seen=False)
-            new_F.append(f)
-            new_y.append(int(k))
+        elif warm:
+            print(f"Warm-up: {warm} cued attempts.")
+        for k in np.random.default_rng().permutation(np.arange(warm) % 4):
+            e = _cued_epoch(rec, int(k))
+            record(e, k)
+            dec.learn(feat(e), int(k), seen=False)
+        last = {}
 
         def next_features(session):
             input("\n   Press Enter, then attempt your word (Ctrl+C to stop). ")
-            return _features(rec, rec.epoch())
+            last["epoch"] = rec.epoch()
+            return feat(last["epoch"])
 
         def keep(f, label):
-            new_F.append(f)
-            new_y.append(int(label))
+            record(last["epoch"], label)
 
         logger = _csv_logger(a.log) if a.log else None
         run_speller(next_features, dec, Board.from_json(a.board) if a.board else default_board(),
                     threshold=a.threshold, max_attempts=a.max_attempts, on_confirmed=keep,
-                    learn=not a.no_adapt, log=logger)
+                    learn=not a.no_adapt and a.decoder != "minirocket", log=logger)
     except KeyboardInterrupt:
         pass
     finally:
         headset.stop_streaming()
         headset.disconnect()
-        if new_F:
-            F2 = np.concatenate([F, np.array(new_F)]) if len(F) else np.array(new_F)
+        if new_y:
+            nF = np.array(new_F)
+            if len(F) and F.shape[1] != nF.shape[1]:
+                F = np.array([_features(rec, x) for x in X]) if len(X) == len(y) else F
+            F2 = np.concatenate([F, nF]) if len(F) else nF
+            X2 = (np.concatenate([X, np.array(new_X)]) if len(X) == len(y) and len(X)
+                  else np.array(new_X) if not len(y) else None)
             _save_profile(a.profile, F2, np.concatenate([y, new_y]).astype(int),
-                          np.concatenate([day, [today] * len(new_y)]).astype(int))
+                          np.concatenate([day, [today] * len(new_y)]).astype(int), X2)
             print(f"Saved {len(new_y)} labeled attempts to {a.profile}.")
 
 
-def choose_yes_no(F, y, day, yes_word=None, no_word=None):
+def choose_yes_no(F, y, day, yes_word=None, no_word=None, factory=None):
     """The two words to use, picked from calibration unless given."""
     from .yesno import pick_pair
     from .board import DIRECTIONS
@@ -382,29 +459,33 @@ def choose_yes_no(F, y, day, yes_word=None, no_word=None):
         if yes_word == no_word:
             raise SystemExit("--yes-word and --no-word must differ.")
         return DIRECTIONS.index(yes_word), DIRECTIONS.index(no_word), None
-    (w1, w2), score = pick_pair(F, y, day)
+    (w1, w2), score = pick_pair(F, y, day, factory)
     return w1, w2, score
 
 
-def run_yes_no_mode(a, rec, F, y, day):
+def run_yes_no_mode(a, rec, F, y, day, feat=None):
     from .yesno import YesNoDecoder, ask
-    yes, no, score = choose_yes_no(F, y, day, a.yes_word, a.no_word)
-    dec = YesNoDecoder(yes, no).fit(F, y)
+    factory = feat.factory if feat else None
+    yes, no, score = choose_yes_no(F, y, day, a.yes_word, a.no_word, factory)
+    dec = YesNoDecoder(yes, no, factory).fit(F, y)
     if score is not None:
         print(f"Best pair on your calibration days: told apart {score:.0%} of the time.")
     print(dec.instructions())
     while True:
         input("\n   Ask your question, then press Enter (Ctrl+C to stop). ")
-        ask(lambda: _features(rec, rec.epoch()), dec, threshold=a.threshold,
+        ask(lambda: (feat or (lambda e: _features(rec, e)))(rec.epoch()), dec, threshold=a.threshold,
             max_attempts=a.max_attempts, show=print)
 
 
-def run_spell_mode(a, rec, F, y, day):
+def run_spell_mode(a, rec, F, y, day, feat=None):
     """Spell any message: up, down and right pick a group of letters, left goes back."""
     from reverse_bci.selector import EvidenceAccumulator
     from .spelling import Spelling
-    dec = AdaptiveDecoder().fit(F, y, day)
-    dec.start_day(adapt=not a.no_adapt)
+    dec = (AdaptiveDecoder(factory=feat.factory) if feat else AdaptiveDecoder()).fit(F, y, day)
+    # MiniRocket is used as it comes from the earlier days: re-centring it on
+    # today's first, unbalanced attempts made it worse in replay.
+    adapt = not a.no_adapt and not (feat and feat.kind == "minirocket")
+    dec.start_day(adapt=adapt)
     board = Spelling()
     acc = EvidenceAccumulator(4, a.threshold, a.max_attempts, "abstain")
     names = {0: "UP", 1: "DOWN", 2: "RIGHT", 3: "LEFT"}
@@ -413,8 +494,9 @@ def run_spell_mode(a, rec, F, y, day):
         for d, lab in board.options().items():
             print(f"   {names[d]:>5}: {lab}")
         input("   Press Enter, then attempt your word (Ctrl+C to stop). ")
-        f = _features(rec, rec.epoch())
-        if not a.no_adapt:
+        e = rec.epoch()
+        f = feat(e) if feat else _features(rec, e)
+        if adapt:
             dec.observe(f)
         choice = acc.update(dec.predict_proba(f))
         if choice is None:
@@ -458,6 +540,9 @@ def main():
     h.add_argument("--mains", type=float, default=None, choices=[50.0, 60.0],
                    help="notch out mains hum at 50 or 60 Hz (use the same value every day)")
     h.add_argument("--profile", default=None, help="file that keeps this person's labeled days")
+    h.add_argument("--decoder", default="minirocket", choices=["filterbank", "minirocket"],
+                   help="minirocket (default): MiniRocket kernels, 96.9%% on new days in replay, "
+                        "needs raw calibration attempts; filterbank: band power with LDA")
     h.add_argument("mode", choices=["check", "calibrate", "use", "yesno", "spell"])
     h.add_argument("--yes-word", default=None, choices=["up", "down", "right", "left"],
                    help="word for Yes in yesno mode (default: the best pair from calibration)")
