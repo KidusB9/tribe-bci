@@ -88,7 +88,8 @@ What this means:
 - **The most useful result so far comes from face muscles, not the brain.** Two stick-on electrodes beside the mouth decode spoken words far better than a full EEG cap. This could help people who have lost their voice but can still move their mouth, such as after a laryngectomy or with dysarthria. It has not yet been tested on mouthed or silent words.
 - **Imagined speech is not decoded yet.** No model in this repository decodes imagined words reliably from EEG: not the classical models, not neural networks, and not LaBraM, an EEG model pretrained on about 2,500 hours of recordings (26.5%, see [FOUNDATION_MODELS.md](docs/FOUNDATION_MODELS.md)). Nothing here helps people who cannot move their face at all yet.
 - **Beyond fixed phrases.** Spelling mode writes any message from the same four words at about one and a half words a minute, and a new person can start before calibrating, at 64.6%, from other people's recordings.
-- **Calibration is short and the hardware is inexpensive.** About 5 minutes of calibration over two sittings gives 85.6%, and a board sampling at 200 Hz loses nothing.
+- **Even one electrode works.** With MiniRocket, the single electrode under the chin reads spoken words at 92.8%, and a board sampling at 100 Hz loses nothing, so the cheapest single-channel muscle sensors become an option to test.
+- **Calibration is short and the hardware is inexpensive.** About 5 minutes of calibration over two sittings gives 94.6% with MiniRocket (85.6% with band power).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/figures/calibration-dark.svg">

@@ -66,9 +66,41 @@ days.
   with band power on the same two electrodes (p = 0.51).
 - **Starting without calibration** improved from 64.6% to 69.2% on average,
   but only for 6 of 10 people (p = 0.38), so other people's recordings are
-  still only a stopgap.
+  still only a stopgap. See below for what helps a little.
 - Everything here is replayed recorded data from people speaking aloud with
   healthy muscles. Mouthed and weak speech still have to be tested live.
+
+## Cheaper hardware
+
+Because MiniRocket reads the timing of a single signal well, the hardware can
+be simpler. Spoken words, each day held out:
+
+| Setup | MiniRocket | Band power |
+|:--|--:|--:|
+| 2 electrodes, 256 Hz | **95.2%** (lowest 79.0%) | 86.0% (lowest 73.0%) |
+| Only the electrode under the chin (EXG8) | **92.8%** (lowest 72.0%) | 76.6% |
+| Only the electrode beside the lower lip (EXG7) | **90.7%** (lowest 71.3%) | 75.9% |
+| 2 electrodes, board sampling at 125 Hz | 95.1% | |
+| 2 electrodes, board sampling at 100 Hz | 95.1% | |
+
+**One electrode with MiniRocket beats two with band power.** A board that
+samples at 100 Hz loses nothing, which opens up the cheapest single-channel
+muscle sensors. None of this has been tested with a real low-cost board yet.
+
+## Starting a new person without calibration
+
+A new person decoded only from the other nine people's recordings scores
+69.2% with MiniRocket (lowest 38.3%). Lining up each person's signals first
+(Euclidean alignment) did not help: 65.3% with band power, 67.2% with
+MiniRocket.
+
+Self-training helps a little: the model guesses the words of the new
+person's own attempts, without labels, and learns again from the half it is
+surest about, twice over. That raises the average to **76.8%**, better for
+8 of 10 people (p = 0.037), but the lowest person falls from 38.3% to 35.8%,
+because the model can learn its own mistakes. Two attempts per word of the
+person's own data are still worth more (82.8%), so the app keeps asking for
+calibration.
 
 ## Other open-source tools we tried
 
@@ -79,6 +111,8 @@ days.
 | pyRiemann tangent space on time-delay embedded signals | 86.8% | No |
 | MiniRocket on log envelopes instead of raw signals | 94.4% | No, raw is as good |
 | wordfreq's 10,000-word English list for spelling | about 2% fewer choices on new sentences | No, too small a gain for a new dependency |
+| Euclidean alignment across people, without calibration | 65.3% to 67.2% against 64.6% to 69.2% | No |
+| LaBraM, a pretrained EEG model, on imagined speech | 26.5% | No, see [FOUNDATION_MODELS.md](FOUNDATION_MODELS.md) |
 
 ## Reproduce
 
@@ -86,6 +120,10 @@ days.
 pip install aeon
 python -m reverse_bci.experiments.minirocket --data /path/to/ds003626 --jobs 4 \
     --out results/muscle/minirocket.json
+python -m reverse_bci.experiments.minirocket --data /path/to/ds003626 --analysis hardware \
+    --jobs 4 --out results/muscle/minirocket_hardware.json
+python -m reverse_bci.experiments.minirocket --data /path/to/ds003626 \
+    --analysis no-calibration --out results/muscle/minirocket_no_calibration.json
 python -m reverse_bci.speller.yesno --data /path/to/ds003626 --decoder minirocket \
     --out results/speller/yes_no_minirocket.json
 python -m reverse_bci.speller.replay --data /path/to/ds003626 --sensors mouth \

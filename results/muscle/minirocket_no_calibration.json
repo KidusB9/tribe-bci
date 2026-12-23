@@ -1,0 +1,45 @@
+{
+ "people": {
+  "1": {
+   "others only": 0.91,
+   "others, then self-training": 0.93
+  },
+  "2": {
+   "others only": 0.7,
+   "others, then self-training": 0.875
+  },
+  "3": {
+   "others only": 0.87,
+   "others, then self-training": 0.99
+  },
+  "4": {
+   "others only": 0.8083333333333333,
+   "others, then self-training": 0.8916666666666667
+  },
+  "5": {
+   "others only": 0.525,
+   "others, then self-training": 0.6916666666666667
+  },
+  "6": {
+   "others only": 0.5462962962962963,
+   "others, then self-training": 0.5648148148148148
+  },
+  "7": {
+   "others only": 0.85,
+   "others, then self-training": 1.0
+  },
+  "8": {
+   "others only": 0.45,
+   "others, then self-training": 0.41
+  },
+  "9": {
+   "others only": 0.875,
+   "others, then self-training": 0.9666666666666667
+  },
+  "10": {
+   "others only": 0.38333333333333336,
+   "others, then self-training": 0.35833333333333334
+  }
+ },
+ "summary": "MiniRocket, no-calibration, spoken words, each day held out (chance 25%)\n  others only                       69.2%  lowest person  38.3%\n  others, then self-training        76.8%  lowest person  35.8%\n  self-training better for 8/10 people, p=0.037"
+}
