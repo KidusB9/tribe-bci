@@ -572,7 +572,7 @@ https://github.com/KidusB9/tribe-bci</pre>
     }
     var out = {}; heap[0].m.forEach(function (e) { out[e[0]] = e[1]; }); return out;
   }
-  function lbl(s) { return s === " " ? "space" : (s[0] === "=" ? s.slice(1) : s); }
+  function lbl(s) { return s === " " ? "space" : (s[0] === "=" ? "\u201c" + s.slice(1) + "\u201d" : s); }
 
   var mode = 'board';
   var path = [];
