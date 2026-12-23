@@ -333,6 +333,9 @@ def run_headset(a):
         if a.mode == "yesno":
             run_yes_no_mode(a, rec, F, y, day)
             return
+        if a.mode == "spell":
+            run_spell_mode(a, rec, F, y, day)
+            return
         dec = AdaptiveDecoder().fit(F, y, day)
         dec.start_day(adapt=not a.no_adapt)
         if a.no_adapt:
@@ -396,6 +399,37 @@ def run_yes_no_mode(a, rec, F, y, day):
             max_attempts=a.max_attempts, show=print)
 
 
+def run_spell_mode(a, rec, F, y, day):
+    """Spell any message: up, down and right pick a group of letters, left goes back."""
+    from reverse_bci.selector import EvidenceAccumulator
+    from .spelling import Spelling
+    dec = AdaptiveDecoder().fit(F, y, day)
+    dec.start_day(adapt=not a.no_adapt)
+    board = Spelling()
+    acc = EvidenceAccumulator(4, a.threshold, a.max_attempts, "abstain")
+    names = {0: "UP", 1: "DOWN", 2: "RIGHT", 3: "LEFT"}
+    while True:
+        print(f"\n   Text: {board.text}_")
+        for d, lab in board.options().items():
+            print(f"   {names[d]:>5}: {lab}")
+        input("   Press Enter, then attempt your word (Ctrl+C to stop). ")
+        f = _features(rec, rec.epoch())
+        if not a.no_adapt:
+            dec.observe(f)
+        choice = acc.update(dec.predict_proba(f))
+        if choice is None:
+            if acc.attempts >= a.max_attempts:
+                acc.reset()
+            print("   Not sure. Please say it again.")
+            continue
+        acc.reset()
+        typed = board.select(int(choice))
+        if typed == " " or (typed or "").startswith("="):
+            words = board.text.split()
+            if words:
+                speak(words[-1])  # say each word as it is finished
+
+
 def main():
     for var in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
         os.environ.setdefault(var, "1")
@@ -424,7 +458,7 @@ def main():
     h.add_argument("--mains", type=float, default=None, choices=[50.0, 60.0],
                    help="notch out mains hum at 50 or 60 Hz (use the same value every day)")
     h.add_argument("--profile", default=None, help="file that keeps this person's labeled days")
-    h.add_argument("mode", choices=["check", "calibrate", "use", "yesno"])
+    h.add_argument("mode", choices=["check", "calibrate", "use", "yesno", "spell"])
     h.add_argument("--yes-word", default=None, choices=["up", "down", "right", "left"],
                    help="word for Yes in yesno mode (default: the best pair from calibration)")
     h.add_argument("--no-word", default=None, choices=["up", "down", "right", "left"], help="word for No in yesno mode")
@@ -434,7 +468,7 @@ def main():
     h.add_argument("--log", default=None, help="CSV file to append every attempt to")
     a = p.parse_args()
     if a.source == "headset" and a.mode != "check" and not a.profile:
-        p.error("--profile is required for calibrate, use and yesno")
+        p.error("--profile is required for calibrate, use, yesno and spell")
     if a.source == "replay":
         s = run_replay(a)
         print("\nResult:", " / ".join(s.spoken) or "nothing said")

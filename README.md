@@ -57,6 +57,8 @@ Every number below holds out whole recording days: the system is trained on two 
 | Which of 4 words a person **says aloud** | 2 electrodes beside the mouth | **86.0%**, every person at 73% or more | [MUSCLE.md](docs/MUSCLE.md) |
 | A **yes / no** answer, spoken | 2 electrodes beside the mouth | **97.1%** of answers right, 1.03 attempts per answer | [FACE_SENSORS.md](docs/FACE_SENSORS.md) |
 | Phrases on the phrase board, spoken | 2 electrodes beside the mouth | **2.06** right phrases per minute (EEG: 0.16) | [MUSCLE.md](docs/MUSCLE.md) |
+| **Any message, spelled** letter by letter with word prediction | 2 electrodes beside the mouth | **5.0** correct characters per minute (EEG: 0.6) | [SPELLING.md](docs/SPELLING.md) |
+| Spoken words with **no calibration**, from other people's recordings | 2 electrodes beside the mouth | 64.6%; 78.8% after 8 of the person's own attempts | [MUSCLE.md](docs/MUSCLE.md#starting-without-calibration) |
 | Which of 4 words a person says aloud | 128-channel EEG cap | 39.2%, mostly from face and jaw muscle activity | [INNOVATION.md](docs/INNOVATION.md) |
 | Which of 4 words a person **only imagines** | 128-channel EEG cap | 27.3%, not reliably above chance | [Benchmark](#benchmark) |
 
@@ -79,6 +81,7 @@ What this means:
 
 - **The most useful result so far comes from face muscles, not the brain.** Two stick-on electrodes beside the mouth decode spoken words far better than a full EEG cap. This could help people who have lost their voice but can still move their mouth, such as after a laryngectomy or with dysarthria. It has not yet been tested on mouthed or silent words.
 - **Imagined speech is not decoded yet.** No model in this repository, neural networks included, decodes imagined words reliably from EEG, so nothing here helps people who cannot move their face at all.
+- **Beyond fixed phrases.** Spelling mode writes any message from the same four words at about one word a minute, and a new person can start before calibrating, at 64.6%, from other people's recordings.
 - **Calibration is short and the hardware is inexpensive.** About 5 minutes of calibration over two sittings gives 85.6%, and a board sampling at 200 Hz loses nothing.
 
 <picture>
@@ -114,6 +117,8 @@ python -m reverse_bci.speller.app headset --headset lsl --channels 0 1 --mains 6
     --profile me.npz use        # phrase board
 python -m reverse_bci.speller.app headset --headset lsl --channels 0 1 --mains 60 \
     --profile me.npz yesno      # yes / no answers
+python -m reverse_bci.speller.app headset --headset lsl --channels 0 1 --mains 60 \
+    --profile me.npz spell      # spell any message
 ```
 
 [docs/FACE_SENSORS.md](docs/FACE_SENSORS.md) covers setup, electrode placement and safety. [docs/LIVE_TEST.md](docs/LIVE_TEST.md) describes a first live test.
@@ -124,6 +129,8 @@ python -m reverse_bci.speller.app headset --headset lsl --channels 0 1 --mains 6
 python -m reverse_bci.experiments.muscle --data /path/to/ds003626 \
     --analyses sensors practical yesno --jobs 4
 python -m reverse_bci.speller.yesno --data /path/to/ds003626
+python -m reverse_bci.speller.spell_replay --data /path/to/ds003626 --jobs 4
+python -m reverse_bci.experiments.transfer --data /path/to/ds003626
 python -m reverse_bci.experiments.usefulness --data /path/to/ds003626 \
     --condition pronounced --jobs 4
 python -m reverse_bci.benchmark_clinical --data /path/to/ds003626 \
@@ -140,6 +147,7 @@ Saved outputs are in `results/`, and `python docs/figures/make_figures.py` redra
 |:--|:--|:--|
 | Phrase board | `reverse_bci/speller/` | 11 everyday phrases chosen with four directions, an undo and speech output |
 | Yes / no mode | `reverse_bci/speller/yesno.py` | Picks each person's two most distinct words and stays silent when unsure |
+| Spelling mode | `reverse_bci/speller/spelling.py` | Any message from four words: letter groups, word prediction and undo |
 | Adaptive decoder | `reverse_bci/speller/decoder.py`, `reverse_bci/warmup.py` | A one-minute daily warm-up, then learning from every choice the person keeps |
 | Confidence selector | `reverse_bci/selector.py` | Repeats an attempt until the decoder is sure, instead of guessing |
 | Device input | `reverse_bci/headsets/` | Lab Streaming Layer (any compatible board), Muse, Emotiv and a simulator |
@@ -238,6 +246,7 @@ uvicorn start:app --host 0.0.0.0 --port $PORT
 | [MUSCLE.md](docs/MUSCLE.md) | Brain versus face muscle, what a two-electrode setup needs, yes / no accuracy |
 | [FACE_SENSORS.md](docs/FACE_SENSORS.md) | Running the phrase board and yes / no mode on two face electrodes, and hardware options |
 | [SPELLER.md](docs/SPELLER.md) | The phrase board, daily warm-up and learning during use |
+| [SPELLING.md](docs/SPELLING.md) | Spelling any message with four words, and how fast it is |
 | [LIVE_TEST.md](docs/LIVE_TEST.md) | Protocol for a first live test |
 | [CHISCO.md](docs/CHISCO.md) | Leakage check on a second dataset |
 | [EARLIER_RESULTS.md](docs/EARLIER_RESULTS.md) | Results from before the evaluation fixes, kept for the record |
@@ -250,6 +259,8 @@ uvicorn start:app --host 0.0.0.0 --port $PORT
 - [x] Phrase board with undo, speech output, daily warm-up and learning during use
 - [x] Live input from any Lab Streaming Layer device, with an electrode contact check
 - [x] Yes / no mode on two face electrodes
+- [x] Spelling mode with word prediction, for messages beyond the phrase board
+- [x] Starting a new person from other people's recordings, before calibration
 - [ ] First live test with healthy volunteers ([LIVE_TEST.md](docs/LIVE_TEST.md))
 - [ ] Mouthed and silent words, and the best electrode positions for two-electrode setups
 - [ ] Testing with people who have lost their voice

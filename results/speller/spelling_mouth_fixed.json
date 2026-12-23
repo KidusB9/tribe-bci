@@ -1,0 +1,77 @@
+{
+ "people": {
+  "1": {
+   "chars_per_minute": 2.8733572281959376,
+   "words_per_minute": 0.5746714456391876,
+   "sentences_finished": 0.9,
+   "minutes_per_sentence": 5.58
+  },
+  "2": {
+   "chars_per_minute": 3.7704294944887873,
+   "words_per_minute": 0.7540858988977575,
+   "sentences_finished": 0.9333333333333333,
+   "minutes_per_sentence": 4.385000000000001
+  },
+  "3": {
+   "chars_per_minute": 2.996186117467582,
+   "words_per_minute": 0.5992372234935164,
+   "sentences_finished": 0.8333333333333334,
+   "minutes_per_sentence": 5.4625
+  },
+  "4": {
+   "chars_per_minute": 7.029804727646455,
+   "words_per_minute": 1.405960945529291,
+   "sentences_finished": 1.0,
+   "minutes_per_sentence": 2.4324999999999997
+  },
+  "5": {
+   "chars_per_minute": 1.0432569974554708,
+   "words_per_minute": 0.20865139949109418,
+   "sentences_finished": 0.3,
+   "minutes_per_sentence": 9.169999999999998
+  },
+  "6": {
+   "chars_per_minute": 1.1785351436224254,
+   "words_per_minute": 0.23570702872448507,
+   "sentences_finished": 0.36666666666666664,
+   "minutes_per_sentence": 9.0225
+  },
+  "7": {
+   "chars_per_minute": 5.516129032258065,
+   "words_per_minute": 1.103225806451613,
+   "sentences_finished": 1.0,
+   "minutes_per_sentence": 3.1
+  },
+  "8": {
+   "chars_per_minute": 0.09022556390977443,
+   "words_per_minute": 0.01804511278195489,
+   "sentences_finished": 0.0,
+   "minutes_per_sentence": 9.975
+  },
+  "9": {
+   "chars_per_minute": 8.528678304239401,
+   "words_per_minute": 1.7057356608478802,
+   "sentences_finished": 1.0,
+   "minutes_per_sentence": 2.005
+  },
+  "10": {
+   "chars_per_minute": 2.3833269402889656,
+   "words_per_minute": 0.4766653880577931,
+   "sentences_finished": 0.8333333333333334,
+   "minutes_per_sentence": 6.5175
+  }
+ },
+ "summary": "Free spelling, pronounced, mouth, with word completion, fixed decoder: 3.5 correct characters per minute (lowest person 0.1, about 0.7 words per minute); 72% of sentences finished within 10 minutes",
+ "sentences": [
+  "i need water",
+  "please call my daughter",
+  "my back hurts",
+  "turn off the light",
+  "i am tired",
+  "thank you for coming",
+  "can you open the window",
+  "i love you",
+  "where is my phone",
+  "please change my position"
+ ]
+}
