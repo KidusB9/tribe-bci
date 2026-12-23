@@ -1,0 +1,132 @@
+{
+ "pronounced": {
+  "people": {
+   "1": {
+    "probe": 0.33,
+    "probe, shuffled labels": 0.29,
+    "electrodes": 72,
+    "fine-tuned last blocks": 0.28
+   },
+   "2": {
+    "probe": 0.375,
+    "probe, shuffled labels": 0.19166666666666668,
+    "electrodes": 72,
+    "fine-tuned last blocks": 0.31666666666666665
+   },
+   "3": {
+    "probe": 0.32,
+    "probe, shuffled labels": 0.26,
+    "electrodes": 72,
+    "fine-tuned last blocks": 0.32
+   },
+   "4": {
+    "probe": 0.2833333333333333,
+    "probe, shuffled labels": 0.18333333333333332,
+    "electrodes": 72,
+    "fine-tuned last blocks": 0.23333333333333334
+   },
+   "5": {
+    "probe": 0.31666666666666665,
+    "probe, shuffled labels": 0.15833333333333333,
+    "electrodes": 72,
+    "fine-tuned last blocks": 0.225
+   },
+   "6": {
+    "probe": 0.3333333333333333,
+    "probe, shuffled labels": 0.2777777777777778,
+    "electrodes": 72,
+    "fine-tuned last blocks": 0.37962962962962965
+   },
+   "7": {
+    "probe": 0.5,
+    "probe, shuffled labels": 0.25833333333333336,
+    "electrodes": 72,
+    "fine-tuned last blocks": 0.30833333333333335
+   },
+   "8": {
+    "probe": 0.31,
+    "probe, shuffled labels": 0.22,
+    "electrodes": 72,
+    "fine-tuned last blocks": 0.26
+   },
+   "9": {
+    "probe": 0.35,
+    "probe, shuffled labels": 0.20833333333333334,
+    "electrodes": 72,
+    "fine-tuned last blocks": 0.2833333333333333
+   },
+   "10": {
+    "probe": 0.35833333333333334,
+    "probe, shuffled labels": 0.275,
+    "electrodes": 72,
+    "fine-tuned last blocks": 0.3333333333333333
+   }
+  },
+  "summary": "LaBraM, pronounced, each day decoded by a model that never saw it (chance 25%)\n  probe                     34.8%  lowest  28.3%  above chance 10/10  p=0.001\n  probe, shuffled labels    23.2%  lowest  15.8%  above chance 5/10  p=0.884\n  fine-tuned last blocks    29.4%  lowest  22.5%  above chance 8/10  p=0.010"
+ },
+ "inner_speech": {
+  "people": {
+   "1": {
+    "probe": 0.245,
+    "probe, shuffled labels": 0.235,
+    "electrodes": 72,
+    "fine-tuned last blocks": 0.255
+   },
+   "2": {
+    "probe": 0.375,
+    "probe, shuffled labels": 0.24166666666666667,
+    "electrodes": 72,
+    "fine-tuned last blocks": 0.2833333333333333
+   },
+   "3": {
+    "probe": 0.25,
+    "probe, shuffled labels": 0.23333333333333334,
+    "electrodes": 72,
+    "fine-tuned last blocks": 0.2111111111111111
+   },
+   "4": {
+    "probe": 0.22083333333333333,
+    "probe, shuffled labels": 0.275,
+    "electrodes": 72,
+    "fine-tuned last blocks": 0.1875
+   },
+   "5": {
+    "probe": 0.2125,
+    "probe, shuffled labels": 0.24166666666666667,
+    "electrodes": 72,
+    "fine-tuned last blocks": 0.2125
+   },
+   "6": {
+    "probe": 0.25462962962962965,
+    "probe, shuffled labels": 0.24074074074074073,
+    "electrodes": 72,
+    "fine-tuned last blocks": 0.22685185185185186
+   },
+   "7": {
+    "probe": 0.2708333333333333,
+    "probe, shuffled labels": 0.22083333333333333,
+    "electrodes": 72,
+    "fine-tuned last blocks": 0.22916666666666666
+   },
+   "8": {
+    "probe": 0.27,
+    "probe, shuffled labels": 0.26,
+    "electrodes": 72,
+    "fine-tuned last blocks": 0.27
+   },
+   "9": {
+    "probe": 0.2833333333333333,
+    "probe, shuffled labels": 0.24583333333333332,
+    "electrodes": 72,
+    "fine-tuned last blocks": 0.26666666666666666
+   },
+   "10": {
+    "probe": 0.26666666666666666,
+    "probe, shuffled labels": 0.2125,
+    "electrodes": 72,
+    "fine-tuned last blocks": 0.24583333333333332
+   }
+  },
+  "summary": "LaBraM, inner_speech, each day decoded by a model that never saw it (chance 25%)\n  probe                     26.5%  lowest  21.2%  above chance 6/10  p=0.248\n  probe, shuffled labels    24.1%  lowest  21.2%  above chance 2/10  p=0.931\n  fine-tuned last blocks    23.9%  lowest  18.8%  above chance 4/10  p=0.884"
+ }
+}
