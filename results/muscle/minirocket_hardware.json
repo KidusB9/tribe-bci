@@ -1,0 +1,95 @@
+{
+ "people": {
+  "1": {
+   "2 electrodes": 0.97,
+   "EXG7 only": 0.93,
+   "EXG8 only": 0.97,
+   "2 electrodes, 125 Hz": 0.97,
+   "2 electrodes, 100 Hz": 0.96,
+   "EXG7 only, band power": 0.75,
+   "EXG8 only, band power": 0.89
+  },
+  "2": {
+   "2 electrodes": 0.9916666666666667,
+   "EXG7 only": 0.975,
+   "EXG8 only": 0.9833333333333333,
+   "2 electrodes, 125 Hz": 0.9916666666666667,
+   "2 electrodes, 100 Hz": 0.9916666666666667,
+   "EXG7 only, band power": 0.7333333333333333,
+   "EXG8 only, band power": 0.7833333333333333
+  },
+  "3": {
+   "2 electrodes": 0.99,
+   "EXG7 only": 0.99,
+   "EXG8 only": 0.98,
+   "2 electrodes, 125 Hz": 0.99,
+   "2 electrodes, 100 Hz": 0.99,
+   "EXG7 only, band power": 0.67,
+   "EXG8 only, band power": 0.75
+  },
+  "4": {
+   "2 electrodes": 0.9916666666666667,
+   "EXG7 only": 1.0,
+   "EXG8 only": 0.975,
+   "2 electrodes, 125 Hz": 0.9916666666666667,
+   "2 electrodes, 100 Hz": 0.9916666666666667,
+   "EXG7 only, band power": 0.9166666666666666,
+   "EXG8 only, band power": 0.8666666666666667
+  },
+  "5": {
+   "2 electrodes": 0.9166666666666666,
+   "EXG7 only": 0.75,
+   "EXG8 only": 0.925,
+   "2 electrodes, 125 Hz": 0.9166666666666666,
+   "2 electrodes, 100 Hz": 0.9166666666666666,
+   "EXG7 only, band power": 0.6,
+   "EXG8 only, band power": 0.6583333333333333
+  },
+  "6": {
+   "2 electrodes": 0.9074074074074074,
+   "EXG7 only": 0.7129629629629629,
+   "EXG8 only": 0.9074074074074074,
+   "2 electrodes, 125 Hz": 0.9074074074074074,
+   "2 electrodes, 100 Hz": 0.9166666666666666,
+   "EXG7 only, band power": 0.7314814814814815,
+   "EXG8 only, band power": 0.7314814814814815
+  },
+  "7": {
+   "2 electrodes": 1.0,
+   "EXG7 only": 1.0,
+   "EXG8 only": 0.9833333333333333,
+   "2 electrodes, 125 Hz": 1.0,
+   "2 electrodes, 100 Hz": 1.0,
+   "EXG7 only, band power": 0.825,
+   "EXG8 only, band power": 0.7916666666666666
+  },
+  "8": {
+   "2 electrodes": 0.79,
+   "EXG7 only": 0.74,
+   "EXG8 only": 0.72,
+   "2 electrodes, 125 Hz": 0.77,
+   "2 electrodes, 100 Hz": 0.77,
+   "EXG7 only, band power": 0.61,
+   "EXG8 only, band power": 0.65
+  },
+  "9": {
+   "2 electrodes": 1.0,
+   "EXG7 only": 1.0,
+   "EXG8 only": 1.0,
+   "2 electrodes, 125 Hz": 1.0,
+   "2 electrodes, 100 Hz": 1.0,
+   "EXG7 only, band power": 0.9083333333333333,
+   "EXG8 only, band power": 0.9166666666666666
+  },
+  "10": {
+   "2 electrodes": 0.9666666666666667,
+   "EXG7 only": 0.975,
+   "EXG8 only": 0.8333333333333334,
+   "2 electrodes, 125 Hz": 0.975,
+   "2 electrodes, 100 Hz": 0.975,
+   "EXG7 only, band power": 0.85,
+   "EXG8 only, band power": 0.625
+  }
+ },
+ "summary": "MiniRocket, hardware, spoken words, each day held out (chance 25%)\n  2 electrodes                      95.2%  lowest person  79.0%\n  EXG7 only                         90.7%  lowest person  71.3%\n  EXG8 only                         92.8%  lowest person  72.0%\n  2 electrodes, 125 Hz              95.1%  lowest person  77.0%\n  2 electrodes, 100 Hz              95.1%  lowest person  77.0%\n  EXG7 only, band power             75.9%  lowest person  60.0%\n  EXG8 only, band power             76.6%  lowest person  62.5%"
+}

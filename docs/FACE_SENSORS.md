@@ -39,8 +39,11 @@ Electrodes for the OpenBCI boards: [snap electrode cables](https://shop.openbci.
 from $54.99 and [Kendall foam solid-gel electrodes](https://shop.openbci.com/collections/openbci-products),
 50 for $24.99. Upside Down Labs sells [100 gel electrodes for $35](https://www.crowdsupply.com/upside-down-labs/bioamp-exg-pill).
 
-Any of these is fast enough: on recorded data, sampling at 200 Hz kept 86%
-accuracy and even 128 Hz kept 85% (see [MUSCLE.md](MUSCLE.md)).
+Any of these is fast enough. With the MiniRocket decoder, recorded data kept
+95.1% accuracy at 100 Hz, and a single electrode, the one under the chin,
+still gave 92.8% (see [MINIROCKET.md](MINIROCKET.md#cheaper-hardware)). Two
+electrodes remain the safer choice: the lowest person drops from 79% to 72%
+with one.
 
 ## Where to put the electrodes
 
