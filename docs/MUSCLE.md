@@ -115,6 +115,34 @@ live setup should let each person try a few pairs on the first day. The best
 single pair in the table was chosen after seeing every day, so the honest
 figure is the first row, where each pair was picked on training days only.
 
+## Starting without calibration
+
+`python -m reverse_bci.experiments.transfer` asks how far other people's
+recordings can replace a new person's calibration. Two mouth electrodes,
+spoken words, a recording day held out, 10 people, chance 25% (full numbers
+in `results/muscle/transfer.json`):
+
+| Calibration from the new person | Their attempts only | Plus the other 9 people |
+|:--|--:|--:|
+| None | | 64.6% (lowest 41.7%) |
+| 1 attempt per word on each of 2 days (8 in all) | 59.4% | **78.8%** (lowest 60.1%) |
+| 2 per word per day | 83.3% | 82.9% |
+| 4 per word per day | 86.7% | 85.0% |
+| 8 per word per day (about 5 minutes) | **88.8%** (lowest 75.6%) | 86.7% |
+
+- **A new person can start straight away.** With no calibration at all, the
+  other people's recordings decode 64.6% of words, far above chance.
+- **Eight attempts are enough to begin.** With one attempt per word on each
+  of two days, adding the other people lifts accuracy from 59.4% to 78.8%,
+  better for all 10 people (p = 0.001).
+- **After that, a person's own attempts win.** From two attempts per word on,
+  the other people's data no longer helps, so the live app should hand over
+  to the person's own model as soon as it has them.
+- **Re-centring each day helps.** Here every recording day is standardised
+  on its own attempts, without labels. That raises accuracy with 8 attempts
+  per word from 85.6% (see above) to 88.8%.
+- Imagined speech stays at chance with or without other people's data.
+
 ## Who this could help, and what is not shown yet
 
 Many people lose their voice but can still move their mouth and face: after

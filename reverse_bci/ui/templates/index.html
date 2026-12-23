@@ -103,6 +103,12 @@ section.tint { background: var(--plane); }
 .principle p { font-size: 14.5px; }
 .two { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; margin-top: 56px; }
 
+.tabs { display: inline-flex; border: 1px solid var(--line-2); border-radius: 10px; padding: 3px; margin-bottom: 18px; background: #fff; }
+.tabs button { border: 0; background: transparent; font: 600 14px var(--sans); color: var(--ink-2); padding: 8px 14px; border-radius: 7px; cursor: pointer; }
+.tabs button[aria-selected="true"] { background: var(--accent); color: #fff; }
+.typed { font-family: var(--serif); font-size: 26px; color: var(--ink); min-height: 40px; border-bottom: 1px solid var(--line); margin-bottom: 18px; padding-bottom: 8px; word-break: break-word; }
+.typed .cursor { display: inline-block; width: 2px; height: 26px; background: var(--accent); vertical-align: -4px; margin-left: 2px; }
+.choice .lbl.small { font-size: 14px; font-weight: 600; line-height: 1.35; }
 .demo { display: grid; grid-template-columns: 1fr 380px; gap: 32px; align-items: start; }
 .board { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 28px; }
 .crumbs { font-size: 13.5px; color: var(--ink-3); margin-bottom: 18px; min-height: 22px; }
@@ -289,6 +295,25 @@ pre.cite { font-family: var(--mono); font-size: 12.5px; background: #fff; border
         </div>
         <img src="/figures/phrases_per_minute-light.svg" alt="Right phrases per minute: EEG 0.16, or 0.38 with warm-up and learning; two mouth electrodes 2.06, or 2.51" loading="lazy">
       </article>
+      <article class="finding">
+        <div>
+          <div class="kicker">Finding 4</div>
+          <h3>Any message, not only fixed phrases</h3>
+          <p>Spelling mode writes anything with the same four words: three groups of letters, word prediction and an undo. Replayed on recorded days it reaches 5.0 correct characters a minute, about one word, against 0.6 for the EEG cap. A new person can even start before calibrating: other people's recordings decode 64.6% of their words.</p>
+        </div>
+        <div class="muted-box" style="font-size:15px">
+          <div class="kicker" style="margin-bottom:10px">Replayed on recorded days, 10 people</div>
+          <table>
+            <thead><tr><th>Mode</th><th>Speed</th><th>Right</th></tr></thead>
+            <tbody>
+              <tr><td>Yes / no</td><td class="num">1.03 attempts</td><td class="num">97.1%</td></tr>
+              <tr><td>Phrase board</td><td class="num">2.06 phrases/min</td><td class="num">11 phrases</td></tr>
+              <tr><td>Spelling</td><td class="num">5.0 characters/min</td><td class="num">any text</td></tr>
+              <tr><td>No calibration</td><td class="num">from day one</td><td class="num">64.6%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
     </div>
   </div>
 </section>
@@ -344,10 +369,15 @@ pre.cite { font-family: var(--mono); font-size: 12.5px; background: #fff; border
     <div class="section-head">
       <div class="eyebrow">Interactive</div>
       <h2>Try the phrase board</h2>
-      <p class="lede">In use, the person says one of four words and the decoder chooses for them. Here you choose by clicking or with the arrow keys. Left always goes back, so a mistake is one step to undo.</p>
+      <p class="lede">In use, the person says one of four words and the decoder chooses for them. Here you choose by clicking or with the arrow keys. Left always goes back, so a mistake is one step to undo. Switch to spelling to write any message the same way.</p>
     </div>
     <div class="demo">
       <div class="board">
+        <div class="tabs" role="tablist">
+          <button role="tab" aria-selected="true" data-mode="board">Phrase board</button>
+          <button role="tab" aria-selected="false" data-mode="spell">Spell anything</button>
+        </div>
+        <div class="typed" id="typed" hidden></div>
         <div class="crumbs" id="crumbs"></div>
         <div class="pad" id="pad">
           <button class="choice c-up" data-dir="0"><span class="dir">Up</span><span class="lbl"></span></button>
@@ -496,14 +526,72 @@ https://github.com/KidusB9/tribe-bci</pre>
       "Other": {"Please call my family": null, "Thank you": null, "Please change my position": null}
     }
   };
+  // Spelling: same model as reverse_bci/speller/spelling.py
+  var FREQ = {e:12.7,t:9.1,a:8.2,o:7.5,i:7.0,n:6.7,s:6.3,h:6.1,r:6.0,d:4.3,l:4.0,c:2.8,u:2.8,m:2.4,w:2.4,f:2.2,
+              g:2.0,y:2.0,p:1.9,b:1.5,v:1.0,k:0.8,j:0.15,x:0.15,q:0.1,z:0.07," ":18.0};
+  var WORDS = ("the i to and a you it is my me of in that not no yes do have be for this please can what want need " +
+    "help on with are your we he she they will like just know go get here there now am feel so pain hurts water call " +
+    "thank love tired cold hot hungry thirsty bathroom nurse doctor family wife husband mom dad son daughter friend home " +
+    "bed sleep eat drink medicine back head chest leg arm stomach light turn off tv phone music when where who how why " +
+    "more less good bad okay fine sorry wait stop come see talk tell time today tomorrow night morning up down left right " +
+    "open close window door sit stand move position change pillow blanket glasses breathe breathing sick better worse " +
+    "very much little again later soon").split(" ");
+  var WW = {};
+  WORDS.forEach(function (w, i) { if (!(w in WW)) WW[w] = 1 / (i + 1); });
+
+  function symbolWeights(text) {
+    var parts = text.split(" "), partial = parts[parts.length - 1];
+    var w = {}, total = 0, matches = {};
+    Object.keys(FREQ).forEach(function (c) { w[c] = FREQ[c] / 100; });
+    if (partial) w[" "] *= 2;
+    Object.keys(WW).forEach(function (x) {
+      if (x.indexOf(partial) === 0 && x !== partial) { matches[x] = WW[x]; total += WW[x]; }
+    });
+    if (total) {
+      var nxt = {};
+      Object.keys(matches).forEach(function (x) { var c = x[partial.length]; nxt[c] = (nxt[c] || 0) + matches[x] / total; });
+      Object.keys(w).forEach(function (c) { w[c] = 0.5 * w[c] + 0.5 * (nxt[c] || 0); });
+      if (partial) {
+        var best = Object.keys(matches).sort(function (p, q) { return matches[q] - matches[p]; })[0];
+        w["=" + best] = 0.6 * matches[best] / total;
+      }
+    }
+    return w;
+  }
+  function huffman(weights, k) {
+    var n = 0, heap = Object.keys(weights).map(function (s) { return {w: weights[s], id: n++, m: [[s, []]]}; });
+    while ((heap.length - 1) % (k - 1)) heap.push({w: 0, id: n++, m: []});
+    function pop() { heap.sort(function (a, b) { return a.w - b.w || a.id - b.id; }); return heap.shift(); }
+    while (heap.length > 1) {
+      var merged = [], sum = 0;
+      for (var d = 0; d < k; d++) {
+        var g = pop(); sum += g.w;
+        g.m.forEach(function (e) { merged.push([e[0], [d].concat(e[1])]); });
+      }
+      heap.push({w: sum, id: n++, m: merged});
+    }
+    var out = {}; heap[0].m.forEach(function (e) { out[e[0]] = e[1]; }); return out;
+  }
+  function lbl(s) { return s === " " ? "space" : (s[0] === "=" ? "\u201c" + s.slice(1) + "\u201d" : s); }
+
+  var mode = 'board';
   var path = [];
   var said = [];
+  var text = '';
+  var spath = [];
   var pad = document.getElementById('pad');
   var crumbs = document.getElementById('crumbs');
   var phraseEl = document.getElementById('phrase');
   var logEl = document.getElementById('log');
   var speakEl = document.getElementById('speak');
+  var typedEl = document.getElementById('typed');
 
+  function speakText(t) {
+    if (speakEl.checked && 'speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.speak(new SpeechSynthesisUtterance(t));
+    }
+  }
   function node() {
     var n = BOARD;
     for (var i = 0; i < path.length; i++) n = n[path[i]];
@@ -516,13 +604,41 @@ https://github.com/KidusB9/tribe-bci</pre>
     if (!said.length) { var e = document.createElement('li'); e.textContent = 'Nothing yet'; logEl.appendChild(e); return; }
     said.slice().reverse().forEach(function (s) { var li = document.createElement('li'); li.textContent = s; logEl.appendChild(li); });
   }
+  function spellGroups() {
+    var code = huffman(symbolWeights(text), 3), groups = [[], [], []], n = spath.length;
+    Object.keys(code).sort(function (a, b) { return code[a].length - code[b].length; }).forEach(function (s) {
+      var c = code[s];
+      if (c.length > n && c.slice(0, n).join() === spath.join()) groups[c[n]].push(s);
+    });
+    return {code: code, groups: groups};
+  }
   function render() {
+    typedEl.hidden = mode !== 'spell';
+    if (mode === 'spell') {
+      var g = spellGroups().groups;
+      [0, 1, 2].forEach(function (d) {
+        var b = pad.querySelector('[data-dir="' + d + '"]');
+        var names = g[d].map(lbl);
+        b.disabled = !names.length;
+        var l = b.querySelector('.lbl');
+        l.classList.add('small');
+        l.textContent = names.length === 1 ? names[0] : names.slice(0, 6).join(' ') + (names.length > 6 ? ' +' + (names.length - 6) : '');
+      });
+      var back = pad.querySelector('[data-dir="3"]');
+      back.querySelector('.lbl').textContent = spath.length ? 'Back' : 'Delete';
+      back.disabled = !spath.length && !text;
+      typedEl.textContent = text;
+      var cur = document.createElement('span'); cur.className = 'cursor'; typedEl.appendChild(cur);
+      crumbs.textContent = spath.length ? 'Choosing a letter, step ' + (spath.length + 1) : 'Pick the group that holds your next letter';
+      return;
+    }
     var n = node();
     var keys = Object.keys(n);
     [0, 1, 2].forEach(function (d) {
       var b = pad.querySelector('[data-dir="' + d + '"]');
       var k = keys[d];
       b.disabled = !k;
+      b.querySelector('.lbl').classList.remove('small');
       b.querySelector('.lbl').textContent = k ? k + (n[k] ? ' \u203a' : '') : '';
     });
     var back = pad.querySelector('[data-dir="3"]');
@@ -532,7 +648,30 @@ https://github.com/KidusB9/tribe-bci</pre>
     var b0 = document.createElement('b'); b0.textContent = 'Start'; crumbs.appendChild(b0);
     path.forEach(function (p) { crumbs.appendChild(document.createTextNode(' \u203a ' + p)); });
   }
+  function chooseSpell(d) {
+    if (d === 3) {
+      if (spath.length) spath.pop(); else text = text.slice(0, -1);
+      render(); return;
+    }
+    var sg = spellGroups();
+    if (!sg.groups[d].length) return;
+    spath.push(d);
+    var code = sg.code;
+    Object.keys(code).forEach(function (s) {
+      if (code[s].join() === spath.join()) {
+        spath = [];
+        var parts = text.split(" "), partial = parts[parts.length - 1];
+        if (s[0] === "=") { text = text.slice(0, text.length - partial.length) + s.slice(1) + " "; speakText(s.slice(1)); }
+        else {
+          if (s === " " && partial) speakText(partial);
+          text += s;
+        }
+      }
+    });
+    render();
+  }
   function choose(d) {
+    if (mode === 'spell') { chooseSpell(d); return; }
     var n = node();
     if (d === 3) {
       if (path.length) path.pop();
@@ -548,16 +687,20 @@ https://github.com/KidusB9/tribe-bci</pre>
       said.push(k);
       path = [];
       showLast();
-      if (speakEl.checked && 'speechSynthesis' in window) {
-        window.speechSynthesis.cancel();
-        window.speechSynthesis.speak(new SpeechSynthesisUtterance(k));
-      }
+      speakText(k);
     }
     render();
   }
   pad.addEventListener('click', function (e) {
     var b = e.target.closest('[data-dir]');
     if (b && !b.disabled) choose(parseInt(b.getAttribute('data-dir'), 10));
+  });
+  document.querySelectorAll('.tabs [data-mode]').forEach(function (t) {
+    t.addEventListener('click', function () {
+      mode = t.getAttribute('data-mode');
+      document.querySelectorAll('.tabs [data-mode]').forEach(function (u) { u.setAttribute('aria-selected', String(u === t)); });
+      render();
+    });
   });
   document.addEventListener('keydown', function (e) {
     var map = {ArrowUp: 0, ArrowDown: 1, ArrowRight: 2, ArrowLeft: 3};
