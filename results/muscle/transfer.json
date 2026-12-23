@@ -1,0 +1,229 @@
+{
+ "results": {
+  "pronounced": {
+   "1": {
+    "others only": 0.57,
+    "own 1 per word": 0.615,
+    "others + own 1 per word": 0.7790000000000001,
+    "own 2 per word": 0.8550000000000001,
+    "others + own 2 per word": 0.8400000000000001,
+    "own 4 per word": 0.877,
+    "others + own 4 per word": 0.8480000000000001,
+    "own 8 per word": 0.8729999999999999,
+    "others + own 8 per word": 0.8630000000000001
+   },
+   "2": {
+    "others only": 0.7416666666666667,
+    "own 1 per word": 0.5741666666666667,
+    "others + own 1 per word": 0.8375,
+    "own 2 per word": 0.8641666666666667,
+    "others + own 2 per word": 0.8708333333333333,
+    "own 4 per word": 0.9066666666666668,
+    "others + own 4 per word": 0.9025000000000001,
+    "own 8 per word": 0.9266666666666667,
+    "others + own 8 per word": 0.9174999999999999
+   },
+   "3": {
+    "others only": 0.73,
+    "own 1 per word": 0.5449999999999999,
+    "others + own 1 per word": 0.792,
+    "own 2 per word": 0.8240000000000001,
+    "others + own 2 per word": 0.8160000000000001,
+    "own 4 per word": 0.869,
+    "others + own 4 per word": 0.8480000000000001,
+    "own 8 per word": 0.906,
+    "others + own 8 per word": 0.8720000000000001
+   },
+   "4": {
+    "others only": 0.9,
+    "own 1 per word": 0.7549999999999999,
+    "others + own 1 per word": 0.9758333333333334,
+    "own 2 per word": 0.9566666666666667,
+    "others + own 2 per word": 0.9824999999999999,
+    "own 4 per word": 0.9658333333333333,
+    "others + own 4 per word": 0.9816666666666667,
+    "own 8 per word": 0.9683333333333334,
+    "others + own 8 per word": 0.9891666666666667
+   },
+   "5": {
+    "others only": 0.48333333333333334,
+    "own 1 per word": 0.5783333333333334,
+    "others + own 1 per word": 0.6824999999999999,
+    "own 2 per word": 0.7116666666666667,
+    "others + own 2 per word": 0.7175,
+    "own 4 per word": 0.7575000000000001,
+    "others + own 4 per word": 0.7375,
+    "own 8 per word": 0.7833333333333334,
+    "others + own 8 per word": 0.7658333333333334
+   },
+   "6": {
+    "others only": 0.4166666666666667,
+    "own 1 per word": 0.5601851851851852,
+    "others + own 1 per word": 0.7064814814814815,
+    "own 2 per word": 0.7787037037037037,
+    "others + own 2 per word": 0.7814814814814816,
+    "own 4 per word": 0.8046296296296296,
+    "others + own 4 per word": 0.8027777777777777,
+    "own 8 per word": 0.8222222222222223,
+    "others + own 8 per word": 0.8240740740740741
+   },
+   "7": {
+    "others only": 0.6916666666666667,
+    "own 1 per word": 0.6258333333333332,
+    "others + own 1 per word": 0.8108333333333334,
+    "own 2 per word": 0.8799999999999999,
+    "others + own 2 per word": 0.8608333333333332,
+    "own 4 per word": 0.9091666666666667,
+    "others + own 4 per word": 0.8641666666666667,
+    "own 8 per word": 0.9433333333333331,
+    "others + own 8 per word": 0.8925000000000001
+   },
+   "8": {
+    "others only": 0.54,
+    "own 1 per word": 0.4760000000000001,
+    "others + own 1 per word": 0.601,
+    "own 2 per word": 0.638,
+    "others + own 2 per word": 0.647,
+    "own 4 per word": 0.7110000000000001,
+    "others + own 4 per word": 0.6910000000000001,
+    "own 8 per word": 0.756,
+    "others + own 8 per word": 0.704
+   },
+   "9": {
+    "others only": 0.6916666666666667,
+    "own 1 per word": 0.5841666666666667,
+    "others + own 1 per word": 0.9075000000000001,
+    "own 2 per word": 0.9841666666666666,
+    "others + own 2 per word": 0.9408333333333333,
+    "own 4 per word": 0.9891666666666665,
+    "others + own 4 per word": 0.9666666666666666,
+    "own 8 per word": 0.9908333333333333,
+    "others + own 8 per word": 0.9791666666666666
+   },
+   "10": {
+    "others only": 0.6916666666666667,
+    "own 1 per word": 0.6224999999999999,
+    "others + own 1 per word": 0.7825000000000001,
+    "own 2 per word": 0.8416666666666666,
+    "others + own 2 per word": 0.8375,
+    "own 4 per word": 0.8766666666666667,
+    "others + own 4 per word": 0.8541666666666666,
+    "own 8 per word": 0.9058333333333334,
+    "others + own 8 per word": 0.8633333333333333
+   }
+  },
+  "inner_speech": {
+   "1": {
+    "others only": 0.24,
+    "own 1 per word": 0.2555,
+    "others + own 1 per word": 0.258,
+    "own 2 per word": 0.253,
+    "others + own 2 per word": 0.2515,
+    "own 4 per word": 0.24499999999999997,
+    "others + own 4 per word": 0.2495,
+    "own 8 per word": 0.2355,
+    "others + own 8 per word": 0.255
+   },
+   "2": {
+    "others only": 0.275,
+    "own 1 per word": 0.24041666666666667,
+    "others + own 1 per word": 0.26375000000000004,
+    "own 2 per word": 0.2929166666666667,
+    "others + own 2 per word": 0.2941666666666667,
+    "own 4 per word": 0.27124999999999994,
+    "others + own 4 per word": 0.27708333333333335,
+    "own 8 per word": 0.2816666666666666,
+    "others + own 8 per word": 0.29583333333333334
+   },
+   "3": {
+    "others only": 0.23333333333333334,
+    "own 1 per word": 0.24833333333333335,
+    "others + own 1 per word": 0.25055555555555553,
+    "own 2 per word": 0.25999999999999995,
+    "others + own 2 per word": 0.24833333333333335,
+    "own 4 per word": 0.24277777777777781,
+    "others + own 4 per word": 0.24111111111111105,
+    "own 8 per word": 0.2538888888888889,
+    "others + own 8 per word": 0.2422222222222222
+   },
+   "4": {
+    "others only": 0.23333333333333334,
+    "own 1 per word": 0.24791666666666665,
+    "others + own 1 per word": 0.2654166666666667,
+    "own 2 per word": 0.26041666666666663,
+    "others + own 2 per word": 0.26499999999999996,
+    "own 4 per word": 0.26916666666666667,
+    "others + own 4 per word": 0.2633333333333333,
+    "own 8 per word": 0.26666666666666666,
+    "others + own 8 per word": 0.265
+   },
+   "5": {
+    "others only": 0.275,
+    "own 1 per word": 0.2458333333333333,
+    "others + own 1 per word": 0.2570833333333334,
+    "own 2 per word": 0.24916666666666662,
+    "others + own 2 per word": 0.2616666666666666,
+    "own 4 per word": 0.25,
+    "others + own 4 per word": 0.2583333333333333,
+    "own 8 per word": 0.2533333333333333,
+    "others + own 8 per word": 0.2558333333333333
+   },
+   "6": {
+    "others only": 0.26851851851851855,
+    "own 1 per word": 0.2680555555555556,
+    "others + own 1 per word": 0.25324074074074077,
+    "own 2 per word": 0.25,
+    "others + own 2 per word": 0.2606481481481482,
+    "own 4 per word": 0.2689814814814815,
+    "others + own 4 per word": 0.2574074074074074,
+    "own 8 per word": 0.2694444444444444,
+    "others + own 8 per word": 0.24768518518518517
+   },
+   "7": {
+    "others only": 0.2625,
+    "own 1 per word": 0.25,
+    "others + own 1 per word": 0.2529166666666667,
+    "own 2 per word": 0.2758333333333333,
+    "others + own 2 per word": 0.28124999999999994,
+    "own 4 per word": 0.28500000000000003,
+    "others + own 4 per word": 0.2733333333333333,
+    "own 8 per word": 0.29208333333333336,
+    "others + own 8 per word": 0.30541666666666667
+   },
+   "8": {
+    "others only": 0.28,
+    "own 1 per word": 0.24,
+    "others + own 1 per word": 0.24949999999999997,
+    "own 2 per word": 0.24250000000000002,
+    "others + own 2 per word": 0.2325,
+    "own 4 per word": 0.25399999999999995,
+    "others + own 4 per word": 0.263,
+    "own 8 per word": 0.2345,
+    "others + own 8 per word": 0.25
+   },
+   "9": {
+    "others only": 0.2875,
+    "own 1 per word": 0.2533333333333333,
+    "others + own 1 per word": 0.2529166666666666,
+    "own 2 per word": 0.24041666666666664,
+    "others + own 2 per word": 0.25708333333333333,
+    "own 4 per word": 0.26041666666666663,
+    "others + own 4 per word": 0.2725,
+    "own 8 per word": 0.255,
+    "others + own 8 per word": 0.28375000000000006
+   },
+   "10": {
+    "others only": 0.225,
+    "own 1 per word": 0.22583333333333333,
+    "others + own 1 per word": 0.23874999999999996,
+    "own 2 per word": 0.23166666666666663,
+    "others + own 2 per word": 0.23208333333333334,
+    "own 4 per word": 0.24333333333333332,
+    "others + own 4 per word": 0.2341666666666667,
+    "own 8 per word": 0.26166666666666666,
+    "others + own 8 per word": 0.2458333333333333
+   }
+  }
+ },
+ "summary": "Other people's recordings instead of calibration (pronounced, 2 mouth electrodes, new day, chance 25%)\n  others only                   64.6%  lowest  41.7%\n  own 1 per word                59.4%  lowest  47.6%\n  others + own 1 per word       78.8%  lowest  60.1%\n  own 2 per word                83.3%  lowest  63.8%\n  others + own 2 per word       82.9%  lowest  64.7%\n  own 4 per word                86.7%  lowest  71.1%\n  others + own 4 per word       85.0%  lowest  69.1%\n  own 8 per word                88.8%  lowest  75.6%\n  others + own 8 per word       86.7%  lowest  70.4%\n  others + own 1 per word vs own 1 per word: better for 10/10, p=0.001\n  others + own 2 per word vs own 2 per word: better for 5/10, p=0.688\n  others + own 4 per word vs own 4 per word: better for 1/10, p=0.997\n  others + own 8 per word vs own 8 per word: better for 2/10, p=0.986\nOther people's recordings instead of calibration (inner_speech, 2 mouth electrodes, new day, chance 25%)\n  others only                   25.8%  lowest  22.5%\n  own 1 per word                24.8%  lowest  22.6%\n  others + own 1 per word       25.4%  lowest  23.9%\n  own 2 per word                25.6%  lowest  23.2%\n  others + own 2 per word       25.8%  lowest  23.2%\n  own 4 per word                25.9%  lowest  24.3%\n  others + own 4 per word       25.9%  lowest  23.4%\n  own 8 per word                26.0%  lowest  23.4%\n  others + own 8 per word       26.5%  lowest  24.2%\n  others + own 1 per word vs own 1 per word: better for 8/10, p=0.032\n  others + own 2 per word vs own 2 per word: better for 7/10, p=0.161\n  others + own 4 per word vs own 4 per word: better for 5/10, p=0.539\n  others + own 8 per word vs own 8 per word: better for 6/10, p=0.246"
+}
