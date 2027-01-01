@@ -45,3 +45,36 @@ def test_fitted_on_one_set_applies_to_new_trials():
 def test_keeps_float32():
     X = _subject(5).astype(np.float32)
     assert EuclideanAlignment().fit_transform(X).dtype == np.float32
+
+
+def test_flat_batch_gives_identity_not_nan():
+    X = np.zeros((5, 3, 100))
+    ea = EuclideanAlignment().fit(X)
+    assert np.allclose(ea.R_inv_sqrt, np.eye(3))
+    assert np.isfinite(ea.transform(np.ones((2, 3, 100)))).all()
+
+
+def test_one_dead_channel_stays_finite():
+    rng = np.random.default_rng(0)
+    X = rng.standard_normal((20, 3, 200))
+    X[:, 2] = 0.0
+    out = EuclideanAlignment().fit_transform(X)
+    assert np.isfinite(out).all()
+
+
+def test_empty_and_nonfinite_input_raise():
+    import pytest
+    with pytest.raises(ValueError):
+        EuclideanAlignment().fit(np.zeros((0, 3, 10)))
+    X = np.ones((2, 3, 10))
+    X[0, 0, 0] = np.nan
+    with pytest.raises(ValueError):
+        EuclideanAlignment().fit(X)
+
+
+def test_integer_input_is_not_rounded():
+    rng = np.random.default_rng(1)
+    X = rng.integers(-50, 50, size=(10, 2, 64))
+    out = EuclideanAlignment().fit_transform(X)
+    assert out.dtype == np.float64
+    assert not np.allclose(out, np.round(out))
