@@ -1,0 +1,210 @@
+{
+  "per_subject": {
+    "sub-01": {
+      "5 still periods per day": {
+        "detected": 1.0,
+        "false_triggers_per_min": 1.55
+      },
+      "10 still periods per day": {
+        "detected": 1.0,
+        "false_triggers_per_min": 1.8
+      },
+      "all silent trials": {
+        "detected": 0.99,
+        "false_triggers_per_min": 0.55
+      },
+      "other people only": {
+        "detected": 1.0,
+        "false_triggers_per_min": 1.75
+      }
+    },
+    "sub-02": {
+      "5 still periods per day": {
+        "detected": 1.0,
+        "false_triggers_per_min": 2.75
+      },
+      "10 still periods per day": {
+        "detected": 1.0,
+        "false_triggers_per_min": 2.2083333333333335
+      },
+      "all silent trials": {
+        "detected": 1.0,
+        "false_triggers_per_min": 0.5416666666666666
+      },
+      "other people only": {
+        "detected": 1.0,
+        "false_triggers_per_min": 0.8333333333333334
+      }
+    },
+    "sub-03": {
+      "5 still periods per day": {
+        "detected": 1.0,
+        "false_triggers_per_min": 0.3
+      },
+      "10 still periods per day": {
+        "detected": 1.0,
+        "false_triggers_per_min": 0.3
+      },
+      "all silent trials": {
+        "detected": 1.0,
+        "false_triggers_per_min": 0.15
+      },
+      "other people only": {
+        "detected": 1.0,
+        "false_triggers_per_min": 0.4
+      }
+    },
+    "sub-04": {
+      "5 still periods per day": {
+        "detected": 1.0,
+        "false_triggers_per_min": 0.2916666666666667
+      },
+      "10 still periods per day": {
+        "detected": 1.0,
+        "false_triggers_per_min": 0.3333333333333333
+      },
+      "all silent trials": {
+        "detected": 1.0,
+        "false_triggers_per_min": 0.0
+      },
+      "other people only": {
+        "detected": 1.0,
+        "false_triggers_per_min": 0.3333333333333333
+      }
+    },
+    "sub-05": {
+      "5 still periods per day": {
+        "detected": 1.0,
+        "false_triggers_per_min": 6.291666666666667
+      },
+      "10 still periods per day": {
+        "detected": 1.0,
+        "false_triggers_per_min": 2.875
+      },
+      "all silent trials": {
+        "detected": 1.0,
+        "false_triggers_per_min": 0.125
+      },
+      "other people only": {
+        "detected": 1.0,
+        "false_triggers_per_min": 10.666666666666666
+      }
+    },
+    "sub-06": {
+      "5 still periods per day": {
+        "detected": 1.0,
+        "false_triggers_per_min": 0.6018518518518519
+      },
+      "10 still periods per day": {
+        "detected": 1.0,
+        "false_triggers_per_min": 0.6481481481481481
+      },
+      "all silent trials": {
+        "detected": 1.0,
+        "false_triggers_per_min": 0.23148148148148145
+      },
+      "other people only": {
+        "detected": 1.0,
+        "false_triggers_per_min": 0.32407407407407407
+      }
+    },
+    "sub-07": {
+      "5 still periods per day": {
+        "detected": 1.0,
+        "false_triggers_per_min": 0.08333333333333333
+      },
+      "10 still periods per day": {
+        "detected": 1.0,
+        "false_triggers_per_min": 0.0
+      },
+      "all silent trials": {
+        "detected": 1.0,
+        "false_triggers_per_min": 0.0
+      },
+      "other people only": {
+        "detected": 1.0,
+        "false_triggers_per_min": 0.125
+      }
+    },
+    "sub-08": {
+      "5 still periods per day": {
+        "detected": 1.0,
+        "false_triggers_per_min": 1.15
+      },
+      "10 still periods per day": {
+        "detected": 1.0,
+        "false_triggers_per_min": 0.65
+      },
+      "all silent trials": {
+        "detected": 1.0,
+        "false_triggers_per_min": 0.15
+      },
+      "other people only": {
+        "detected": 1.0,
+        "false_triggers_per_min": 0.25
+      }
+    },
+    "sub-09": {
+      "5 still periods per day": {
+        "detected": 1.0,
+        "false_triggers_per_min": 0.4583333333333333
+      },
+      "10 still periods per day": {
+        "detected": 1.0,
+        "false_triggers_per_min": 0.16666666666666666
+      },
+      "all silent trials": {
+        "detected": 1.0,
+        "false_triggers_per_min": 0.041666666666666664
+      },
+      "other people only": {
+        "detected": 1.0,
+        "false_triggers_per_min": 0.125
+      }
+    },
+    "sub-10": {
+      "5 still periods per day": {
+        "detected": 1.0,
+        "false_triggers_per_min": 1.4166666666666667
+      },
+      "10 still periods per day": {
+        "detected": 1.0,
+        "false_triggers_per_min": 1.3333333333333333
+      },
+      "all silent trials": {
+        "detected": 1.0,
+        "false_triggers_per_min": 0.375
+      },
+      "other people only": {
+        "detected": 1.0,
+        "false_triggers_per_min": 1.9583333333333333
+      }
+    }
+  },
+  "summary": {
+    "5 still periods per day": {
+      "detected_mean": 1.0,
+      "detected_min": 1.0,
+      "false_per_min_mean": 1.4893518518518518,
+      "false_per_min_max": 6.291666666666667
+    },
+    "10 still periods per day": {
+      "detected_mean": 1.0,
+      "detected_min": 1.0,
+      "false_per_min_mean": 1.0314814814814817,
+      "false_per_min_max": 2.875
+    },
+    "all silent trials": {
+      "detected_mean": 0.999,
+      "detected_min": 0.99,
+      "false_per_min_mean": 0.21648148148148144,
+      "false_per_min_max": 0.55
+    },
+    "other people only": {
+      "detected_mean": 1.0,
+      "detected_min": 1.0,
+      "false_per_min_mean": 1.676574074074074,
+      "false_per_min_max": 10.666666666666666
+    }
+  }
+}
