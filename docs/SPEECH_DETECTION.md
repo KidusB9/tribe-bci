@@ -45,13 +45,32 @@ A self-paced mode looks feasible: the person mouths a word whenever they want, t
 
 The most relevant open dataset found for the silent-speech gap is the EMG recordings from Gaddy and Klein (2020), [Zenodo record 4064409](https://zenodo.org/records/4064409), licensed CC BY 4.0: 8 facial electrodes during both silent (mouthed) and voiced sentences from one speaker, about 3.9 GB. It has sentences rather than four words, so it needs its own test design. A 2025 study of a larger silent-articulation set (arXiv 2502.05762) also releases data from one healthy speaker, but the paper does not state its licence, so it is not used here.
 
+## How much sitting still does it need?
+
+The results above train on about 160 silent trials per training day. A person calibrating at home records far fewer still periods, so [`speech_detect.py --analysis calibration`](../reverse_bci/experiments/speech_detect.py) keeps every spoken attempt but only a few silent trials per training day, and [`speech_detect_fixes.py`](../reverse_bci/experiments/speech_detect_fixes.py) tests two fixes. Results: [calibration](../results/speech_detect_calibration.json), [fixes](../results/speech_detect_fixes.json).
+
+| Still periods per calibration day (3 s each) | Spoken attempts caught | False starts per minute of silence | Worst person |
+|:--|--:|--:|--:|
+| All silent trials, about 160 | 99.9% | 0.22 | 0.55 |
+| 10 | 100% | 1.03 | 2.75 |
+| 10, balanced, stricter trigger | 100% | 0.56 | 1.33 |
+| 20, balanced | 100% | 0.69 | 1.67 |
+| **20, balanced, stricter trigger** | **99.9%** | **0.38** | **0.88** |
+| None: a detector trained on the other nine people | 100% | 1.68 | 10.67 |
+
+- **Too little still recording makes the detector jumpy.** With 10 still periods a day, it fires about once a minute while the person sits still, five times as often as with all the silent trials.
+- **Two fixes together recover most of it.** "Balanced" repeats the still windows so they weigh as much as the word attempts in training. "Stricter" fires only after three windows in a row at p ≥ 0.95 instead of two at 0.8, which adds a quarter of a second. With 20 still periods a day, one minute of recording, false starts fall to 0.38 a minute, about one every 2.6 minutes, and 99.9% of attempts are still caught, about 1.5 s after the person starts.
+- **Other people's recordings are not enough on their own.** A detector trained only on the other nine people catches every attempt, but fires 1.7 times a minute on average and 10.7 times a minute for one person.
+
+The live app uses the best setting: 20 still periods per calibration day (`--still 20`), balanced training and the stricter trigger.
+
 ## Using it
 
-Calibration now also records 10 short periods of sitting still (change with `--still`). With at least one such calibration day in the profile, the phrase board can run without pressing Enter:
+Calibration now also records 20 short periods of sitting still, one minute in all (change with `--still`). With at least one such calibration day in the profile, the phrase board can run without pressing Enter:
 
 ```bash
 python -m reverse_bci.speller.app headset --headset lsl --channels 0 1 --mains 60 \
     --profile me.npz --self-paced use
 ```
 
-The board then waits, and starts reading when the person begins to mouth a word. The attempt is cut to start at the estimated onset (1.25 s before the detector fires) and last 3 seconds, like a cued attempt. The phrase board's usual confirmation before speaking still applies. How well the onset estimate lines up with a cued attempt is one of the things the live test should check.
+The board then waits, and starts reading when the person begins to mouth a word. The attempt is cut to start at the estimated onset (1.5 s before the detector fires) and last 3 seconds, like a cued attempt. The phrase board's usual confirmation before speaking still applies. How well the onset estimate lines up with a cued attempt is one of the things the live test should check.

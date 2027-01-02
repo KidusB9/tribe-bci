@@ -215,7 +215,7 @@ class Recorder:
 def wait_for_speech(rec, detector, *, sleep=time.sleep, timeout_s=None, epoch_s=3.0) -> np.ndarray | None:
     """Watch the stream until the person starts to speak, then return that attempt.
 
-    The detector fires about 1.25 s after speech starts, so the epoch is cut
+    The detector fires about 1.5 s after speech starts, so the epoch is cut
     to start at the estimated onset and last `epoch_s` seconds, like a cued
     attempt. Returns None after `timeout_s` seconds with no speech.
     """
@@ -659,7 +659,7 @@ def main():
     h.add_argument("--per-word", type=int, default=20)
     h.add_argument("--history", default=None,
                    help="in spell mode, a file of earlier messages to offer again and learn words from")
-    h.add_argument("--still", type=int, default=10,
+    h.add_argument("--still", type=int, default=20,
                    help="still periods to record during calibration, for --self-paced")
     h.add_argument("--self-paced", action="store_true",
                    help="in use mode, start reading when you begin to speak instead of on Enter")

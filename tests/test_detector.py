@@ -9,7 +9,7 @@ def test_windows_shape():
 
 
 def test_onset_tracker_fires_once_per_run():
-    t = OnsetTracker(0.8)
+    t = OnsetTracker(0.8, run=2)
     fired = [t.step(p) for p in [0.9, 0.1, 0.9, 0.9, 0.95, 0.2, 0.85, 0.9]]
     assert fired == [False, False, False, True, False, False, False, True]
 
@@ -60,7 +60,7 @@ class _LoudDetector:
     delay_s = 1.25
 
     def tracker(self):
-        return OnsetTracker(0.8)
+        return OnsetTracker(0.8, run=2)
 
     def proba(self, w):
         return float(np.abs(w).mean() > 1.0)

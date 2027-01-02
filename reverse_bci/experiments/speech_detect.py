@@ -39,6 +39,12 @@ Run::
 
     python -m reverse_bci.experiments.speech_detect --data /path/to/ds003626 \\
         --jobs 4 --out results/speech_detect.json
+
+``--analysis calibration`` asks how much of the person's own "sitting
+still" recording the detector needs: it keeps all spoken attempts from the
+training days but only 5 or 10 silent trials per training day (the live
+app records 10 still periods per calibration day by default), and also
+tests a detector trained only on the other nine people.
 """
 from __future__ import annotations
 
@@ -169,6 +175,77 @@ def _job(args):
     return analyse(*args)
 
 
+STILL_PER_DAY = (5, 10)
+
+
+def _load_mouth(data_dir, subject):
+    Xs, _, ses_s, sfreq, _ = load_sensors(data_dir, subject, "pronounced", "mouth")
+    silent = [load_sensors(data_dir, subject, c, "mouth") for c in SILENT]
+    return (Xs, ses_s, np.concatenate([q[0] for q in silent]),
+            np.concatenate([q[2] for q in silent]), sfreq)
+
+
+def _score(P_s, P_q, starts, minutes, n_speak, thr=0.8):
+    h, lat, f = score_day(P_s, P_q, starts, thr)
+    return h, f
+
+
+def analyse_calibration(data, subject, seed=0, others_per_person=20):
+    Xs, ses_s, Xq, ses_q, sfreq = data[subject]
+    Ws, starts = windows(Xs, sfreq)
+    Wq, _ = windows(Xq, sfreq)
+    rng = np.random.default_rng(seed + subject)
+    variants = [f"{n} still periods per day" for n in STILL_PER_DAY] + ["all silent trials", "other people only"]
+    hit, false = dict.fromkeys(variants, 0), dict.fromkeys(variants, 0)
+    # Detector from the other nine people, fitted once.
+    oW, oy = [], []
+    for s, (xs, _, xq, _, _) in data.items():
+        if s == subject:
+            continue
+        i = rng.choice(len(xs), min(others_per_person, len(xs)), replace=False)
+        j = rng.choice(len(xq), min(others_per_person, len(xq)), replace=False)
+        oW += [windows(xs[i], sfreq)[0], windows(xq[j], sfreq)[0]]
+        oy += [np.ones(len(i), int), np.zeros(len(j), int)]
+    oW, oy = np.concatenate(oW), np.concatenate(oy)
+    for today in np.unique(ses_s):
+        te_s, te_q = ses_s == today, ses_q == today
+        Wte = np.concatenate([Ws[te_s], Wq[te_q]])
+        for v in variants:
+            if v == "other people only":
+                P = _detector_probs("minirocket", oW, oy, Wte, sfreq, seed)
+            else:
+                keep = []
+                for d in np.unique(ses_q[~te_q]):
+                    idx = np.flatnonzero(ses_q == d)
+                    n = len(idx) if v == "all silent trials" else int(v.split()[0])
+                    keep += list(rng.choice(idx, min(n, len(idx)), replace=False))
+                keep = np.array(keep)
+                Wtr = np.concatenate([Ws[~te_s], Wq[keep]])
+                ytr = np.r_[np.ones((~te_s).sum(), int), np.zeros(len(keep), int)]
+                P = _detector_probs("minirocket", Wtr, ytr, Wte, sfreq, seed)
+            h, f = _score(P[:te_s.sum()], P[te_s.sum():], starts, None, None)
+            hit[v] += h
+            false[v] += f
+    minutes = len(Xq) * (Xq.shape[-1] / sfreq) / 60.0
+    return subject, {v: {"detected": hit[v] / len(Xs), "false_triggers_per_min": false[v] / minutes}
+                     for v in variants}
+
+
+def _cal_job(args):
+    return analyse_calibration(*args)
+
+
+def summarise_calibration(res):
+    subs = sorted(res)
+    out = {}
+    for v in res[subs[0]]:
+        d = np.array([res[s][v]["detected"] for s in subs])
+        f = np.array([res[s][v]["false_triggers_per_min"] for s in subs])
+        out[v] = {"detected_mean": float(d.mean()), "detected_min": float(d.min()),
+                  "false_per_min_mean": float(f.mean()), "false_per_min_max": float(f.max())}
+    return out
+
+
 def summarise(results, thr="0.8"):
     subs = sorted(results)
     summ = {}
@@ -196,7 +273,22 @@ def main(argv=None):
     ap.add_argument("--subjects", type=int, nargs="+", default=list(range(1, 11)))
     ap.add_argument("--jobs", type=int, default=1)
     ap.add_argument("--out", default="results/speech_detect.json")
+    ap.add_argument("--analysis", default="main", choices=["main", "calibration"])
     a = ap.parse_args(argv)
+    if a.analysis == "calibration":
+        data = {s: _load_mouth(a.data, s) for s in a.subjects}
+        jobs = [(data, s) for s in a.subjects]
+        res = {}
+        with ProcessPoolExecutor(max(1, a.jobs)) as ex:
+            for s, v in ex.map(_cal_job, jobs):
+                res[s] = v
+                print(s, json.dumps(v), flush=True)
+        res = {f"sub-{s:02d}": v for s, v in res.items()}
+        out = {"per_subject": res, "summary": summarise_calibration(res)}
+        Path(a.out).parent.mkdir(parents=True, exist_ok=True)
+        Path(a.out).write_text(json.dumps(out, indent=2))
+        print(json.dumps(out["summary"], indent=2))
+        return
     jobs = [(a.data, s) for s in a.subjects]
     if a.jobs > 1:
         with ProcessPoolExecutor(a.jobs) as ex:
