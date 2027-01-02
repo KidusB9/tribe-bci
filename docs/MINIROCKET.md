@@ -64,6 +64,12 @@ days.
 
 - **Imagined speech stays at chance:** 26.3% with MiniRocket against 25.7%
   with band power on the same two electrodes (p = 0.51).
+- **All 8 face electrodes do not find it either.** With MiniRocket and
+  per-trial scaling, inner speech reads 26.3% (p = .22 against chance) and
+  visualized words 27.8% (p = .28), against 22.4% and 23.0% with shuffled
+  labels. One person reaches 50% on visualized words, which may be small
+  movements and would need its own check; no one else passes 32%. So this
+  dataset shows no measurable muscle trace of unspoken words.
 - **Starting without calibration** improved from 64.6% to 69.2% on average,
   but only for 6 of 10 people (p = 0.38), so other people's recordings are
   still only a stopgap. See below for what helps a little.
