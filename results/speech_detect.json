@@ -1,0 +1,652 @@
+{
+  "per_subject": {
+    "sub-01": {
+      "n_spoken": 100,
+      "n_silent": 400,
+      "silent_minutes": 20.0,
+      "minirocket": {
+        "0.5": {
+          "detected": 1.0,
+          "median_latency_s": 1.25,
+          "false_triggers_per_min": 0.75
+        },
+        "0.8": {
+          "detected": 0.99,
+          "median_latency_s": 1.25,
+          "false_triggers_per_min": 0.6
+        },
+        "0.9": {
+          "detected": 0.99,
+          "median_latency_s": 1.25,
+          "false_triggers_per_min": 0.6
+        }
+      },
+      "band power": {
+        "0.5": {
+          "detected": 0.99,
+          "median_latency_s": 1.25,
+          "false_triggers_per_min": 0.8
+        },
+        "0.8": {
+          "detected": 0.93,
+          "median_latency_s": 1.25,
+          "false_triggers_per_min": 0.65
+        },
+        "0.9": {
+          "detected": 0.91,
+          "median_latency_s": 1.25,
+          "false_triggers_per_min": 0.6
+        }
+      },
+      "minirocket, shuffled": {
+        "0.5": {
+          "detected": 0.26,
+          "median_latency_s": 2.0,
+          "false_triggers_per_min": 5.65
+        },
+        "0.8": {
+          "detected": 0.23,
+          "median_latency_s": 2.0,
+          "false_triggers_per_min": 4.35
+        },
+        "0.9": {
+          "detected": 0.18,
+          "median_latency_s": 2.125,
+          "false_triggers_per_min": 3.4
+        }
+      },
+      "gated 5-way": {
+        "0.5": 0.966,
+        "0.8": 0.97,
+        "0.9": 0.97
+      },
+      "gated 5-way chance": 0.8
+    },
+    "sub-02": {
+      "n_spoken": 120,
+      "n_silent": 480,
+      "silent_minutes": 24.0,
+      "minirocket": {
+        "0.5": {
+          "detected": 1.0,
+          "median_latency_s": 1.25,
+          "false_triggers_per_min": 0.5416666666666666
+        },
+        "0.8": {
+          "detected": 1.0,
+          "median_latency_s": 1.25,
+          "false_triggers_per_min": 0.5
+        },
+        "0.9": {
+          "detected": 1.0,
+          "median_latency_s": 1.25,
+          "false_triggers_per_min": 0.4583333333333333
+        }
+      },
+      "band power": {
+        "0.5": {
+          "detected": 1.0,
+          "median_latency_s": 1.25,
+          "false_triggers_per_min": 0.4583333333333333
+        },
+        "0.8": {
+          "detected": 1.0,
+          "median_latency_s": 1.25,
+          "false_triggers_per_min": 0.375
+        },
+        "0.9": {
+          "detected": 0.9916666666666667,
+          "median_latency_s": 1.25,
+          "false_triggers_per_min": 0.2916666666666667
+        }
+      },
+      "minirocket, shuffled": {
+        "0.5": {
+          "detected": 0.375,
+          "median_latency_s": 2.25,
+          "false_triggers_per_min": 5.458333333333333
+        },
+        "0.8": {
+          "detected": 0.30833333333333335,
+          "median_latency_s": 2.25,
+          "false_triggers_per_min": 4.583333333333333
+        },
+        "0.9": {
+          "detected": 0.25,
+          "median_latency_s": 2.25,
+          "false_triggers_per_min": 4.083333333333333
+        }
+      },
+      "gated 5-way": {
+        "0.5": 0.9783333333333334,
+        "0.8": 0.9783333333333334,
+        "0.9": 0.98
+      },
+      "gated 5-way chance": 0.8
+    },
+    "sub-03": {
+      "n_spoken": 100,
+      "n_silent": 400,
+      "silent_minutes": 20.0,
+      "minirocket": {
+        "0.5": {
+          "detected": 1.0,
+          "median_latency_s": 1.25,
+          "false_triggers_per_min": 0.15
+        },
+        "0.8": {
+          "detected": 1.0,
+          "median_latency_s": 1.25,
+          "false_triggers_per_min": 0.15
+        },
+        "0.9": {
+          "detected": 1.0,
+          "median_latency_s": 1.25,
+          "false_triggers_per_min": 0.15
+        }
+      },
+      "band power": {
+        "0.5": {
+          "detected": 1.0,
+          "median_latency_s": 1.25,
+          "false_triggers_per_min": 0.2
+        },
+        "0.8": {
+          "detected": 1.0,
+          "median_latency_s": 1.25,
+          "false_triggers_per_min": 0.15
+        },
+        "0.9": {
+          "detected": 1.0,
+          "median_latency_s": 1.25,
+          "false_triggers_per_min": 0.15
+        }
+      },
+      "minirocket, shuffled": {
+        "0.5": {
+          "detected": 0.28,
+          "median_latency_s": 1.75,
+          "false_triggers_per_min": 4.65
+        },
+        "0.8": {
+          "detected": 0.24,
+          "median_latency_s": 1.75,
+          "false_triggers_per_min": 3.65
+        },
+        "0.9": {
+          "detected": 0.21,
+          "median_latency_s": 2.0,
+          "false_triggers_per_min": 3.0
+        }
+      },
+      "gated 5-way": {
+        "0.5": 0.992,
+        "0.8": 0.992,
+        "0.9": 0.992
+      },
+      "gated 5-way chance": 0.8
+    },
+    "sub-04": {
+      "n_spoken": 120,
+      "n_silent": 480,
+      "silent_minutes": 24.0,
+      "minirocket": {
+        "0.5": {
+          "detected": 1.0,
+          "median_latency_s": 1.25,
+          "false_triggers_per_min": 0.0
+        },
+        "0.8": {
+          "detected": 1.0,
+          "median_latency_s": 1.25,
+          "false_triggers_per_min": 0.0
+        },
+        "0.9": {
+          "detected": 1.0,
+          "median_latency_s": 1.25,
+          "false_triggers_per_min": 0.0
+        }
+      },
+      "band power": {
+        "0.5": {
+          "detected": 0.7666666666666667,
+          "median_latency_s": 1.25,
+          "false_triggers_per_min": 0.125
+        },
+        "0.8": {
+          "detected": 0.7,
+          "median_latency_s": 1.25,
+          "false_triggers_per_min": 0.041666666666666664
+        },
+        "0.9": {
+          "detected": 0.6916666666666667,
+          "median_latency_s": 1.25,
+          "false_triggers_per_min": 0.0
+        }
+      },
+      "minirocket, shuffled": {
+        "0.5": {
+          "detected": 0.4166666666666667,
+          "median_latency_s": 1.5,
+          "false_triggers_per_min": 5.958333333333333
+        },
+        "0.8": {
+          "detected": 0.38333333333333336,
+          "median_latency_s": 1.5,
+          "false_triggers_per_min": 4.791666666666667
+        },
+        "0.9": {
+          "detected": 0.3416666666666667,
+          "median_latency_s": 1.5,
+          "false_triggers_per_min": 4.166666666666667
+        }
+      },
+      "gated 5-way": {
+        "0.5": 0.9983333333333333,
+        "0.8": 0.9983333333333333,
+        "0.9": 0.9983333333333333
+      },
+      "gated 5-way chance": 0.8
+    },
+    "sub-05": {
+      "n_spoken": 120,
+      "n_silent": 480,
+      "silent_minutes": 24.0,
+      "minirocket": {
+        "0.5": {
+          "detected": 1.0,
+          "median_latency_s": 1.25,
+          "false_triggers_per_min": 0.16666666666666666
+        },
+        "0.8": {
+          "detected": 0.9916666666666667,
+          "median_latency_s": 1.25,
+          "false_triggers_per_min": 0.08333333333333333
+        },
+        "0.9": {
+          "detected": 0.9916666666666667,
+          "median_latency_s": 1.25,
+          "false_triggers_per_min": 0.08333333333333333
+        }
+      },
+      "band power": {
+        "0.5": {
+          "detected": 0.0,
+          "median_latency_s": null,
+          "false_triggers_per_min": 0.0
+        },
+        "0.8": {
+          "detected": 0.0,
+          "median_latency_s": null,
+          "false_triggers_per_min": 0.0
+        },
+        "0.9": {
+          "detected": 0.0,
+          "median_latency_s": null,
+          "false_triggers_per_min": 0.0
+        }
+      },
+      "minirocket, shuffled": {
+        "0.5": {
+          "detected": 0.24166666666666667,
+          "median_latency_s": 2.25,
+          "false_triggers_per_min": 5.5
+        },
+        "0.8": {
+          "detected": 0.19166666666666668,
+          "median_latency_s": 2.25,
+          "false_triggers_per_min": 4.333333333333333
+        },
+        "0.9": {
+          "detected": 0.16666666666666666,
+          "median_latency_s": 2.0,
+          "false_triggers_per_min": 3.7916666666666665
+        }
+      },
+      "gated 5-way": {
+        "0.5": 0.9716666666666667,
+        "0.8": 0.9733333333333334,
+        "0.9": 0.9733333333333334
+      },
+      "gated 5-way chance": 0.8
+    },
+    "sub-06": {
+      "n_spoken": 108,
+      "n_silent": 432,
+      "silent_minutes": 21.6,
+      "minirocket": {
+        "0.5": {
+          "detected": 1.0,
+          "median_latency_s": 1.25,
+          "false_triggers_per_min": 0.27777777777777773
+        },
+        "0.8": {
+          "detected": 1.0,
+          "median_latency_s": 1.25,
+          "false_triggers_per_min": 0.23148148148148145
+        },
+        "0.9": {
+          "detected": 1.0,
+          "median_latency_s": 1.25,
+          "false_triggers_per_min": 0.23148148148148145
+        }
+      },
+      "band power": {
+        "0.5": {
+          "detected": 1.0,
+          "median_latency_s": 1.25,
+          "false_triggers_per_min": 0.27777777777777773
+        },
+        "0.8": {
+          "detected": 1.0,
+          "median_latency_s": 1.25,
+          "false_triggers_per_min": 0.27777777777777773
+        },
+        "0.9": {
+          "detected": 1.0,
+          "median_latency_s": 1.25,
+          "false_triggers_per_min": 0.27777777777777773
+        }
+      },
+      "minirocket, shuffled": {
+        "0.5": {
+          "detected": 0.3148148148148148,
+          "median_latency_s": 1.75,
+          "false_triggers_per_min": 5.787037037037036
+        },
+        "0.8": {
+          "detected": 0.2777777777777778,
+          "median_latency_s": 1.875,
+          "false_triggers_per_min": 4.768518518518518
+        },
+        "0.9": {
+          "detected": 0.23148148148148148,
+          "median_latency_s": 2.0,
+          "false_triggers_per_min": 4.259259259259259
+        }
+      },
+      "gated 5-way": {
+        "0.5": 0.9722222222222222,
+        "0.8": 0.9740740740740741,
+        "0.9": 0.9740740740740741
+      },
+      "gated 5-way chance": 0.8
+    },
+    "sub-07": {
+      "n_spoken": 120,
+      "n_silent": 480,
+      "silent_minutes": 24.0,
+      "minirocket": {
+        "0.5": {
+          "detected": 1.0,
+          "median_latency_s": 1.25,
+          "false_triggers_per_min": 0.0
+        },
+        "0.8": {
+          "detected": 1.0,
+          "median_latency_s": 1.25,
+          "false_triggers_per_min": 0.0
+        },
+        "0.9": {
+          "detected": 1.0,
+          "median_latency_s": 1.25,
+          "false_triggers_per_min": 0.0
+        }
+      },
+      "band power": {
+        "0.5": {
+          "detected": 1.0,
+          "median_latency_s": 1.25,
+          "false_triggers_per_min": 0.125
+        },
+        "0.8": {
+          "detected": 1.0,
+          "median_latency_s": 1.25,
+          "false_triggers_per_min": 0.125
+        },
+        "0.9": {
+          "detected": 1.0,
+          "median_latency_s": 1.25,
+          "false_triggers_per_min": 0.125
+        }
+      },
+      "minirocket, shuffled": {
+        "0.5": {
+          "detected": 0.35,
+          "median_latency_s": 2.0,
+          "false_triggers_per_min": 5.708333333333333
+        },
+        "0.8": {
+          "detected": 0.2833333333333333,
+          "median_latency_s": 2.0,
+          "false_triggers_per_min": 4.833333333333333
+        },
+        "0.9": {
+          "detected": 0.25833333333333336,
+          "median_latency_s": 2.0,
+          "false_triggers_per_min": 4.375
+        }
+      },
+      "gated 5-way": {
+        "0.5": 1.0,
+        "0.8": 1.0,
+        "0.9": 1.0
+      },
+      "gated 5-way chance": 0.8
+    },
+    "sub-08": {
+      "n_spoken": 100,
+      "n_silent": 400,
+      "silent_minutes": 20.0,
+      "minirocket": {
+        "0.5": {
+          "detected": 1.0,
+          "median_latency_s": 1.25,
+          "false_triggers_per_min": 0.2
+        },
+        "0.8": {
+          "detected": 1.0,
+          "median_latency_s": 1.25,
+          "false_triggers_per_min": 0.15
+        },
+        "0.9": {
+          "detected": 1.0,
+          "median_latency_s": 1.25,
+          "false_triggers_per_min": 0.15
+        }
+      },
+      "band power": {
+        "0.5": {
+          "detected": 1.0,
+          "median_latency_s": 1.25,
+          "false_triggers_per_min": 0.5
+        },
+        "0.8": {
+          "detected": 1.0,
+          "median_latency_s": 1.25,
+          "false_triggers_per_min": 0.3
+        },
+        "0.9": {
+          "detected": 1.0,
+          "median_latency_s": 1.25,
+          "false_triggers_per_min": 0.25
+        }
+      },
+      "minirocket, shuffled": {
+        "0.5": {
+          "detected": 0.35,
+          "median_latency_s": 1.5,
+          "false_triggers_per_min": 7.0
+        },
+        "0.8": {
+          "detected": 0.3,
+          "median_latency_s": 1.625,
+          "false_triggers_per_min": 5.5
+        },
+        "0.9": {
+          "detected": 0.27,
+          "median_latency_s": 1.75,
+          "false_triggers_per_min": 4.6
+        }
+      },
+      "gated 5-way": {
+        "0.5": 0.944,
+        "0.8": 0.946,
+        "0.9": 0.946
+      },
+      "gated 5-way chance": 0.8
+    },
+    "sub-09": {
+      "n_spoken": 120,
+      "n_silent": 480,
+      "silent_minutes": 24.0,
+      "minirocket": {
+        "0.5": {
+          "detected": 1.0,
+          "median_latency_s": 1.25,
+          "false_triggers_per_min": 0.041666666666666664
+        },
+        "0.8": {
+          "detected": 1.0,
+          "median_latency_s": 1.25,
+          "false_triggers_per_min": 0.041666666666666664
+        },
+        "0.9": {
+          "detected": 1.0,
+          "median_latency_s": 1.25,
+          "false_triggers_per_min": 0.041666666666666664
+        }
+      },
+      "band power": {
+        "0.5": {
+          "detected": 1.0,
+          "median_latency_s": 1.25,
+          "false_triggers_per_min": 0.6666666666666666
+        },
+        "0.8": {
+          "detected": 1.0,
+          "median_latency_s": 1.25,
+          "false_triggers_per_min": 0.4166666666666667
+        },
+        "0.9": {
+          "detected": 1.0,
+          "median_latency_s": 1.25,
+          "false_triggers_per_min": 0.375
+        }
+      },
+      "minirocket, shuffled": {
+        "0.5": {
+          "detected": 0.43333333333333335,
+          "median_latency_s": 1.875,
+          "false_triggers_per_min": 6.625
+        },
+        "0.8": {
+          "detected": 0.36666666666666664,
+          "median_latency_s": 2.0,
+          "false_triggers_per_min": 5.041666666666667
+        },
+        "0.9": {
+          "detected": 0.3416666666666667,
+          "median_latency_s": 2.0,
+          "false_triggers_per_min": 4.5
+        }
+      },
+      "gated 5-way": {
+        "0.5": 0.9983333333333333,
+        "0.8": 0.9983333333333333,
+        "0.9": 0.9983333333333333
+      },
+      "gated 5-way chance": 0.8
+    },
+    "sub-10": {
+      "n_spoken": 120,
+      "n_silent": 480,
+      "silent_minutes": 24.0,
+      "minirocket": {
+        "0.5": {
+          "detected": 1.0,
+          "median_latency_s": 1.25,
+          "false_triggers_per_min": 0.5
+        },
+        "0.8": {
+          "detected": 1.0,
+          "median_latency_s": 1.25,
+          "false_triggers_per_min": 0.375
+        },
+        "0.9": {
+          "detected": 1.0,
+          "median_latency_s": 1.25,
+          "false_triggers_per_min": 0.3333333333333333
+        }
+      },
+      "band power": {
+        "0.5": {
+          "detected": 1.0,
+          "median_latency_s": 1.25,
+          "false_triggers_per_min": 0.9583333333333334
+        },
+        "0.8": {
+          "detected": 1.0,
+          "median_latency_s": 1.25,
+          "false_triggers_per_min": 0.7916666666666666
+        },
+        "0.9": {
+          "detected": 1.0,
+          "median_latency_s": 1.25,
+          "false_triggers_per_min": 0.6666666666666666
+        }
+      },
+      "minirocket, shuffled": {
+        "0.5": {
+          "detected": 0.25833333333333336,
+          "median_latency_s": 2.0,
+          "false_triggers_per_min": 5.583333333333333
+        },
+        "0.8": {
+          "detected": 0.18333333333333332,
+          "median_latency_s": 2.25,
+          "false_triggers_per_min": 4.833333333333333
+        },
+        "0.9": {
+          "detected": 0.15833333333333333,
+          "median_latency_s": 2.25,
+          "false_triggers_per_min": 4.208333333333333
+        }
+      },
+      "gated 5-way": {
+        "0.5": 0.9766666666666667,
+        "0.8": 0.98,
+        "0.9": 0.9833333333333333
+      },
+      "gated 5-way chance": 0.8
+    }
+  },
+  "summary": {
+    "minirocket": {
+      "detected_mean": 0.9981666666666668,
+      "detected_min": 0.99,
+      "false_per_min_mean": 0.21314814814814814,
+      "false_per_min_max": 0.6
+    },
+    "band power": {
+      "detected_mean": 0.8629999999999999,
+      "detected_min": 0.0,
+      "false_per_min_mean": 0.3127777777777777,
+      "false_per_min_max": 0.7916666666666666
+    },
+    "minirocket, shuffled": {
+      "detected_mean": 0.2764444444444444,
+      "detected_min": 0.18333333333333332,
+      "false_per_min_mean": 4.6685185185185185,
+      "false_per_min_max": 5.5
+    },
+    "gated 5-way": {
+      "mean": 0.9810407407407407,
+      "min": 0.946,
+      "chance_mean": 0.8,
+      "wilcoxon_p": 0.0009765625
+    },
+    "threshold": 0.8,
+    "minirocket_vs_band_power_detected_p": 0.25
+  }
+}
