@@ -36,6 +36,20 @@ def _require_aeon():
     return MiniRocket
 
 
+def per_trial_scale(X) -> np.ndarray:
+    """Divide each electrode of each attempt by its own standard deviation.
+
+    An electrode that sits a little further from the muscle, or a board with
+    another gain, changes the signal's size but not its shape over time.
+    Scaling each attempt removes the size, which on held-out days of
+    ds003626 keeps accuracy at 94.9% when one electrode is at half strength
+    (81.7% without), at no cost on clean data (see docs/ROBUSTNESS.md).
+    """
+    X = np.asarray(X, dtype=np.float64)
+    s = X.std(axis=-1, keepdims=True)
+    return X / np.where(s > 0, s, 1.0)
+
+
 class RocketFeatures:
     """Fixed random-convolution features. ``fit`` uses signals only, never labels."""
 
