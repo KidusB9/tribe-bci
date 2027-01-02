@@ -205,6 +205,33 @@ class Recorder:
         a, b = int(start * self.sfreq), int(stop * self.sfreq)
         return data[:, a:b]
 
+    def recent(self, seconds: float) -> np.ndarray:
+        """The last `seconds` of the stream, without waiting or clearing."""
+        n = int(seconds * self.sfreq)
+        data = np.array(self.buf).T
+        return data[:, -n:] if data.size else data
+
+
+def wait_for_speech(rec, detector, *, sleep=time.sleep, timeout_s=None, epoch_s=3.0) -> np.ndarray | None:
+    """Watch the stream until the person starts to speak, then return that attempt.
+
+    The detector fires about 1.25 s after speech starts, so the epoch is cut
+    to start at the estimated onset and last `epoch_s` seconds, like a cued
+    attempt. Returns None after `timeout_s` seconds with no speech.
+    """
+    from .detector import STEP_S
+    tracker, waited = detector.tracker(), 0.0
+    while timeout_s is None or waited < timeout_s:
+        sleep(STEP_S)
+        waited += STEP_S
+        w = rec.recent(1.0)
+        if w.size == 0 or w.shape[-1] < int(0.5 * rec.sfreq):
+            continue
+        if tracker.step(detector.proba(remove_mains(w, rec.sfreq, getattr(rec, "mains", None)))):
+            sleep(max(0.0, epoch_s - detector.delay_s))
+            return rec.recent(epoch_s)
+    return None
+
 
 def remove_mains(x: np.ndarray, sfreq: float, mains: float | None) -> np.ndarray:
     """Notch out mains hum and its harmonics below the Nyquist frequency."""
@@ -292,6 +319,14 @@ def _cued(rec, word_index, prompt=print):
     return _features(rec, _cued_epoch(rec, word_index, prompt))
 
 
+def _load_still(path) -> np.ndarray:
+    """Recordings of sitting still, used by the self-paced speech detector."""
+    if path is None or not Path(path).exists():
+        return np.zeros((0, 0, 0))
+    d = np.load(path)
+    return d["S"] if "S" in d.files else np.zeros((0, 0, 0))
+
+
 def _load_profile(path):
     """Features, labels, days and raw attempts (empty for profiles made before raw attempts were kept)."""
     if not Path(path).exists():
@@ -301,8 +336,10 @@ def _load_profile(path):
     return d["F"], d["y"], d["day"], X
 
 
-def _save_profile(path, F, y, day, X=None):
+def _save_profile(path, F, y, day, X=None, S=None):
     extra = {} if X is None or len(X) == 0 else {"X": np.asarray(X, np.float32)}
+    if S is not None and len(S):
+        extra["S"] = np.asarray(S, np.float32)
     np.savez(path, F=np.asarray(F), y=np.asarray(y), day=np.asarray(day), **extra)
 
 
@@ -377,8 +414,10 @@ def run_headset(a):
         return
     F, y, day, X = _load_profile(a.profile)
     today = int(day.max()) + 1 if len(day) else 1
-    new_F, new_y, new_X = [], [], []
+    new_F, new_y, new_X, new_S = [], [], [], []
+    S = _load_still(a.profile)
     feat = None
+    n_epoch = int(3.5 * rec.sfreq) - int(0.5 * rec.sfreq)
 
     def record(epoch, label):
         new_X.append(fixed_length(epoch, int(3.5 * rec.sfreq) - int(0.5 * rec.sfreq)))
@@ -386,10 +425,16 @@ def run_headset(a):
         new_y.append(int(label))
     try:
         if a.mode == "calibrate":
-            order = np.random.default_rng().permutation(np.repeat(np.arange(4), a.per_word))
+            order = np.random.default_rng().permutation(
+                np.r_[np.repeat(np.arange(4), a.per_word), -np.ones(a.still, int)])
             for k in order:
-                record(_cued_epoch(rec, int(k)), k)
-            print(f"Recorded {len(order)} attempts for day {today}.")
+                if k < 0:
+                    print("\n   Keep your face relaxed and still, breathe normally.")
+                    time.sleep(1.5)
+                    new_S.append(fixed_length(rec.epoch(), n_epoch))
+                else:
+                    record(_cued_epoch(rec, int(k)), k)
+            print(f"Recorded {len(order) - a.still} attempts and {a.still} still periods for day {today}.")
             return
         if len(np.unique(day)) < 2:
             raise SystemExit("Record at least two calibration days first (calibrate, on different days).")
@@ -419,10 +464,22 @@ def run_headset(a):
             record(e, k)
             dec.learn(feat(e), int(k), seen=False)
         last = {}
+        detector = None
+        if a.self_paced:
+            if len(S) == 0 or len(X) != len(y):
+                raise SystemExit("Self-paced use needs still periods and raw attempts in the profile. "
+                                 "Record a calibration day with this version first.")
+            from .detector import SpeechDetector
+            detector = SpeechDetector(rec.sfreq).fit(feat._clean(X), feat._clean(S))
+            print("Self-paced: attempt a word whenever you are ready.")
 
         def next_features(session):
-            input("\n   Press Enter, then attempt your word (Ctrl+C to stop). ")
-            last["epoch"] = rec.epoch()
+            if detector is None:
+                input("\n   Press Enter, then attempt your word (Ctrl+C to stop). ")
+                last["epoch"] = rec.epoch()
+            else:
+                rec.buf.clear()
+                last["epoch"] = fixed_length(wait_for_speech(rec, detector), n_epoch)
             return feat(last["epoch"])
 
         def keep(f, label):
@@ -437,6 +494,11 @@ def run_headset(a):
     finally:
         headset.stop_streaming()
         headset.disconnect()
+        if new_S and not new_y:
+            d = np.load(a.profile) if a.profile and Path(a.profile).exists() else None
+            if d is not None:
+                _save_profile(a.profile, d["F"], d["y"], d["day"], d["X"] if "X" in d.files else None,
+                              np.concatenate([S, new_S]) if len(S) else np.array(new_S))
         if new_y:
             nF = np.array(new_F)
             if len(F) and F.shape[1] != nF.shape[1]:
@@ -444,8 +506,10 @@ def run_headset(a):
             F2 = np.concatenate([F, nF]) if len(F) else nF
             X2 = (np.concatenate([X, np.array(new_X)]) if len(X) == len(y) and len(X)
                   else np.array(new_X) if not len(y) else None)
+            S2 = (np.concatenate([S, np.array(new_S)]) if len(S) and new_S
+                  else np.array(new_S) if new_S else S)
             _save_profile(a.profile, F2, np.concatenate([y, new_y]).astype(int),
-                          np.concatenate([day, [today] * len(new_y)]).astype(int), X2)
+                          np.concatenate([day, [today] * len(new_y)]).astype(int), X2, S2)
             print(f"Saved {len(new_y)} labeled attempts to {a.profile}.")
 
 
@@ -548,6 +612,10 @@ def main():
                    help="word for Yes in yesno mode (default: the best pair from calibration)")
     h.add_argument("--no-word", default=None, choices=["up", "down", "right", "left"], help="word for No in yesno mode")
     h.add_argument("--per-word", type=int, default=20)
+    h.add_argument("--still", type=int, default=10,
+                   help="still periods to record during calibration, for --self-paced")
+    h.add_argument("--self-paced", action="store_true",
+                   help="in use mode, start reading when you begin to speak instead of on Enter")
     h.add_argument("--no-adapt", action="store_true",
                    help="use the decoder from earlier days only (the comparison condition of a test)")
     h.add_argument("--log", default=None, help="CSV file to append every attempt to")

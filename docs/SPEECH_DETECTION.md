@@ -44,3 +44,13 @@ A self-paced mode looks feasible: the person mouths a word whenever they want, t
 ## Next data to test on
 
 The most relevant open dataset found for the silent-speech gap is the EMG recordings from Gaddy and Klein (2020), [Zenodo record 4064409](https://zenodo.org/records/4064409), licensed CC BY 4.0: 8 facial electrodes during both silent (mouthed) and voiced sentences from one speaker, about 3.9 GB. It has sentences rather than four words, so it needs its own test design. A 2025 study of a larger silent-articulation set (arXiv 2502.05762) also releases data from one healthy speaker, but the paper does not state its licence, so it is not used here.
+
+## Using it
+
+Calibration now also records 10 short periods of sitting still (change with `--still`). With at least one such calibration day in the profile, the phrase board can run without pressing Enter:
+
+```bash
+python -m reverse_bci.speller.app headset use --headset lsl --lsl-type EXG --profile me.npz --self-paced
+```
+
+The board then waits, and starts reading when the person begins to mouth a word. The attempt is cut to start at the estimated onset (1.25 s before the detector fires) and last 3 seconds, like a cued attempt. The phrase board's usual confirmation before speaking still applies. How well the onset estimate lines up with a cued attempt is one of the things the live test should check.

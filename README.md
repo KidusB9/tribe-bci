@@ -278,6 +278,7 @@ uvicorn start:app --host 0.0.0.0 --port $PORT
 - [x] Starting a new person from other people's recordings, before calibration
 - [x] MiniRocket decoder: 95.2% on spoken words from two electrodes, with no daily warm-up
 - [x] Detecting when someone starts to speak, for a self-paced mode
+- [x] Self-paced phrase board: no Enter key, reading starts when the person speaks
 - [ ] First live test with healthy volunteers ([LIVE_TEST.md](docs/LIVE_TEST.md))
 - [ ] Mouthed and silent words, and the best electrode positions for two-electrode setups
 - [ ] Testing with people who have lost their voice
