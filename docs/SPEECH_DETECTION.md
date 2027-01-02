@@ -73,4 +73,4 @@ python -m reverse_bci.speller.app headset --headset lsl --channels 0 1 --mains 6
     --profile me.npz --self-paced use
 ```
 
-The board then waits, and starts reading when the person begins to mouth a word. The attempt is cut to start at the estimated onset (1.5 s before the detector fires) and last 3 seconds, like a cued attempt. The phrase board's usual confirmation before speaking still applies. How well the onset estimate lines up with a cued attempt is one of the things the live test should check.
+The board then waits, and starts reading when the person begins to mouth a word. `--self-paced` works the same way in `yesno` and `spell` modes, so no mode needs a key press. The attempt is cut to start at the estimated onset (1.5 s before the detector fires) and last 3 seconds, like a cued attempt. The phrase board's usual confirmation before speaking still applies. How well the onset estimate lines up with a cued attempt is one of the things the live test should check.

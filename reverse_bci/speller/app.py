@@ -480,11 +480,29 @@ def run_headset(a):
                 raise SystemExit("No electrode is reading a signal. Run check mode and look at the cables.")
             feat.fit(X)
             F = feat.many(X)
+        detector = None
+        if a.self_paced:
+            if len(S) == 0 or len(X) != len(y):
+                raise SystemExit("Self-paced use needs still periods and raw attempts in the profile. "
+                                 "Record a calibration day with this version first.")
+            from .detector import SpeechDetector
+            detector = SpeechDetector(rec.sfreq).fit(feat._clean(X), feat._clean(S))
+            detector.channels = feat.channels
+            print("Self-paced: attempt a word whenever you are ready.")
+
+        def attempt(prompt):
+            """One attempt: after Enter, or when the person starts to speak."""
+            if detector is None:
+                input(prompt)
+                return rec.epoch()
+            rec.buf.clear()
+            return fixed_length(wait_for_speech(rec, detector), n_epoch)
+
         if a.mode == "yesno":
-            run_yes_no_mode(a, rec, F, y, day, feat)
+            run_yes_no_mode(a, rec, F, y, day, feat, attempt)
             return
         if a.mode == "spell":
-            run_spell_mode(a, rec, F, y, day, feat)
+            run_spell_mode(a, rec, F, y, day, feat, attempt)
             return
         dec = AdaptiveDecoder(factory=feat.factory).fit(F, y, day)
         dec.start_day(adapt=not a.no_adapt)
@@ -498,23 +516,9 @@ def run_headset(a):
             record(e, k)
             dec.learn(feat(e), int(k), seen=False)
         last = {}
-        detector = None
-        if a.self_paced:
-            if len(S) == 0 or len(X) != len(y):
-                raise SystemExit("Self-paced use needs still periods and raw attempts in the profile. "
-                                 "Record a calibration day with this version first.")
-            from .detector import SpeechDetector
-            detector = SpeechDetector(rec.sfreq).fit(feat._clean(X), feat._clean(S))
-            detector.channels = feat.channels
-            print("Self-paced: attempt a word whenever you are ready.")
 
         def next_features(session):
-            if detector is None:
-                input("\n   Press Enter, then attempt your word (Ctrl+C to stop). ")
-                last["epoch"] = rec.epoch()
-            else:
-                rec.buf.clear()
-                last["epoch"] = fixed_length(wait_for_speech(rec, detector), n_epoch)
+            last["epoch"] = attempt("\n   Press Enter, then attempt your word (Ctrl+C to stop). ")
             return feat(last["epoch"])
 
         def keep(f, label):
@@ -562,7 +566,7 @@ def choose_yes_no(F, y, day, yes_word=None, no_word=None, factory=None):
     return w1, w2, score
 
 
-def run_yes_no_mode(a, rec, F, y, day, feat=None):
+def run_yes_no_mode(a, rec, F, y, day, feat=None, attempt=None):
     from .yesno import YesNoDecoder, ask
     factory = feat.factory if feat else None
     yes, no, score = choose_yes_no(F, y, day, a.yes_word, a.no_word, factory)
@@ -570,13 +574,19 @@ def run_yes_no_mode(a, rec, F, y, day, feat=None):
     if score is not None:
         print(f"Best pair on your calibration days: told apart {score:.0%} of the time.")
     print(dec.instructions())
+    read = feat or (lambda e: _features(rec, e))
+    if attempt is None:
+        while True:
+            input("\n   Ask your question, then press Enter (Ctrl+C to stop). ")
+            ask(lambda: read(rec.epoch()), dec, threshold=a.threshold,
+                max_attempts=a.max_attempts, show=print)
+    print("\n   Answer whenever a question is asked (Ctrl+C to stop).")
     while True:
-        input("\n   Ask your question, then press Enter (Ctrl+C to stop). ")
-        ask(lambda: (feat or (lambda e: _features(rec, e)))(rec.epoch()), dec, threshold=a.threshold,
+        ask(lambda: read(attempt("")), dec, threshold=a.threshold,
             max_attempts=a.max_attempts, show=print)
 
 
-def run_spell_mode(a, rec, F, y, day, feat=None):
+def run_spell_mode(a, rec, F, y, day, feat=None, attempt=None):
     """Spell any message: up, down and right pick a group of letters, left goes back."""
     from reverse_bci.selector import EvidenceAccumulator
     from .spelling import History, Spelling
@@ -590,20 +600,23 @@ def run_spell_mode(a, rec, F, y, day, feat=None):
     acc = EvidenceAccumulator(4, a.threshold, a.max_attempts, "abstain")
     names = {0: "UP", 1: "DOWN", 2: "RIGHT", 3: "LEFT"}
     try:
-        _spell_loop(a, rec, feat, dec, adapt, board, acc, names)
+        _spell_loop(a, rec, feat, dec, adapt, board, acc, names, attempt)
     finally:
         if history is not None and board.text.strip():
             history.add(board.text)  # the session's text, offered whole next time
             history.save(a.history)
 
 
-def _spell_loop(a, rec, feat, dec, adapt, board, acc, names):
+def _spell_loop(a, rec, feat, dec, adapt, board, acc, names, attempt=None):
     while True:
         print(f"\n   Text: {board.text}_")
         for d, lab in board.options().items():
             print(f"   {names[d]:>5}: {lab}")
-        input("   Press Enter, then attempt your word (Ctrl+C to stop). ")
-        e = rec.epoch()
+        if attempt is None:
+            input("   Press Enter, then attempt your word (Ctrl+C to stop). ")
+            e = rec.epoch()
+        else:
+            e = attempt("")
         f = feat(e) if feat else _features(rec, e)
         if adapt:
             dec.observe(f)
@@ -662,7 +675,7 @@ def main():
     h.add_argument("--still", type=int, default=20,
                    help="still periods to record during calibration, for --self-paced")
     h.add_argument("--self-paced", action="store_true",
-                   help="in use mode, start reading when you begin to speak instead of on Enter")
+                   help="start reading when you begin to speak instead of on Enter (use, yesno, spell)")
     h.add_argument("--no-adapt", action="store_true",
                    help="use the decoder from earlier days only (the comparison condition of a test)")
     h.add_argument("--log", default=None, help="CSV file to append every attempt to")

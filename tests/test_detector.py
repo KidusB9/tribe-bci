@@ -89,3 +89,37 @@ def test_profile_keeps_still_periods(tmp_path):
     assert _load_still(p).shape == (3, 2, 50)
     assert _load_profile(p)[3].shape == (2, 2, 50)
     assert _load_still(tmp_path / "none.npz").shape == (0, 0, 0)
+
+
+def test_spell_loop_reads_attempts_without_enter(monkeypatch):
+    import builtins
+
+    from reverse_bci.selector import EvidenceAccumulator
+    from reverse_bci.speller import app
+    from reverse_bci.speller.spelling import Spelling
+
+    def no_input(*_):
+        raise AssertionError("self-paced spelling must not wait for Enter")
+    monkeypatch.setattr(builtins, "input", no_input)
+    monkeypatch.setattr(app, "speak", lambda text: None)
+    calls = []
+
+    def attempt(prompt):
+        calls.append(prompt)
+        if len(calls) > 3:
+            raise KeyboardInterrupt
+        return np.zeros((2, 10))
+
+    class Dec:
+        def predict_proba(self, f):
+            return np.array([0.97, 0.01, 0.01, 0.01])
+
+    class A:
+        threshold, max_attempts = 0.9, 6
+    board = Spelling()
+    with pytest.raises(KeyboardInterrupt):
+        app._spell_loop(A(), None, lambda e: e.ravel(), Dec(), False, board,
+                        EvidenceAccumulator(4, 0.9, 6, "abstain"), {0: "UP", 1: "DOWN", 2: "RIGHT", 3: "LEFT"},
+                        attempt)
+    assert len(calls) == 4
+    assert board.path or board.text
