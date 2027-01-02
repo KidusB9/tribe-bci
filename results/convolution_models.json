@@ -1,0 +1,111 @@
+{
+  "per_subject": {
+    "sub-01": {
+      "minirocket": 0.97,
+      "multirocket": 0.96,
+      "hydra": 0.97,
+      "minirocket+hydra": 0.96,
+      "minirocket x3 seeds": 0.97
+    },
+    "sub-02": {
+      "minirocket": 0.9916666666666667,
+      "multirocket": 0.9916666666666667,
+      "hydra": 0.975,
+      "minirocket+hydra": 0.9916666666666667,
+      "minirocket x3 seeds": 0.9916666666666667
+    },
+    "sub-03": {
+      "minirocket": 0.99,
+      "multirocket": 0.97,
+      "hydra": 1.0,
+      "minirocket+hydra": 0.99,
+      "minirocket x3 seeds": 0.99
+    },
+    "sub-04": {
+      "minirocket": 0.9916666666666667,
+      "multirocket": 0.9916666666666667,
+      "hydra": 0.9916666666666667,
+      "minirocket+hydra": 0.9916666666666667,
+      "minirocket x3 seeds": 0.9916666666666667
+    },
+    "sub-05": {
+      "minirocket": 0.925,
+      "multirocket": 0.8916666666666667,
+      "hydra": 0.8916666666666667,
+      "minirocket+hydra": 0.925,
+      "minirocket x3 seeds": 0.925
+    },
+    "sub-06": {
+      "minirocket": 0.8518518518518519,
+      "multirocket": 0.8240740740740741,
+      "hydra": 0.8703703703703703,
+      "minirocket+hydra": 0.8981481481481481,
+      "minirocket x3 seeds": 0.8425925925925926
+    },
+    "sub-07": {
+      "minirocket": 1.0,
+      "multirocket": 1.0,
+      "hydra": 1.0,
+      "minirocket+hydra": 1.0,
+      "minirocket x3 seeds": 1.0
+    },
+    "sub-08": {
+      "minirocket": 0.8,
+      "multirocket": 0.83,
+      "hydra": 0.86,
+      "minirocket+hydra": 0.85,
+      "minirocket x3 seeds": 0.8
+    },
+    "sub-09": {
+      "minirocket": 1.0,
+      "multirocket": 1.0,
+      "hydra": 1.0,
+      "minirocket+hydra": 1.0,
+      "minirocket x3 seeds": 1.0
+    },
+    "sub-10": {
+      "minirocket": 0.975,
+      "multirocket": 0.9583333333333334,
+      "hydra": 0.95,
+      "minirocket+hydra": 0.975,
+      "minirocket x3 seeds": 0.975
+    }
+  },
+  "summary": {
+    "minirocket": {
+      "mean": 0.9495185185185184,
+      "min": 0.8,
+      "better": 0,
+      "worse": 0,
+      "wilcoxon_p_vs_minirocket": 1.0
+    },
+    "multirocket": {
+      "mean": 0.9417407407407408,
+      "min": 0.8240740740740741,
+      "better": 1,
+      "worse": 5,
+      "wilcoxon_p_vs_minirocket": 0.3125
+    },
+    "hydra": {
+      "mean": 0.9508703703703703,
+      "min": 0.86,
+      "better": 3,
+      "worse": 3,
+      "wilcoxon_p_vs_minirocket": 1.0
+    },
+    "minirocket+hydra": {
+      "mean": 0.9581481481481481,
+      "min": 0.85,
+      "better": 2,
+      "worse": 1,
+      "wilcoxon_p_vs_minirocket": 0.5
+    },
+    "minirocket x3 seeds": {
+      "mean": 0.9485925925925927,
+      "min": 0.8,
+      "better": 0,
+      "worse": 1,
+      "wilcoxon_p_vs_minirocket": 1.0
+    }
+  }
+}

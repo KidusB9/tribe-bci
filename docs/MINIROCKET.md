@@ -112,7 +112,12 @@ calibration.
 | MiniRocket on log envelopes instead of raw signals | 94.4% | No, raw is as good |
 | wordfreq's 10,000-word English list for spelling | about 2% fewer choices on new sentences | No, too small a gain for a new dependency |
 | Euclidean alignment across people, without calibration | 65.3% to 67.2% against 64.6% to 69.2% | No |
+| MultiRocket (aeon), with per-trial scaling | 94.2% against 95.0%, lowest person 82.4% | No, worse for 5 of 10 people |
+| Hydra (aeon), with per-trial scaling | 95.1%, lowest person 86.0% against 80.0% | Not yet, better for 3 people and worse for 3 (p = 1.0) |
+| MiniRocket and Hydra averaged | 95.8%, lowest person 85.0% | Not yet, better for 2 people, worse for 1 (p = .5); worth retesting on live data |
 | LaBraM, a pretrained EEG model, on imagined speech | 26.5% | No, see [FOUNDATION_MODELS.md](FOUNDATION_MODELS.md) |
+
+The MultiRocket and Hydra rows come from [`reverse_bci/experiments/convolution_models.py`](../reverse_bci/experiments/convolution_models.py) ([results](../results/convolution_models.json)). Hydra helps the two lowest scorers most (80% to 86% and 85% to 87%), which is the direction that matters, but with 10 people the gain is not distinguishable from chance, so MiniRocket stays the default.
 
 ## Reproduce
 
