@@ -50,6 +50,8 @@ class SpeechDetector:
         self.win = round(WIN_S * self.sfreq)
         #: seconds from the start of speech to the moment the detector can fire
         self.delay_s = WIN_S + STEP_S
+        #: electrodes to read from a live window, or None for all
+        self.channels = None
 
     def fit(self, X_speak, X_still) -> SpeechDetector:
         if len(X_speak) == 0 or len(X_still) == 0:
@@ -63,6 +65,8 @@ class SpeechDetector:
     def proba(self, window) -> float:
         """Probability of speaking for one (channels, samples) window of about a second."""
         w = np.asarray(window, dtype=np.float64)
+        if self.channels is not None:
+            w = w[self.channels]
         if w.shape[-1] < self.win:
             w = np.pad(w, ((0, 0), (self.win - w.shape[-1], 0)), mode="edge")
         w = w[None, :, -self.win:]

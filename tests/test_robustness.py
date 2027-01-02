@@ -42,3 +42,16 @@ def test_live_decoder_ignores_electrode_gain():
     Y = X.copy()
     Y[:, 0] *= 0.5
     assert np.allclose(feat.many(X), feat.many(Y), atol=1e-6)
+
+
+def test_flat_channel_is_found_and_dropped():
+    from reverse_bci.speller.app import Featurizer, flat_channels
+    rng = np.random.default_rng(4)
+    cal = rng.standard_normal((10, 2, 300))
+    live = rng.standard_normal((2, 200))
+    assert flat_channels(live, cal) == []
+    live[1] = 1e-4 * rng.standard_normal(200) + 5.0  # unplugged: flat with an offset
+    assert flat_channels(live, cal) == [1]
+    f = Featurizer("filterbank", 100.0)
+    f.channels = [0]
+    assert f._clean(cal[:2]).shape[1] == 1

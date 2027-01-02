@@ -23,7 +23,7 @@ Switching to a decoder trained on the remaining electrode, once the contact chec
 
 - **A weaker or stronger electrode no longer matters.** Dividing each electrode of each attempt by its own standard deviation keeps accuracy at 94.9% when one electrode is at half strength (81.7% without, p = .002) or the board has twice the gain (76.0% without, p = .004), and costs nothing on clean data. The live app now does this for the MiniRocket decoder.
 - **Mains hum is handled** by the notch filter the live app already applies (`--mains 50` or `--mains 60`).
-- **A dead electrode is best handled by the contact check.** Rather than hoping the decoder copes, the person or carer runs `check` mode, and the system uses the remaining electrode, which is still 91.5% accurate.
+- **A dead electrode is handled by switching to the other one.** With the MiniRocket decoder, the app now listens for 2 seconds before each session. If an electrode reads less than 2% of its usual level, it says which one to check and decodes from the remaining electrode, which is still 91.5% accurate. `check` mode remains the way to find a weak electrode before starting.
 - **Strong broadband noise needs training for it,** and that has a price. Training with added noise lifts a noisy day from 41.6% to 82.4% (p = .002), but costs 5.7 points on a clean day (p = .008), so it is not the default. Noise this strong usually means a loose cable or a poor ground, which the contact check should catch first.
 
 ## Limits
