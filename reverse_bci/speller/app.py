@@ -233,6 +233,24 @@ def wait_for_speech(rec, detector, *, sleep=time.sleep, timeout_s=None, epoch_s=
     return None
 
 
+def flat_channels(live: np.ndarray, calibration: np.ndarray, ratio: float = 0.02) -> list[int]:
+    """Electrodes whose live signal is far flatter than in calibration.
+
+    A loose or unplugged electrode reads almost nothing. On held-out days of
+    ds003626, a decoder trained on the one electrode left still reads 91.5%
+    of spoken words, against 45% when the flat electrode is kept
+    (docs/ROBUSTNESS.md). live: (channels, samples); calibration: (trials,
+    channels, samples).
+    """
+    live = np.asarray(live, dtype=np.float64)
+    cal = np.asarray(calibration, dtype=np.float64)
+    if live.size == 0 or cal.size == 0:
+        return []
+    now = (live - live.mean(-1, keepdims=True)).std(-1)
+    usual = np.median((cal - cal.mean(-1, keepdims=True)).std(-1), axis=0)
+    return [int(c) for c in np.flatnonzero(now < ratio * usual)]
+
+
 def remove_mains(x: np.ndarray, sfreq: float, mains: float | None) -> np.ndarray:
     """Notch out mains hum and its harmonics below the Nyquist frequency."""
     if not mains:
@@ -277,6 +295,8 @@ class Featurizer:
         self.kind, self.sfreq, self.mains = kind, float(sfreq), mains
         self.n = int(3.5 * sfreq) - int(0.5 * sfreq)
         self.rocket = None
+        #: electrodes to read, or None for all; set when one has gone flat
+        self.channels = None
 
     @property
     def factory(self):
@@ -285,6 +305,7 @@ class Featurizer:
         return ridge_proba if self.kind == "minirocket" else _lda
 
     def _clean(self, X):
+        X = [np.asarray(x) if self.channels is None else np.asarray(x)[self.channels] for x in X]
         return np.stack([remove_mains(fixed_length(x, self.n), self.sfreq, self.mains) for x in X])
 
     def _scaled(self, X):
@@ -449,6 +470,14 @@ def run_headset(a):
                 raise SystemExit("Some calibration in this profile was saved without raw attempts, "
                                  "which MiniRocket needs. Record two calibration days again, "
                                  "or use --decoder filterbank.")
+            flat = flat_channels(rec.epoch(0.0, 2.0), X)
+            if flat and len(flat) < X.shape[1]:
+                feat.channels = [c for c in range(X.shape[1]) if c not in flat]
+                print(f"Channel {', '.join(str(c + 1) for c in flat)} reads almost nothing: "
+                      f"check that electrode. Using channel {', '.join(str(c + 1) for c in feat.channels)} "
+                      "alone for now.")
+            elif flat:
+                raise SystemExit("No electrode is reading a signal. Run check mode and look at the cables.")
             feat.fit(X)
             F = feat.many(X)
         if a.mode == "yesno":
@@ -476,6 +505,7 @@ def run_headset(a):
                                  "Record a calibration day with this version first.")
             from .detector import SpeechDetector
             detector = SpeechDetector(rec.sfreq).fit(feat._clean(X), feat._clean(S))
+            detector.channels = feat.channels
             print("Self-paced: attempt a word whenever you are ready.")
 
         def next_features(session):
