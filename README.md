@@ -55,6 +55,7 @@ Every number below holds out whole recording days: the system is trained on two 
 | What is decoded | Sensors | Result | Details |
 |:--|:--|:--|:--|
 | Which of 4 words a person **says aloud** | 2 electrodes beside the mouth | **95.2%** with MiniRocket, every person at 79% or more (band power: 86.0%) | [MINIROCKET.md](docs/MINIROCKET.md) |
+| Telling when a person **starts to speak**, with no cue | 2 electrodes beside the mouth | **99.8%** of spoken attempts caught within 1.25 s, 0.21 false starts per minute of silence | [SPEECH_DETECTION.md](docs/SPEECH_DETECTION.md) |
 | A **yes / no** answer, spoken | 2 electrodes beside the mouth | **99.0%** of answers right, 1.02 attempts per answer | [MINIROCKET.md](docs/MINIROCKET.md) |
 | Phrases on the phrase board, spoken | 2 electrodes beside the mouth | **3.92** right phrases per minute, no warm-up (EEG: 0.16) | [MINIROCKET.md](docs/MINIROCKET.md) |
 | **Any message, spelled** letter by letter with word prediction | 2 electrodes beside the mouth | **7.3** correct characters per minute, 8.3 re-centred on the day (EEG: 0.6) | [SPELLING.md](docs/SPELLING.md) |
@@ -88,6 +89,7 @@ What this means:
 - **The most useful result so far comes from face muscles, not the brain.** Two stick-on electrodes beside the mouth decode spoken words far better than a full EEG cap. This could help people who have lost their voice but can still move their mouth, such as after a laryngectomy or with dysarthria. It has not yet been tested on mouthed or silent words.
 - **Imagined speech is not decoded yet.** No model in this repository decodes imagined words reliably from EEG: not the classical models, not neural networks, and not LaBraM, an EEG model pretrained on about 2,500 hours of recordings (26.5%, see [FOUNDATION_MODELS.md](docs/FOUNDATION_MODELS.md)). Nothing here helps people who cannot move their face at all yet.
 - **Beyond fixed phrases.** Spelling mode writes any message from the same four words at about one and a half words a minute, and a new person can start before calibrating, at 64.6%, from other people's recordings.
+- **No cue needed.** The same two electrodes notice when someone starts to speak: 99.8% of attempts caught in 1.25 s, with about one false start every five minutes of silence, which is the basis for a self-paced mode. See [SPEECH_DETECTION.md](docs/SPEECH_DETECTION.md).
 - **Even one electrode works.** With MiniRocket, the single electrode under the chin reads spoken words at 92.8%, and a board sampling at 100 Hz loses nothing, so the cheapest single-channel muscle sensors become an option to test.
 - **Calibration is short and the hardware is inexpensive.** About 5 minutes of calibration over two sittings gives 94.6% with MiniRocket (85.6% with band power).
 
@@ -258,6 +260,7 @@ uvicorn start:app --host 0.0.0.0 --port $PORT
 | [SPELLER.md](docs/SPELLER.md) | The phrase board, daily warm-up and learning during use |
 | [SPELLING.md](docs/SPELLING.md) | Spelling any message with four words, and how fast it is |
 | [MINIROCKET.md](docs/MINIROCKET.md) | The MiniRocket decoder, what it changes, and the other open-source tools tried |
+| [SPEECH_DETECTION.md](docs/SPEECH_DETECTION.md) | Noticing when someone starts to speak, for use without a cue |
 | [FOUNDATION_MODELS.md](docs/FOUNDATION_MODELS.md) | A pretrained EEG model (LaBraM) on imagined speech |
 | [LIVE_TEST.md](docs/LIVE_TEST.md) | Protocol for a first live test |
 | [CHISCO.md](docs/CHISCO.md) | Leakage check on a second dataset |
@@ -274,6 +277,7 @@ uvicorn start:app --host 0.0.0.0 --port $PORT
 - [x] Spelling mode with word prediction, for messages beyond the phrase board
 - [x] Starting a new person from other people's recordings, before calibration
 - [x] MiniRocket decoder: 95.2% on spoken words from two electrodes, with no daily warm-up
+- [x] Detecting when someone starts to speak, for a self-paced mode
 - [ ] First live test with healthy volunteers ([LIVE_TEST.md](docs/LIVE_TEST.md))
 - [ ] Mouthed and silent words, and the best electrode positions for two-electrode setups
 - [ ] Testing with people who have lost their voice
