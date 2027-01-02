@@ -77,14 +77,86 @@ def huffman(weights: dict[str, float], k: int = 3) -> dict[str, tuple[int, ...]]
     return dict(heap[0][2])
 
 
-def symbol_weights(text: str, completion: bool = True) -> dict[str, float]:
+class History:
+    """What this person has written before, so it is quicker to write again.
+
+    People who use spelling boards repeat themselves a lot. The history
+    keeps every finished message and counts which word followed which, so
+    the board can offer a whole earlier message before the first letter, and
+    the likely next word after each space. Nothing is learned from a message
+    until it is finished.
+    """
+
+    def __init__(self):
+        self.messages: dict[str, int] = {}
+        self.words: dict[str, int] = {}
+        self.after: dict[str, dict[str, int]] = {}
+
+    def add(self, message: str) -> None:
+        message = " ".join(message.split())
+        if not message:
+            return
+        self.messages[message] = self.messages.get(message, 0) + 1
+        prev = ""
+        for w in message.split(" "):
+            self.words[w] = self.words.get(w, 0) + 1
+            nxt = self.after.setdefault(prev, {})
+            nxt[w] = nxt.get(w, 0) + 1
+            prev = w
+
+    def __len__(self):
+        return sum(self.messages.values())
+
+    def word_weights(self) -> dict[str, float]:
+        """Common words, with the person's own words added on top."""
+        total = sum(self.words.values())
+        out = dict(WORD_WEIGHTS)
+        for w, n in self.words.items():
+            out[w] = out.get(w, 0.0) + n / total
+        return out
+
+    def next_word(self, text: str) -> tuple[str, float] | None:
+        """The word most often written after the last finished word, and its share."""
+        done = text.split(" ")[:-1]
+        nxt = self.after.get(done[-1] if done else "", {})
+        if not nxt:
+            return None
+        best = max(nxt, key=nxt.get)
+        return best, nxt[best] / sum(nxt.values())
+
+    def save(self, path) -> None:
+        import json
+        from pathlib import Path
+        Path(path).write_text(json.dumps({"messages": self.messages}, indent=1))
+
+    @classmethod
+    def load(cls, path) -> "History":
+        import json
+        from pathlib import Path
+        h = cls()
+        if path and Path(path).exists():
+            for m, n in json.loads(Path(path).read_text()).get("messages", {}).items():
+                for _ in range(int(n)):
+                    h.add(m)
+        return h
+
+    def best_message(self) -> tuple[str, float] | None:
+        if not self.messages:
+            return None
+        best = max(self.messages, key=self.messages.get)
+        return best, self.messages[best] / len(self)
+
+
+def symbol_weights(text: str, completion: bool = True, history: History | None = None) -> dict[str, float]:
     """Weights of the next symbol given the text so far.
 
-    Symbols are single characters, or ``"=word"`` to finish the current word
-    as ``word`` followed by a space.
+    Symbols are single characters, ``"=word"`` to finish the current word
+    as ``word`` followed by a space, or ``"#message"`` to write a whole
+    earlier message at once (only before the first letter, with a history).
     """
     partial = text.split(" ")[-1]
-    matches = {w: p for w, p in WORD_WEIGHTS.items() if w.startswith(partial) and w != partial}
+    vocab = history.word_weights() if history is not None and len(history) else WORD_WEIGHTS
+    matches = {w: p for w, p in vocab.items() if w.startswith(partial) and w != partial}
     weights = {c: f / 100 for c, f in LETTER_FREQ.items()}
     if partial:
         weights[" "] *= 2.0  # a started word is often about to end
@@ -99,6 +171,15 @@ def symbol_weights(text: str, completion: bool = True) -> dict[str, float]:
         if completion and partial:
             best = max(matches, key=matches.get)
             weights["=" + best] = 0.6 * matches[best] / total
+    if history is not None and len(history) and completion:
+        if not partial:
+            guess = history.next_word(text)
+            if guess:
+                weights["=" + guess[0]] = 0.6 * guess[1]
+        if not text:
+            msg = history.best_message()
+            if msg:
+                weights["#" + msg[0]] = 0.6 * msg[1]
     return weights
 
 
@@ -107,6 +188,8 @@ def label(symbol: str) -> str:
         return "space"
     if symbol.startswith("="):
         return symbol[1:]
+    if symbol.startswith("#"):
+        return f'"{symbol[1:]}"'
     return symbol
 
 
@@ -119,9 +202,10 @@ class Spelling:
     text: str = ""
     path: list = field(default_factory=list)
     BACK: int = 3
+    history: Optional[History] = None
 
     def code(self) -> dict[str, tuple[int, ...]]:
-        return huffman(symbol_weights(self.text, self.completion), self.k)
+        return huffman(symbol_weights(self.text, self.completion, self.history), self.k)
 
     def groups(self) -> dict[int, list[str]]:
         """Symbols reachable through each direction from the current step."""
@@ -153,7 +237,9 @@ class Spelling:
         for s, c in self.code().items():
             if list(c) == self.path:
                 self.path = []
-                if s.startswith("="):
+                if s.startswith("#"):
+                    self.text = s[1:] + " "
+                elif s.startswith("="):
                     partial = self.text.split(" ")[-1]
                     self.text = self.text[: len(self.text) - len(partial)] + s[1:] + " "
                 else:
@@ -175,8 +261,10 @@ def next_choice(board: Spelling, target: str) -> int:
     start = len(board.text) - len(partial)
     word = target[start:].split(" ")[0]
     want = target[len(board.text)]
-    if board.completion and partial and ("=" + word) in code:
+    if board.completion and ("=" + word) in code:
         want = "=" + word
+    if not board.text and ("#" + target) in code:
+        want = "#" + target
     c = code[want]
     n = len(board.path)
     if list(c[:n]) != board.path:
@@ -185,13 +273,13 @@ def next_choice(board: Spelling, target: str) -> int:
 
 
 def spell(target: str, decide: Callable[[int], Optional[int]], *, seconds_per_attempt=4.5,
-          max_minutes=20.0, k=3, completion=True) -> dict:
+          max_minutes=20.0, k=3, completion=True, history: History | None = None) -> dict:
     """Simulate spelling ``target``.
 
     ``decide(intended)`` performs one attempt and returns the direction the
     decoder settled on, or ``None`` when it is not sure yet.
     """
-    board = Spelling(k=k, completion=completion)
+    board = Spelling(k=k, completion=completion, history=history)
     attempts = choices = 0
     max_attempts = int(max_minutes * 60 / seconds_per_attempt)
     while attempts < max_attempts and board.text.rstrip() != target:
