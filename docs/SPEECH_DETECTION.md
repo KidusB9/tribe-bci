@@ -50,7 +50,8 @@ The most relevant open dataset found for the silent-speech gap is the EMG record
 Calibration now also records 10 short periods of sitting still (change with `--still`). With at least one such calibration day in the profile, the phrase board can run without pressing Enter:
 
 ```bash
-python -m reverse_bci.speller.app headset use --headset lsl --lsl-type EXG --profile me.npz --self-paced
+python -m reverse_bci.speller.app headset --headset lsl --channels 0 1 --mains 60 \
+    --profile me.npz --self-paced use
 ```
 
 The board then waits, and starts reading when the person begins to mouth a word. The attempt is cut to start at the estimated onset (1.25 s before the detector fires) and last 3 seconds, like a cued attempt. The phrase board's usual confirmation before speaking still applies. How well the onset estimate lines up with a cued attempt is one of the things the live test should check.

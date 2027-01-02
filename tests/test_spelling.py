@@ -39,3 +39,34 @@ def test_mistakes_are_undone():
         return d if rng.random() < 0.85 else int(rng.choice([x for x in range(4) if x != d]))
     r = spell("i need water", noisy)
     assert r["done"] and r["text"].rstrip() == "i need water"
+
+
+def test_history_offers_the_earlier_message_and_next_word(tmp_path):
+    from reverse_bci.speller.spelling import History
+    h = History()
+    h.add("i need water")
+    h.add("i need water")
+    assert "#i need water" in symbol_weights("", history=h)
+    assert "=need" in symbol_weights("i ", history=h)
+    b = Spelling(history=h)
+    b.select(next_choice(b, "i need water"))
+    while b.path:
+        b.select(next_choice(b, "i need water"))
+    assert b.text == "i need water "
+    p = tmp_path / "h.json"
+    h.save(p)
+    assert History.load(p).messages == {"i need water": 2}
+
+
+def test_history_makes_a_repeated_message_quicker_and_a_new_one_no_slower_than_twice():
+    from reverse_bci.speller.spelling import History
+    def perfect(d):
+        return d
+    h = History()
+    first = spell("please call my daughter", perfect, history=h)
+    h.add("please call my daughter")
+    again = spell("please call my daughter", perfect, history=h)
+    new = spell("i am tired", perfect, history=h)
+    plain = spell("i am tired", perfect)
+    assert again["choices"] < first["choices"] / 3
+    assert new["done"] and new["choices"] <= 2 * plain["choices"]

@@ -549,15 +549,25 @@ def run_yes_no_mode(a, rec, F, y, day, feat=None):
 def run_spell_mode(a, rec, F, y, day, feat=None):
     """Spell any message: up, down and right pick a group of letters, left goes back."""
     from reverse_bci.selector import EvidenceAccumulator
-    from .spelling import Spelling
+    from .spelling import History, Spelling
     dec = (AdaptiveDecoder(factory=feat.factory) if feat else AdaptiveDecoder()).fit(F, y, day)
     # MiniRocket is used as it comes from the earlier days: re-centring it on
     # today's first, unbalanced attempts made it worse in replay.
     adapt = not a.no_adapt and not (feat and feat.kind == "minirocket")
     dec.start_day(adapt=adapt)
-    board = Spelling()
+    history = History.load(a.history) if a.history else None
+    board = Spelling(history=history)
     acc = EvidenceAccumulator(4, a.threshold, a.max_attempts, "abstain")
     names = {0: "UP", 1: "DOWN", 2: "RIGHT", 3: "LEFT"}
+    try:
+        _spell_loop(a, rec, feat, dec, adapt, board, acc, names)
+    finally:
+        if history is not None and board.text.strip():
+            history.add(board.text)  # the session's text, offered whole next time
+            history.save(a.history)
+
+
+def _spell_loop(a, rec, feat, dec, adapt, board, acc, names):
     while True:
         print(f"\n   Text: {board.text}_")
         for d, lab in board.options().items():
@@ -575,7 +585,7 @@ def run_spell_mode(a, rec, F, y, day, feat=None):
             continue
         acc.reset()
         typed = board.select(int(choice))
-        if typed == " " or (typed or "").startswith("="):
+        if typed == " " or (typed or "").startswith(("=", "#")):
             words = board.text.split()
             if words:
                 speak(words[-1])  # say each word as it is finished
@@ -617,6 +627,8 @@ def main():
                    help="word for Yes in yesno mode (default: the best pair from calibration)")
     h.add_argument("--no-word", default=None, choices=["up", "down", "right", "left"], help="word for No in yesno mode")
     h.add_argument("--per-word", type=int, default=20)
+    h.add_argument("--history", default=None,
+                   help="in spell mode, a file of earlier messages to offer again and learn words from")
     h.add_argument("--still", type=int, default=10,
                    help="still periods to record during calibration, for --self-paced")
     h.add_argument("--self-paced", action="store_true",

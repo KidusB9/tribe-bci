@@ -1,0 +1,38 @@
+{
+  "decoder 100% right": {
+    "no memory": {
+      "choices_per_char": 1.398036312631497,
+      "chars_per_minute": 9.53718670456868,
+      "first_time_chars_per_minute": 9.39585211902615
+    },
+    "memory": {
+      "choices_per_char": 0.7345125847424608,
+      "chars_per_minute": 18.152627484263384,
+      "first_time_chars_per_minute": 9.291127953633527
+    }
+  },
+  "decoder 95% right": {
+    "no memory": {
+      "choices_per_char": 1.5881711213278267,
+      "chars_per_minute": 8.395400945324894,
+      "first_time_chars_per_minute": 8.388005634936606
+    },
+    "memory": {
+      "choices_per_char": 0.8360476895503779,
+      "chars_per_minute": 15.94805356199708,
+      "first_time_chars_per_minute": 8.13109637143972
+    }
+  },
+  "decoder 85% right": {
+    "no memory": {
+      "choices_per_char": 2.2054858567755007,
+      "chars_per_minute": 6.045531097999034,
+      "first_time_chars_per_minute": 5.803397382344751
+    },
+    "memory": {
+      "choices_per_char": 1.159432712537988,
+      "chars_per_minute": 11.49987678383404,
+      "first_time_chars_per_minute": 5.8605174353205856
+    }
+  }
+}
