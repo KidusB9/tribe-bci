@@ -56,6 +56,7 @@ Every number below holds out whole recording days: the system is trained on two 
 |:--|:--|:--|:--|
 | Which of 4 words a person **says aloud** | 2 electrodes beside the mouth | **95.2%** with MiniRocket, every person at 79% or more (band power: 86.0%) | [MINIROCKET.md](docs/MINIROCKET.md) |
 | Telling when a person **starts to speak**, with no cue | 2 electrodes beside the mouth | **99.8%** of spoken attempts caught within 1.25 s, 0.21 false starts per minute of silence | [SPEECH_DETECTION.md](docs/SPEECH_DETECTION.md) |
+| Spoken words when one electrode is **weaker** than in calibration | 2 electrodes beside the mouth | **94.9%**, the same as a clean day, with per-trial scaling (81.7% without) | [ROBUSTNESS.md](docs/ROBUSTNESS.md) |
 | A **yes / no** answer, spoken | 2 electrodes beside the mouth | **99.0%** of answers right, 1.02 attempts per answer | [MINIROCKET.md](docs/MINIROCKET.md) |
 | Phrases on the phrase board, spoken | 2 electrodes beside the mouth | **3.92** right phrases per minute, no warm-up (EEG: 0.16) | [MINIROCKET.md](docs/MINIROCKET.md) |
 | **Any message, spelled** letter by letter with word prediction | 2 electrodes beside the mouth | **7.3** correct characters per minute, 8.3 re-centred on the day (EEG: 0.6) | [SPELLING.md](docs/SPELLING.md) |
@@ -90,6 +91,7 @@ What this means:
 - **Imagined speech is not decoded yet.** No model in this repository decodes imagined words reliably from EEG: not the classical models, not neural networks, and not LaBraM, an EEG model pretrained on about 2,500 hours of recordings (26.5%, see [FOUNDATION_MODELS.md](docs/FOUNDATION_MODELS.md)). Nothing here helps people who cannot move their face at all yet.
 - **Beyond fixed phrases.** Spelling mode writes any message from the same four words at about one and a half words a minute, and a new person can start before calibrating, at 64.6%, from other people's recordings.
 - **No cue needed.** The same two electrodes notice when someone starts to speak: 99.8% of attempts caught in 1.25 s, with about one false start every five minutes of silence, which is the basis for a self-paced mode. See [SPEECH_DETECTION.md](docs/SPEECH_DETECTION.md).
+- **Holds up when the setup is not perfect.** Scaling each attempt removes the effect of an electrode that sits further from the muscle, and if one electrode fails, the other alone still gives 91.5%. See [ROBUSTNESS.md](docs/ROBUSTNESS.md).
 - **Even one electrode works.** With MiniRocket, the single electrode under the chin reads spoken words at 92.8%, and a board sampling at 100 Hz loses nothing, so the cheapest single-channel muscle sensors become an option to test.
 - **Calibration is short and the hardware is inexpensive.** About 5 minutes of calibration over two sittings gives 94.6% with MiniRocket (85.6% with band power).
 
@@ -261,6 +263,7 @@ uvicorn start:app --host 0.0.0.0 --port $PORT
 | [SPELLING.md](docs/SPELLING.md) | Spelling any message with four words, and how fast it is |
 | [MINIROCKET.md](docs/MINIROCKET.md) | The MiniRocket decoder, what it changes, and the other open-source tools tried |
 | [SPEECH_DETECTION.md](docs/SPEECH_DETECTION.md) | Noticing when someone starts to speak, for use without a cue |
+| [ROBUSTNESS.md](docs/ROBUSTNESS.md) | Weaker electrodes, mains hum, noise and a dead electrode |
 | [FOUNDATION_MODELS.md](docs/FOUNDATION_MODELS.md) | A pretrained EEG model (LaBraM) on imagined speech |
 | [LIVE_TEST.md](docs/LIVE_TEST.md) | Protocol for a first live test |
 | [CHISCO.md](docs/CHISCO.md) | Leakage check on a second dataset |

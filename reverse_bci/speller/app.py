@@ -267,7 +267,8 @@ class Featurizer:
     ``filterbank`` is band power per electrode, read with shrinkage LDA.
     ``minirocket`` is MiniRocket kernels fitted on the person's own recorded
     attempts (signals only), read with a ridge classifier; it needs the raw
-    attempts that profiles keep from this version on.
+    attempts that profiles keep from this version on. Each attempt is scaled
+    per electrode first, so a weaker or stronger electrode does not matter.
     """
 
     def __init__(self, kind: str, sfreq: float, mains: float | None = None):
@@ -286,18 +287,22 @@ class Featurizer:
     def _clean(self, X):
         return np.stack([remove_mains(fixed_length(x, self.n), self.sfreq, self.mains) for x in X])
 
+    def _scaled(self, X):
+        from .rocket import per_trial_scale
+        return per_trial_scale(self._clean(X))
+
     def fit(self, X) -> "Featurizer":
         if self.kind == "minirocket":
             from .rocket import RocketFeatures
             if len(X) == 0:
                 raise SystemExit("This profile keeps no raw attempts, which MiniRocket needs. "
                                  "Record calibration days again, or use --decoder filterbank.")
-            self.rocket = RocketFeatures(self.sfreq).fit(self._clean(X))
+            self.rocket = RocketFeatures(self.sfreq).fit(self._scaled(X))
         return self
 
     def many(self, X) -> np.ndarray:
         if self.kind == "minirocket":
-            return self.rocket.transform(self._clean(X))
+            return self.rocket.transform(self._scaled(X))
         return np.array([features(fixed_length(x, self.n), self.sfreq, self.mains) for x in X])
 
     def __call__(self, epoch) -> np.ndarray:

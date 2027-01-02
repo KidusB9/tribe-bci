@@ -1,0 +1,506 @@
+{
+  "per_subject": {
+    "sub-01": {
+      "plain": {
+        "clean": 0.97,
+        "one electrode weaker": 0.895,
+        "both electrodes stronger": 0.82,
+        "mains hum": 0.96,
+        "broadband noise": 0.44,
+        "one electrode dead": 0.305
+      },
+      "per-trial scaling": {
+        "clean": 0.97,
+        "one electrode weaker": 0.97,
+        "both electrodes stronger": 0.97,
+        "mains hum": 0.96,
+        "broadband noise": 0.25,
+        "one electrode dead": 0.33
+      },
+      "augmented": {
+        "clean": 0.88,
+        "one electrode weaker": 0.88,
+        "both electrodes stronger": 0.88,
+        "mains hum": 0.89,
+        "broadband noise": 0.76,
+        "one electrode dead": 0.765
+      },
+      "augmented, no noise": {
+        "clean": 0.95,
+        "one electrode weaker": 0.95,
+        "both electrodes stronger": 0.95,
+        "mains hum": 0.94,
+        "broadband noise": 0.25,
+        "one electrode dead": 0.86
+      },
+      "fallback": {
+        "one electrode dead": 0.935
+      }
+    },
+    "sub-02": {
+      "plain": {
+        "clean": 0.9916666666666667,
+        "one electrode weaker": 0.9875,
+        "both electrodes stronger": 0.8333333333333334,
+        "mains hum": 0.9916666666666667,
+        "broadband noise": 0.5333333333333333,
+        "one electrode dead": 0.5583333333333333
+      },
+      "per-trial scaling": {
+        "clean": 0.9916666666666667,
+        "one electrode weaker": 0.9916666666666667,
+        "both electrodes stronger": 0.9916666666666667,
+        "mains hum": 0.9916666666666667,
+        "broadband noise": 0.25833333333333336,
+        "one electrode dead": 0.3375
+      },
+      "augmented": {
+        "clean": 0.9833333333333333,
+        "one electrode weaker": 0.9833333333333333,
+        "both electrodes stronger": 0.9833333333333333,
+        "mains hum": 0.9833333333333333,
+        "broadband noise": 0.9666666666666667,
+        "one electrode dead": 0.9375
+      },
+      "augmented, no noise": {
+        "clean": 1.0,
+        "one electrode weaker": 1.0,
+        "both electrodes stronger": 1.0,
+        "mains hum": 1.0,
+        "broadband noise": 0.45,
+        "one electrode dead": 0.9458333333333333
+      },
+      "fallback": {
+        "one electrode dead": 0.9833333333333333
+      }
+    },
+    "sub-03": {
+      "plain": {
+        "clean": 0.99,
+        "one electrode weaker": 0.885,
+        "both electrodes stronger": 0.91,
+        "mains hum": 0.99,
+        "broadband noise": 0.39,
+        "one electrode dead": 0.25
+      },
+      "per-trial scaling": {
+        "clean": 0.99,
+        "one electrode weaker": 0.99,
+        "both electrodes stronger": 0.99,
+        "mains hum": 0.98,
+        "broadband noise": 0.25,
+        "one electrode dead": 0.34
+      },
+      "augmented": {
+        "clean": 0.89,
+        "one electrode weaker": 0.89,
+        "both electrodes stronger": 0.89,
+        "mains hum": 0.89,
+        "broadband noise": 0.85,
+        "one electrode dead": 0.77
+      },
+      "augmented, no noise": {
+        "clean": 0.98,
+        "one electrode weaker": 0.98,
+        "both electrodes stronger": 0.98,
+        "mains hum": 0.97,
+        "broadband noise": 0.26,
+        "one electrode dead": 0.82
+      },
+      "fallback": {
+        "one electrode dead": 0.985
+      }
+    },
+    "sub-04": {
+      "plain": {
+        "clean": 0.9916666666666667,
+        "one electrode weaker": 0.9791666666666666,
+        "both electrodes stronger": 0.8916666666666667,
+        "mains hum": 0.9916666666666667,
+        "broadband noise": 0.575,
+        "one electrode dead": 0.5375
+      },
+      "per-trial scaling": {
+        "clean": 0.9916666666666667,
+        "one electrode weaker": 0.9916666666666667,
+        "both electrodes stronger": 0.9916666666666667,
+        "mains hum": 0.9916666666666667,
+        "broadband noise": 0.6666666666666666,
+        "one electrode dead": 0.5291666666666667
+      },
+      "augmented": {
+        "clean": 0.9916666666666667,
+        "one electrode weaker": 0.9916666666666667,
+        "both electrodes stronger": 0.9916666666666667,
+        "mains hum": 0.9916666666666667,
+        "broadband noise": 0.9833333333333333,
+        "one electrode dead": 0.9666666666666667
+      },
+      "augmented, no noise": {
+        "clean": 0.9833333333333333,
+        "one electrode weaker": 0.9833333333333333,
+        "both electrodes stronger": 0.9833333333333333,
+        "mains hum": 0.9916666666666667,
+        "broadband noise": 0.7416666666666667,
+        "one electrode dead": 0.9541666666666667
+      },
+      "fallback": {
+        "one electrode dead": 0.9875
+      }
+    },
+    "sub-05": {
+      "plain": {
+        "clean": 0.9083333333333333,
+        "one electrode weaker": 0.6833333333333333,
+        "both electrodes stronger": 0.5416666666666666,
+        "mains hum": 0.9083333333333333,
+        "broadband noise": 0.275,
+        "one electrode dead": 0.4
+      },
+      "per-trial scaling": {
+        "clean": 0.925,
+        "one electrode weaker": 0.925,
+        "both electrodes stronger": 0.925,
+        "mains hum": 0.9166666666666666,
+        "broadband noise": 0.4583333333333333,
+        "one electrode dead": 0.31666666666666665
+      },
+      "augmented": {
+        "clean": 0.8,
+        "one electrode weaker": 0.8,
+        "both electrodes stronger": 0.8,
+        "mains hum": 0.8166666666666667,
+        "broadband noise": 0.6083333333333333,
+        "one electrode dead": 0.675
+      },
+      "augmented, no noise": {
+        "clean": 0.85,
+        "one electrode weaker": 0.85,
+        "both electrodes stronger": 0.85,
+        "mains hum": 0.85,
+        "broadband noise": 0.5333333333333333,
+        "one electrode dead": 0.7291666666666666
+      },
+      "fallback": {
+        "one electrode dead": 0.8333333333333334
+      }
+    },
+    "sub-06": {
+      "plain": {
+        "clean": 0.9166666666666666,
+        "one electrode weaker": 0.5,
+        "both electrodes stronger": 0.5185185185185185,
+        "mains hum": 0.9166666666666666,
+        "broadband noise": 0.3055555555555556,
+        "one electrode dead": 0.3425925925925926
+      },
+      "per-trial scaling": {
+        "clean": 0.8611111111111112,
+        "one electrode weaker": 0.8611111111111112,
+        "both electrodes stronger": 0.8611111111111112,
+        "mains hum": 0.8425925925925926,
+        "broadband noise": 0.2777777777777778,
+        "one electrode dead": 0.32407407407407407
+      },
+      "augmented": {
+        "clean": 0.7222222222222222,
+        "one electrode weaker": 0.7222222222222222,
+        "both electrodes stronger": 0.7222222222222222,
+        "mains hum": 0.7129629629629629,
+        "broadband noise": 0.5370370370370371,
+        "one electrode dead": 0.6111111111111112
+      },
+      "augmented, no noise": {
+        "clean": 0.7870370370370371,
+        "one electrode weaker": 0.7870370370370371,
+        "both electrodes stronger": 0.7870370370370371,
+        "mains hum": 0.7777777777777778,
+        "broadband noise": 0.26851851851851855,
+        "one electrode dead": 0.6018518518518519
+      },
+      "fallback": {
+        "one electrode dead": 0.8009259259259259
+      }
+    },
+    "sub-07": {
+      "plain": {
+        "clean": 1.0,
+        "one electrode weaker": 0.9791666666666666,
+        "both electrodes stronger": 0.7166666666666667,
+        "mains hum": 1.0,
+        "broadband noise": 0.3333333333333333,
+        "one electrode dead": 0.6625
+      },
+      "per-trial scaling": {
+        "clean": 1.0,
+        "one electrode weaker": 1.0,
+        "both electrodes stronger": 1.0,
+        "mains hum": 1.0,
+        "broadband noise": 0.625,
+        "one electrode dead": 0.5458333333333333
+      },
+      "augmented": {
+        "clean": 1.0,
+        "one electrode weaker": 1.0,
+        "both electrodes stronger": 1.0,
+        "mains hum": 1.0,
+        "broadband noise": 0.975,
+        "one electrode dead": 0.9375
+      },
+      "augmented, no noise": {
+        "clean": 1.0,
+        "one electrode weaker": 1.0,
+        "both electrodes stronger": 1.0,
+        "mains hum": 1.0,
+        "broadband noise": 0.475,
+        "one electrode dead": 0.9416666666666667
+      },
+      "fallback": {
+        "one electrode dead": 0.9875
+      }
+    },
+    "sub-08": {
+      "plain": {
+        "clean": 0.75,
+        "one electrode weaker": 0.605,
+        "both electrodes stronger": 0.46,
+        "mains hum": 0.75,
+        "broadband noise": 0.27,
+        "one electrode dead": 0.39
+      },
+      "per-trial scaling": {
+        "clean": 0.79,
+        "one electrode weaker": 0.79,
+        "both electrodes stronger": 0.79,
+        "mains hum": 0.79,
+        "broadband noise": 0.5,
+        "one electrode dead": 0.33
+      },
+      "augmented": {
+        "clean": 0.74,
+        "one electrode weaker": 0.74,
+        "both electrodes stronger": 0.74,
+        "mains hum": 0.75,
+        "broadband noise": 0.65,
+        "one electrode dead": 0.575
+      },
+      "augmented, no noise": {
+        "clean": 0.78,
+        "one electrode weaker": 0.78,
+        "both electrodes stronger": 0.78,
+        "mains hum": 0.78,
+        "broadband noise": 0.53,
+        "one electrode dead": 0.695
+      },
+      "fallback": {
+        "one electrode dead": 0.75
+      }
+    },
+    "sub-09": {
+      "plain": {
+        "clean": 1.0,
+        "one electrode weaker": 0.9833333333333333,
+        "both electrodes stronger": 1.0,
+        "mains hum": 1.0,
+        "broadband noise": 0.5,
+        "one electrode dead": 0.6541666666666667
+      },
+      "per-trial scaling": {
+        "clean": 1.0,
+        "one electrode weaker": 1.0,
+        "both electrodes stronger": 1.0,
+        "mains hum": 1.0,
+        "broadband noise": 0.6833333333333333,
+        "one electrode dead": 0.475
+      },
+      "augmented": {
+        "clean": 0.9916666666666667,
+        "one electrode weaker": 0.9916666666666667,
+        "both electrodes stronger": 0.9916666666666667,
+        "mains hum": 0.9916666666666667,
+        "broadband noise": 0.9833333333333333,
+        "one electrode dead": 0.9791666666666666
+      },
+      "augmented, no noise": {
+        "clean": 1.0,
+        "one electrode weaker": 1.0,
+        "both electrodes stronger": 1.0,
+        "mains hum": 1.0,
+        "broadband noise": 0.7083333333333334,
+        "one electrode dead": 0.9916666666666667
+      },
+      "fallback": {
+        "one electrode dead": 1.0
+      }
+    },
+    "sub-10": {
+      "plain": {
+        "clean": 0.975,
+        "one electrode weaker": 0.6708333333333333,
+        "both electrodes stronger": 0.9083333333333333,
+        "mains hum": 0.975,
+        "broadband noise": 0.5416666666666666,
+        "one electrode dead": 0.4041666666666667
+      },
+      "per-trial scaling": {
+        "clean": 0.975,
+        "one electrode weaker": 0.975,
+        "both electrodes stronger": 0.975,
+        "mains hum": 0.975,
+        "broadband noise": 0.35833333333333334,
+        "one electrode dead": 0.39166666666666666
+      },
+      "augmented": {
+        "clean": 0.925,
+        "one electrode weaker": 0.925,
+        "both electrodes stronger": 0.925,
+        "mains hum": 0.9083333333333333,
+        "broadband noise": 0.925,
+        "one electrode dead": 0.7875
+      },
+      "augmented, no noise": {
+        "clean": 0.9666666666666667,
+        "one electrode weaker": 0.9666666666666667,
+        "both electrodes stronger": 0.9666666666666667,
+        "mains hum": 0.9666666666666667,
+        "broadband noise": 0.3333333333333333,
+        "one electrode dead": 0.825
+      },
+      "fallback": {
+        "one electrode dead": 0.8833333333333333
+      }
+    }
+  },
+  "summary": {
+    "plain": {
+      "clean": {
+        "mean": 0.9493333333333334,
+        "min": 0.75
+      },
+      "one electrode weaker": {
+        "mean": 0.8168333333333333,
+        "min": 0.5
+      },
+      "both electrodes stronger": {
+        "mean": 0.7600185185185185,
+        "min": 0.46
+      },
+      "mains hum": {
+        "mean": 0.9483333333333333,
+        "min": 0.75
+      },
+      "broadband noise": {
+        "mean": 0.41638888888888886,
+        "min": 0.27
+      },
+      "one electrode dead": {
+        "mean": 0.45042592592592595,
+        "min": 0.25
+      }
+    },
+    "per-trial scaling": {
+      "clean": {
+        "mean": 0.9494444444444445,
+        "min": 0.79
+      },
+      "one electrode weaker": {
+        "mean": 0.9494444444444445,
+        "min": 0.79
+      },
+      "both electrodes stronger": {
+        "mean": 0.9494444444444445,
+        "min": 0.79
+      },
+      "mains hum": {
+        "mean": 0.9447592592592592,
+        "min": 0.79
+      },
+      "broadband noise": {
+        "mean": 0.43277777777777776,
+        "min": 0.25
+      },
+      "one electrode dead": {
+        "mean": 0.3919907407407407,
+        "min": 0.31666666666666665
+      }
+    },
+    "augmented": {
+      "clean": {
+        "mean": 0.8923888888888889,
+        "min": 0.7222222222222222
+      },
+      "one electrode weaker": {
+        "mean": 0.8923888888888889,
+        "min": 0.7222222222222222
+      },
+      "both electrodes stronger": {
+        "mean": 0.8923888888888889,
+        "min": 0.7222222222222222
+      },
+      "mains hum": {
+        "mean": 0.8934629629629629,
+        "min": 0.7129629629629629
+      },
+      "broadband noise": {
+        "mean": 0.8238703703703705,
+        "min": 0.5370370370370371
+      },
+      "one electrode dead": {
+        "mean": 0.8004444444444445,
+        "min": 0.575
+      }
+    },
+    "augmented, no noise": {
+      "clean": {
+        "mean": 0.9297037037037038,
+        "min": 0.78
+      },
+      "one electrode weaker": {
+        "mean": 0.9297037037037038,
+        "min": 0.78
+      },
+      "both electrodes stronger": {
+        "mean": 0.9297037037037038,
+        "min": 0.78
+      },
+      "mains hum": {
+        "mean": 0.9276111111111112,
+        "min": 0.7777777777777778
+      },
+      "broadband noise": {
+        "mean": 0.45501851851851843,
+        "min": 0.25
+      },
+      "one electrode dead": {
+        "mean": 0.8364351851851852,
+        "min": 0.6018518518518519
+      }
+    },
+    "fallback to the other electrode": {
+      "one electrode dead": {
+        "mean": 0.9145925925925926,
+        "min": 0.75
+      }
+    },
+    "wilcoxon_p": {
+      "per-trial scaling vs plain, clean": 1.0,
+      "per-trial scaling vs plain, one electrode weaker": 0.001953125,
+      "per-trial scaling vs plain, both electrodes stronger": 0.00390625,
+      "per-trial scaling vs plain, mains hum": 0.875,
+      "per-trial scaling vs plain, broadband noise": 0.791015625,
+      "per-trial scaling vs plain, one electrode dead": 0.10546875,
+      "augmented vs plain, clean": 0.0078125,
+      "augmented vs plain, one electrode weaker": 0.02734375,
+      "augmented vs plain, both electrodes stronger": 0.013671875,
+      "augmented vs plain, mains hum": 0.015625,
+      "augmented vs plain, broadband noise": 0.001953125,
+      "augmented vs plain, one electrode dead": 0.001953125,
+      "augmented, no noise vs plain, clean": 0.15625,
+      "augmented, no noise vs plain, one electrode weaker": 0.001953125,
+      "augmented, no noise vs plain, both electrodes stronger": 0.00390625,
+      "augmented, no noise vs plain, mains hum": 0.25,
+      "augmented, no noise vs plain, broadband noise": 0.431640625,
+      "augmented, no noise vs plain, one electrode dead": 0.001953125
+    }
+  }
+}
